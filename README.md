@@ -1,7 +1,5 @@
 # cae-gym
 
-> **免责声明**：cae-gym 是独立项目，与 Dassault Systèmes 没有关联，也未获其背书或赞助。"Abaqus" 和 "SIMULIA" 是 Dassault Systèmes 及其子公司的商标。本仓不含任何 Dassault Systèmes 软件，真求解需要你自己的 Abaqus 安装与 license。复刻后端产出的文件带 `NOT ABAQUS` 横幅，不是 Abaqus 的结果。
-
 **求解器即奖励模型（Solver as Reward Model）**：把"推理期脚手架（LLM 生成 .inp → 求解器报错 → 纠错）"通过 RLVR 蒸馏进模型权重——训练产出不是"更会写 .inp"，而是"**更不需要被扶着写 .inp**"。完整技术方案见 [docs/design.md](docs/design.md)。
 
 本仓包含：
@@ -149,7 +147,7 @@ for d in /tmp/cae-gym-b2/*/; do diff -rq "$d" "cases/problems-b2/$(basename "$d"
 
 ## 接入自己的 Abaqus
 
-两个环境变量，缺一不可：
+真求解走你自己的 Abaqus 安装、占你自己的 license；本仓不附带 Abaqus 的任何部分。两个环境变量，缺一不可：
 
 ```bash
 export ABAQUS_CMD=/path/to/abaqus     # 本仓不提供默认安装路径
@@ -257,6 +255,6 @@ docs/           技术方案、各阶段报告、评测口径、训练记录
 - 测试不得无意烧 license token：pytest 层会清掉求解器相关的环境变量与 PATH，真求解测试必须显式开启。这个模式取自开源项目 abaqus_agent，未拷贝代码。
 - 求解产物（`.odb`、`.sta`、`.dat`、`.msg`、`.com`、`.prt`、`.lck`）不入 git，见 `.gitignore`。
 
-## 许可与致谢
+## 许可、商标与致谢
 
-Apache-2.0，见 [LICENSE](LICENSE)；致谢与商标声明见 [NOTICE](NOTICE)。本仓借鉴了开源项目 abaqus_agent（AGPL-3.0）的两个思路（测试隔离、结果胶囊），没有拷贝它的代码，详见 NOTICE。本仓不分发任何第三方数据。
+Apache-2.0，见 [LICENSE](LICENSE)。cae-gym 是独立项目，与 Dassault Systèmes 没有关联，也未获其背书或赞助。"Abaqus" 和 "SIMULIA" 是 Dassault Systèmes 及其子公司的商标。本仓不含任何 Dassault Systèmes 软件。致谢与完整的商标声明见 [NOTICE](NOTICE)。本仓借鉴了开源项目 abaqus_agent（AGPL-3.0）的两个思路（测试隔离、结果胶囊），没有拷贝它的代码，详见 NOTICE。本仓不分发任何第三方数据。
