@@ -1,0 +1,49 @@
+*HEADING
+CANTILEVER BEAM - STATIC STRUCTURAL ANALYSIS
+L = 100 mm, 10 x 10 mm square section, E = 210000 MPa, nu = 0.3
+P = 200 N in -Y at free tip (node 9)
+B31 elements along X-axis, 9 elements (10 nodes)
+** UNITS: mm, N, MPa
+*UNITS
+MM,N,MPA
+*NODE
+1,   0., 0., 0.
+2,  10., 0., 0.
+3,  20., 0., 0.
+4,  30., 0., 0.
+5,  40., 0., 0.
+6,  50., 0., 0.
+7,  60., 0., 0.
+8,  70., 0., 0.
+9,  80., 0., 0.
+*NGEN,NSET=NALL
+1,9,1
+*NSET,NSET=ROOT
+1,
+*ELEMENT,TYPE=B31,ELSET=EALL
+1,1,2
+2,2,3
+3,3,4
+4,4,5
+5,5,6
+6,6,7
+7,7,8
+8,8,9
+*ELGEN,ELSET=EALL
+1,8,1,10
+*ELSET,ELSET=EALL
+EALL,
+*MATERIAL,NAME=STEEL
+*ELASTIC
+210000.,0.3
+*BEAM SECTION,ELSET=EALL,MATERIAL=STEEL,SECTION=RECT
+10.,10.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.
+*STEP
+*STATIC
+*BOUNDARY
+ROOT,1,6
+*BOUNDARY
+9,2,-200.
+*NODE PRINT, NSET=NALL
+U,
+*END STEP

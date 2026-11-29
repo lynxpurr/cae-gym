@@ -1,0 +1,74 @@
+*HEADING
+Simply supported beam - static structural analysis, units mm-N-MPa
+** L = 100 mm (X axis), square section 10 x 10 mm, 20 B31 elements (>= 12)
+** Material: linear elastic, E = 210000 MPa, nu = 0.3
+** Supports: pin at x=0 (node 1), roller at x=100 (node 21)
+** Load: P = 100 N in -Y at midspan node 11 (x = 50 mm)
+** Expected linear solution: U2(midspan) = -P*L^3/(48*E*I) = -0.011905 mm
+*NODE
+1, 0., 0., 0.
+2, 5., 0., 0.
+3, 10., 0., 0.
+4, 15., 0., 0.
+5, 20., 0., 0.
+6, 25., 0., 0.
+7, 30., 0., 0.
+8, 35., 0., 0.
+9, 40., 0., 0.
+10, 45., 0., 0.
+11, 50., 0., 0.
+12, 55., 0., 0.
+13, 60., 0., 0.
+14, 65., 0., 0.
+15, 70., 0., 0.
+16, 75., 0., 0.
+17, 80., 0., 0.
+18, 85., 0., 0.
+19, 90., 0., 0.
+20, 95., 0., 0.
+21, 100., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAMALL
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+11, 11, 12
+12, 12, 13
+13, 13, 14
+14, 14, 15
+15, 15, 16
+16, 16, 17
+17, 17, 18
+18, 18, 19
+19, 19, 20
+20, 20, 21
+*NSET, NSET=MIDSPAN
+11,
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+*BEAM SECTION, ELSET=BEAMALL, MATERIAL=STEEL, SECTION=RECT
+10., 10.
+0., 0., 1.
+*STEP
+** Static step with boundary conditions and load defined inside the step
+*STATIC
+*BOUNDARY
+** Pin at x = 0: all translations fixed; ROTX (torsion) and ROTY fixed
+** to remove rigid-body modes (ROTZ left free for true simple support)
+1, 1, 5
+** Roller at x = L: vertical translation fixed (in-plane rotation free)
+21, 2, 2
+*CLOAD
+** Concentrated force P = 100 N downward (-Y) at midspan
+11, 2, -100.
+*NODE PRINT, NSET=MIDSPAN, FREQUENCY=1
+U,
+*END STEP
+** PROBE 11

@@ -1,0 +1,97 @@
+** =====================================================================
+** Simply supported beam - static, concentrated midspan load
+** Units: mm, N, MPa
+** L = 110 mm (X axis), square section 16 x 16 mm
+** E = 210000 MPa, nu = 0.3, P = 200 N (-Y) at x = 55 mm
+** Mesh: 22 B31 beam elements (nodes every 5 mm); node 12 at x = 55
+** =====================================================================
+*HEADING
+Simply supported B31 beam, P = 200 N downward at midspan (x = 55 mm)
+**
+** --- Nodes -------------------------------------------------------------
+*NODE, NSET=NBODY
+      1,     0.,     0.,     0.
+      2,     5.,     0.,     0.
+      3,    10.,     0.,     0.
+      4,    15.,     0.,     0.
+      5,    20.,     0.,     0.
+      6,    25.,     0.,     0.
+      7,    30.,     0.,     0.
+      8,    35.,     0.,     0.
+      9,    40.,     0.,     0.
+     10,    45.,     0.,     0.
+     11,    50.,     0.,     0.
+     12,    55.,     0.,     0.
+     13,    60.,     0.,     0.
+     14,    65.,     0.,     0.
+     15,    70.,     0.,     0.
+     16,    75.,     0.,     0.
+     17,    80.,     0.,     0.
+     18,    85.,     0.,     0.
+     19,    90.,     0.,     0.
+     20,    95.,     0.,     0.
+     21,   100.,     0.,     0.
+     22,   105.,     0.,     0.
+     23,   110.,     0.,     0.
+**
+** --- Elements (B31 beams) ----------------------------------------------
+*ELEMENT, TYPE=B31, ELSET=EBEAM
+     1,     1,     2
+     2,     2,     3
+     3,     3,     4
+     4,     4,     5
+     5,     5,     6
+     6,     6,     7
+     7,     7,     8
+     8,     8,     9
+     9,     9,    10
+    10,    10,    11
+    11,    11,    12
+    12,    12,    13
+    13,    13,    14
+    14,    14,    15
+    15,    15,    16
+    16,    16,    17
+    17,    17,    18
+    18,    18,    19
+    19,    19,    20
+    20,    20,    21
+    21,    21,    22
+    22,    22,    23
+**
+** --- Node sets ----------------------------------------------------------
+*NSET, NSET=NPIN
+      1,
+*NSET, NSET=NROLLER
+     23,
+*NSET, NSET=NMEAS
+     12,
+**
+** --- Material -----------------------------------------------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+ 210000.,    0.3
+**
+** --- Beam section (square 16 x 16 mm, n1 normal to beam axis) -----------
+*BEAM SECTION, ELSET=EBEAM, MATERIAL=STEEL, SECTION=RECT
+ 16., 16.
+ 0., 0., -1.
+**
+** --- Static step ---------------------------------------------------------
+*STEP
+*STATIC
+** Pin at x = 0: fix UX, UY, UZ and UR1, UR2
+** (UR1/UR2 remove torsional and out-of-plane rigid-body modes;
+**  UR6 left free so the pin still allows bending rotation)
+*BOUNDARY
+NPIN, 1, 5
+** Roller at x = L: fix vertical translation only
+NROLLER, 2, 2
+** Concentrated force P = 200 N in -Y at midspan node (x = 55)
+*CLOAD
+12, 2, -200.
+** Print displacements at the loaded/measurement node
+*NODE PRINT, NSET=NMEAS, FREQUENCY=1
+U,
+*END STEP
+** PROBE 12

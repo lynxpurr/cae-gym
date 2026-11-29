@@ -1,0 +1,61 @@
+*HEADING
+Corrected model - units mm-N-MPa, probe U1 at node 9
+**
+** NODES
+*NODE, NSET=ALLN
+1,      0., 0., 0.
+2,    125., 0., 0.
+3,    250., 0., 0.
+4,    375., 0., 0.
+5,    500., 0., 0.
+6,    625., 0., 0.
+7,    750., 0., 0.
+8,    875., 0., 0.
+9,   1000., 0., 0.
+**
+** ELEMENTS: 8 two-node truss elements along X
+*ELEMENT, TYPE=T3D2, ELSET=ROD
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+**
+** SETS
+*ELSET, ELSET=EALL, GENERATE
+1, 8, 1
+*NSET, NSET=FIXX
+1,
+*NSET, NSET=LAT, GENERATE
+1, 9, 1
+*NSET, NSET=N9
+9,
+**
+** MATERIAL AND SECTION
+*MATERIAL, NAME=STEEL
+*ELASTIC
+200000., 0.3
+*SOLID SECTION, ELSET=EALL, MATERIAL=STEEL
+100.
+**
+** BOUNDARY CONDITIONS
+*BOUNDARY
+FIXX, 1, 1, 0.
+LAT, 2, 2, 0.
+LAT, 3, 3, 0.
+**
+** STEP
+*STEP
+*STATIC
+*CLOAD
+9, 1, 10000.
+**
+** Explicit output for the required probe: U1 at node 9
+*NODE PRINT, NSET=N9, FREQUENCY=1
+U,
+*NODE FILE, NSET=N9, FREQUENCY=1
+U,
+*END STEP

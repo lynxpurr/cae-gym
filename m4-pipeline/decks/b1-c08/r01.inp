@@ -1,0 +1,84 @@
+** =====================================================
+** Abaqus 2024 Input File
+** Cantilever beam - static structural analysis
+** Units: mm, N, MPa (consistent)
+** L = 100 mm along X (root at x = 0)
+** Cross-section: 10 mm x 10 mm square (RECT)
+** Material: linear elastic, E = 210000 MPa, nu = 0.3
+** Load: P = 100 N in -Y at free tip (x = 100)
+** Mesh: 10 x B31 beam elements (11 nodes)
+** =====================================================
+*HEADING
+Cantilever beam under tip load, B31 elements
+**
+** -----------------------------------------------------
+** NODE DEFINITIONS (root at node 1, tip at node 11)
+** -----------------------------------------------------
+*NODE
+1,    0.,   0.,   0.
+2,   10.,   0.,   0.
+3,   20.,   0.,   0.
+4,   30.,   0.,   0.
+5,   40.,   0.,   0.
+6,   50.,   0.,   0.
+7,   60.,   0.,   0.
+8,   70.,   0.,   0.
+9,   80.,   0.,   0.
+10,  90.,   0.,   0.
+11, 100.,   0.,   0.
+**
+** -----------------------------------------------------
+** ELEMENT DEFINITIONS (B31)
+** -----------------------------------------------------
+*ELEMENT, TYPE=B31, ELSET=BEAMALL
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+**
+** -----------------------------------------------------
+** NODE SETS
+** -----------------------------------------------------
+*NSET, NSET=ROOTNODE
+1,
+*NSET, NSET=TIPNODE
+11,
+**
+** -----------------------------------------------------
+** MATERIAL
+** -----------------------------------------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** -----------------------------------------------------
+** BEAM SECTION (RECT 10 x 10 mm, n1-direction = Z)
+** -----------------------------------------------------
+*BEAM SECTION, ELSET=BEAMALL, MATERIAL=STEEL, SECTION=RECT
+10., 10., 0., 0., 1.
+**
+** -----------------------------------------------------
+** STEP: STATIC ANALYSIS
+** -----------------------------------------------------
+*STEP
+*STATIC
+**
+** Fully clamped root (all 6 DOF fixed -> no rigid-body modes)
+*BOUNDARY
+ROOTNODE, 1, 6, 0.
+**
+** Concentrated tip load: 100 N in -Y (DOF 2)
+*CLOAD
+TIPNODE, 2, -100.
+**
+** Print displacements (incl. U2) at loaded tip node
+*NODE PRINT, NSET=TIPNODE
+U,
+*END STEP
+** PROBE 11

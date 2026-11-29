@@ -1,0 +1,23 @@
+Abaqus JOB m1-s1-cantilever-b31
+Abaqus 2024
+Abaqus License Manager checked out the following licenses:
+Abaqus/Standard checked out 5 tokens from Flexnet server localhost.
+<… out of … licenses remain available>.
+Begin Analysis Input File Processor
+Mon Oct  5 14:23:40 2026
+Run pre
+Mon Oct  5 14:23:41 2026
+End Analysis Input File Processor
+Begin Abaqus/Standard Datacheck
+Begin Abaqus/Standard Analysis
+Mon Oct  5 14:23:41 2026
+Run standard
+Mon Oct  5 14:23:42 2026
+End Abaqus/Standard Analysis
+Begin SIM Wrap-up
+Mon Oct  5 14:23:42 2026
+Run SMASimUtility
+Mon Oct  5 14:23:42 2026
+End SIM Wrap-up
+Abaqus JOB m1-s1-cantilever-b31 COMPLETED
+DC m1-s1-cantilever-b31 wall=3.35s

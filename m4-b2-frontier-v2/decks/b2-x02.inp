@@ -1,0 +1,46 @@
+** ------------------------------------------------------------------
+** Plane-stress membrane, uniaxial tension (units: mm, N, MPa)
+** 80 x 40 mm, thickness 4 mm, E = 210000 MPa, nu = 0.3
+** Traction sigma = 80 MPa on right edge (x = 80)
+** Total force = 80 * 40 * 4 = 12800 N -> 6400 N per right-edge node
+** Expected result: ux = sigma * L / E = 80*80/210000 = 0.0304762 mm
+** ------------------------------------------------------------------
+*HEADING
+Plane stress rectangular membrane under uniform tension - single CPS4R element
+*NODE
+1,        0.,        0.,        0.
+2,       80.,        0.,        0.
+3,       80.,       40.,        0.
+4,        0.,       40.,        0.
+*ELEMENT, TYPE=CPS4R, ELSET=MEMBRANE
+1, 1, 2, 3, 4
+*SOLID SECTION, ELSET=MEMBRANE, MATERIAL=STEEL
+4.,
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** Node sets
+*NSET, NSET=LEFTEDGE
+1, 4
+*NSET, NSET=PROBE
+2
+**
+*STEP
+*STATIC
+**
+** Left edge restrained in X (DOF 1); node 1 also fixed in Y (DOF 2)
+** to remove rigid-body translation and rotation
+*BOUNDARY
+LEFTEDGE, 1, 1
+1, 2, 2
+**
+** Consistent nodal forces on right edge nodes (2 and 3), +X
+*CLOAD
+2, 1, 6400.
+3, 1, 6400.
+**
+*NODE PRINT, NSET=PROBE, FREQUENCY=1
+U,
+*END STEP
+** PROBE 2

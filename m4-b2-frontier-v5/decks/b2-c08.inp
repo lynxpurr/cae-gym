@@ -1,0 +1,60 @@
+*HEADING
+Cantilever beam, square cross-section, B31 elements
+** Units: mm, N, MPa (stress in MPa, force in N)
+** Geometry: L = 100 mm along X, cross-section 16 x 16 mm
+** Load: P = 220 N in -Y at tip (x = 100), root clamped at x = 0
+**
+*NODE, NSET=NALL
+1,    0., 0., 0.
+2,   10., 0., 0.
+3,   20., 0., 0.
+4,   30., 0., 0.
+5,   40., 0., 0.
+6,   50., 0., 0.
+7,   60., 0., 0.
+8,   70., 0., 0.
+9,   80., 0., 0.
+10,  90., 0., 0.
+11, 100., 0., 0.
+**
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+**
+*NSET, NSET=ROOT
+1,
+*NSET, NSET=TIP
+11,
+**
+*MATERIAL, NAME=STEEL
+*ELASTIC
+70000., 0.33
+**
+** Beam section: rectangular 16 mm x 16 mm, n1 direction along +Z
+*BEAM SECTION, ELSET=BEAM, MATERIAL=STEEL, SECTION=RECT
+16., 16., 0., 0., 1.
+**
+*STEP
+*STATIC
+**
+** Fully clamp root node (all 6 DOF) - removes all rigid-body modes
+*BOUNDARY
+1, 1, 6, 0.
+**
+** Concentrated tip load: P = 220 N downward (-Y)
+*CLOAD
+11, 2, -220.
+**
+** Print displacements (U) at the loaded tip node
+*NODE PRINT, NSET=TIP, FREQUENCY=1
+U,
+*END STEP
+** PROBE 11

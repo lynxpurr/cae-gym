@@ -1,0 +1,67 @@
+*HEADING
+TORSION SHAFT - STATIC STRUCTURAL ANALYSIS - UNITS: MM, N, MPA
+**
+** Geometry: L = 180 mm along X, solid circular section d = 20 mm
+** Fixed end at x = 0 (all 6 DOF), torque 8000 N.mm about +X at x = 180
+** Expected twist (analytic): TL/(GJ) ~ 0.003484 rad
+**
+** ---------------------------------------------------------------
+** NODES
+*NODE, NSET=NALL
+1,    0., 0., 0.
+2,   20., 0., 0.
+3,   40., 0., 0.
+4,   60., 0., 0.
+5,   80., 0., 0.
+6,  100., 0., 0.
+7,  120., 0., 0.
+8,  140., 0., 0.
+9,  160., 0., 0.
+10, 180., 0., 0.
+**
+** ELEMENTS - B31 TIMOSHENKO BEAMS (9 ELEMENTS ALONG LENGTH)
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+**
+** NODE SETS
+*NSET, NSET=FIXED
+1,
+*NSET, NSET=LOADED
+10,
+**
+** MATERIAL - LINEAR ELASTIC
+*MATERIAL, NAME=STEEL
+*ELASTIC
+70000., 0.33
+**
+** BEAM SECTION - SOLID CIRCLE, RADIUS = 10 mm
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=STEEL, SECTION=CIRCLE
+10.
+0., 1., 0.
+**
+** ---------------------------------------------------------------
+** ANALYSIS STEP
+*STEP
+*STATIC
+**
+** FULLY CLAMPED END AT X = 0 (ALL 6 DOF)
+*BOUNDARY
+FIXED, 1, 6
+**
+** CONCENTRATED TORQUE ABOUT +X AT FREE END (DOF 4 = UR1)
+*CLOAD
+LOADED, 4, 8000.
+**
+** PRINT DISPLACEMENTS/ROTATIONS (INCLUDING UR1) AT LOADED NODE
+*NODE PRINT, NSET=LOADED, FREQUENCY=1
+U,
+*END STEP
+** PROBE 10

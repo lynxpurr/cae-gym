@@ -1,0 +1,29 @@
+*NODE
+1, 0.0, 0.0
+2, 0.0, 1.0
+3, 10.0, 0.0
+4, 10.0, 1.0
+
+*ELEMENT, TYPE=CPS4R
+1, 1, 2, 3, 4
+
+*STEP, NAME=Step-1, NLGEOM=NO
+*STATIC
+*BOUNDARY
+1, 1
+2, 2
+3, 1
+4, 2
+
+*BOUNDARY
+1, 2
+3, 2
+
+*LOAD, TYPE=FORCE
+4, 150.0, 0.0, 0.0
+5, 150.0, 0.0, 0.0
+
+*NODE PRINT
+4, U
+
+** PROBE 4

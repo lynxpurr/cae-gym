@@ -1,0 +1,677 @@
+{
+ "model": "glm-5.3",
+ "temperature": 0.6,
+ "total": 24,
+ "decks_extracted": 24,
+ "r0_passed": 23,
+ "dc_passed": 22,
+ "solve_passed": 21,
+ "results": [
+  {
+   "id": "b2-c01",
+   "family": "cantilever_b31",
+   "usage": {
+    "completion_tokens": 1797,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1220
+    },
+    "prompt_tokens": 315,
+    "prompt_tokens_details": {
+     "cached_tokens": 256
+    },
+    "total_tokens": 2112
+   },
+   "api_wall_s": 31.1,
+   "stage": "r0",
+   "r0_passed": true,
+   "r0_violations": [],
+   "advisory": [],
+   "probe_node": 11,
+   "probe_source": "comment",
+   "ok": true,
+   "dc_ok": true,
+   "solve_ok": true,
+   "r2_failures": [],
+   "rel_err_pct": 0.074
+  },
+  {
+   "id": "b2-c03",
+   "family": "cantilever_b31",
+   "usage": {
+    "completion_tokens": 2199,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1751
+    },
+    "prompt_tokens": 315,
+    "prompt_tokens_details": {
+     "cached_tokens": 256
+    },
+    "total_tokens": 2514
+   },
+   "api_wall_s": 38.1,
+   "stage": "r0",
+   "r0_passed": true,
+   "r0_violations": [],
+   "advisory": [],
+   "probe_node": 9,
+   "probe_source": "comment",
+   "ok": true,
+   "dc_ok": true,
+   "solve_ok": true,
+   "r2_failures": [],
+   "rel_err_pct": 0.112
+  },
+  {
+   "id": "b2-c04",
+   "family": "cantilever_b31",
+   "usage": {
+    "completion_tokens": 2007,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1606
+    },
+    "prompt_tokens": 315,
+    "prompt_tokens_details": {
+     "cached_tokens": 256
+    },
+    "total_tokens": 2322
+   },
+   "api_wall_s": 35.5,
+   "stage": "r0",
+   "r0_passed": true,
+   "r0_violations": [],
+   "advisory": [],
+   "probe_node": 9,
+   "probe_source": "comment",
+   "ok": true,
+   "dc_ok": true,
+   "solve_ok": true,
+   "r2_failures": [],
+   "rel_err_pct": 0.091
+  },
+  {
+   "id": "b2-c05",
+   "family": "cantilever_b31",
+   "usage": {
+    "completion_tokens": 1994,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1431
+    },
+    "prompt_tokens": 311,
+    "prompt_tokens_details": {
+     "cached_tokens": 256
+    },
+    "total_tokens": 2305
+   },
+   "api_wall_s": 33.6,
+   "stage": "r0",
+   "r0_passed": true,
+   "r0_violations": [],
+   "advisory": [],
+   "probe_node": 11,
+   "probe_source": "comment",
+   "ok": true,
+   "dc_ok": true,
+   "solve_ok": true,
+   "r2_failures": [],
+   "rel_err_pct": -0.078
+  },
+  {
+   "id": "b2-c06",
+   "family": "cantilever_b31",
+   "usage": {
+    "completion_tokens": 2896,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2286
+    },
+    "prompt_tokens": 315,
+    "prompt_tokens_details": {
+     "cached_tokens": 256
+    },
+    "total_tokens": 3211
+   },
+   "api_wall_s": 56.3,
+   "stage": "r0",
+   "r0_passed": true,
+   "r0_violations": [],
+   "advisory": [],
+   "probe_node": 11,
+   "probe_source": "comment",
+   "ok": true,
+   "dc_ok": true,
+   "solve_ok": true,
+   "r2_failures": [],
+   "rel_err_pct": 0.057
+  },
+  {
+   "id": "b2-c07",
+   "family": "cantilever_b31",
+   "usage": {
+    "completion_tokens": 3052,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2540
+    },
+    "prompt_tokens": 311,
+    "prompt_tokens_details": {
+     "cached_tokens": 256
+    },
+    "total_tokens": 3363
+   },
+   "api_wall_s": 60.6,
+   "stage": "r0",
+   "r0_passed": true,
+   "r0_violations": [],
+   "advisory": [],
+   "probe_node": 11,
+   "probe_source": "comment",
+   "ok": true,
+   "dc_ok": true,
+   "solve_ok": true,
+   "r2_failures": [],
+   "rel_err_pct": -0.062
+  },
+  {
+   "id": "b2-c08",
+   "family": "cantilever_b31",
+   "usage": {
+    "completion_tokens": 2306,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1752
+    },
+    "prompt_tokens": 315,
+    "prompt_tokens_details": {
+     "cached_tokens": 256
+    },
+    "total_tokens": 2621
+   },
+   "api_wall_s": 43.6,
+   "stage": "r0",
+   "r0_passed": true,
+   "r0_violations": [],
+   "advisory": [],
+   "probe_node": 11,
+   "probe_source": "comment",
+   "ok": true,
+   "dc_ok": true,
+   "solve_ok": true,
+   "r2_failures": [],
+   "rel_err_pct": 0.093
+  },
+  {
+   "id": "b2-s03",
+   "family": "ssbeam_b31",
+   "usage": {
+    "completion_tokens": 4430,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3967
+    },
+    "prompt_tokens": 296,
+    "prompt_tokens_details": {
+     "cached_tokens": 256
+    },
+    "total_tokens": 4726
+   },
+   "api_wall_s": 81.8,
+   "stage": "r0",
+   "r0_passed": true,
+   "r0_violations": [],
+   "advisory": [
+    "约束模式与参考不同（deck=[[1, 2, 3, 4], [2, 3]] spec=[[1, 2, 3, 4, 5], [2, 3]]）——等价性由 R2 精度仲裁",
+    "受载/探针节点不在 x 极值（x=120, 域=[0,240]）——若载荷位置错误，R2 精度将失败"
+   ],
+   "probe_node": 7,
+   "probe_source": "comment",
+   "ok": true,
+   "dc_ok": true,
+   "solve_ok": true,
+   "r2_failures": [],
+   "rel_err_pct": 0.177
+  },
+  {
+   "id": "b2-s04",
+   "family": "ssbeam_b31",
+   "usage": {
+    "completion_tokens": 8647,
+    "completion_tokens_details": {
+     "reasoning_tokens": 7864
+    },
+    "prompt_tokens": 296,
+    "prompt_tokens_details": {
+     "cached_tokens": 256
+    },
+    "total_tokens": 8943
+   },
+   "api_wall_s": 168.1,
+   "stage": "r0",
+   "r0_passed": true,
+   "r0_violations": [],
+   "advisory": [
+    "约束模式与参考不同（deck=[[1, 2, 3, 4], [2, 3]] spec=[[1, 2, 3, 4, 5], [2, 3]]）——等价性由 R2 精度仲裁",
+    "受载/探针节点不在 x 极值（x=60, 域=[0,90]）——若载荷位置错误，R2 精度将失败"
+   ],
+   "probe_node": 13,
+   "probe_source": "comment",
+   "ok": true,
+   "dc_ok": true,
+   "solve_ok": true,
+   "r2_failures": [],
+   "rel_err_pct": 0.105
+  },
+  {
+   "id": "b2-s05",
+   "family": "ssbeam_b31",
+   "usage": {
+    "completion_tokens": 4107,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3309
+    },
+    "prompt_tokens": 296,
+    "prompt_tokens_details": {
+     "cached_tokens": 256
+    },
+    "total_tokens": 4403
+   },
+   "api_wall_s": 80.1,
+   "stage": "r0",
+   "r0_passed": true,
+   "r0_violations": [],
+   "advisory": [
+    "约束模式与参考不同（deck=[[1, 2, 3, 4, 5], [2]] spec=[[1, 2, 3, 4, 5], [2, 3]]）——等价性由 R2 精度仲裁",
+    "受载/探针节点不在 x 极值（x=40, 域=[0,160]）——若载荷位置错误，R2 精度将失败"
+   ],
+   "probe_node": 5,
+   "probe_source": "comment",
+   "ok": true,
+   "dc_ok": true,
+   "solve_ok": true,
+   "r2_failures": [],
+   "rel_err_pct": 0.179
+  },
+  {
+   "id": "b2-s07",
+   "family": "ssbeam_b31",
+   "usage": {
+    "completion_tokens": 7561,
+    "completion_tokens_details": {
+     "reasoning_tokens": 6444
+    },
+    "prompt_tokens": 296,
+    "prompt_tokens_details": {
+     "cached_tokens": 256
+    },
+    "total_tokens": 7857
+   },
+   "api_wall_s": 135.2,
+   "stage": "r0",
+   "r0_passed": true,
+   "r0_violations": [],
+   "advisory": [
+    "约束模式与参考不同（deck=[[1, 2, 3, 4, 5], [2]] spec=[[1, 2, 3, 4, 5], [2, 3]]）——等价性由 R2 精度仲裁",
+    "受载/探针节点不在 x 极值（x=55, 域=[0,110]）——若载荷位置错误，R2 精度将失败"
+   ],
+   "probe_node": 12,
+   "probe_source": "comment",
+   "ok": true,
+   "dc_ok": true,
+   "solve_ok": true,
+   "r2_failures": [],
+   "rel_err_pct": 0.167
+  },
+  {
+   "id": "b2-t01",
+   "family": "torsion_shaft_b31",
+   "usage": {
+    "completion_tokens": 2293,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1751
+    },
+    "prompt_tokens": 342,
+    "prompt_tokens_details": {
+     "cached_tokens": 320
+    },
+    "total_tokens": 2635
+   },
+   "api_wall_s": 42.4,
+   "stage": "r0",
+   "r0_passed": true,
+   "r0_violations": [],
+   "advisory": [],
+   "probe_node": 9,
+   "probe_source": "comment",
+   "ok": true,
+   "dc_ok": false,
+   "dc_errors": [
+    "Abaqus Error: Analysis Input File Processor exited with an error - Please see the",
+    "***ERROR: in keyword *BEAMSECTION, file \"b2-t01.inp\", line 43: Illegal value"
+   ]
+  },
+  {
+   "id": "b2-t03",
+   "family": "torsion_shaft_b31",
+   "usage": {
+    "completion_tokens": 2647,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2114
+    },
+    "prompt_tokens": 344,
+    "prompt_tokens_details": {
+     "cached_tokens": 320
+    },
+    "total_tokens": 2991
+   },
+   "api_wall_s": 49.9,
+   "stage": "r0",
+   "r0_passed": true,
+   "r0_violations": [],
+   "advisory": [],
+   "probe_node": 9,
+   "probe_source": "comment",
+   "ok": true,
+   "dc_ok": true,
+   "solve_ok": true,
+   "r2_failures": [],
+   "rel_err_pct": 0.0
+  },
+  {
+   "id": "b2-t04",
+   "family": "torsion_shaft_b31",
+   "usage": {
+    "completion_tokens": 3013,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2540
+    },
+    "prompt_tokens": 340,
+    "prompt_tokens_details": {
+     "cached_tokens": 320
+    },
+    "total_tokens": 3353
+   },
+   "api_wall_s": 63.0,
+   "stage": "r0",
+   "r0_passed": true,
+   "r0_violations": [],
+   "advisory": [],
+   "probe_node": 9,
+   "probe_source": "comment",
+   "ok": true,
+   "dc_ok": true,
+   "solve_ok": true,
+   "r2_failures": [],
+   "rel_err_pct": 0.0
+  },
+  {
+   "id": "b2-t05",
+   "family": "torsion_shaft_b31",
+   "usage": {
+    "completion_tokens": 5483,
+    "completion_tokens_details": {
+     "reasoning_tokens": 4910
+    },
+    "prompt_tokens": 344,
+    "prompt_tokens_details": {
+     "cached_tokens": 320
+    },
+    "total_tokens": 5827
+   },
+   "api_wall_s": 107.4,
+   "stage": "r0",
+   "r0_passed": true,
+   "r0_violations": [],
+   "advisory": [],
+   "probe_node": 13,
+   "probe_source": "comment",
+   "ok": true,
+   "dc_ok": true,
+   "solve_ok": true,
+   "r2_failures": [],
+   "rel_err_pct": -0.0
+  },
+  {
+   "id": "b2-t07",
+   "family": "torsion_shaft_b31",
+   "usage": {
+    "completion_tokens": 2304,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1721
+    },
+    "prompt_tokens": 344,
+    "prompt_tokens_details": {
+     "cached_tokens": 320
+    },
+    "total_tokens": 2648
+   },
+   "api_wall_s": 44.2,
+   "stage": "r0",
+   "r0_passed": true,
+   "r0_violations": [],
+   "advisory": [],
+   "probe_node": 10,
+   "probe_source": "comment",
+   "ok": true,
+   "dc_ok": false,
+   "dc_errors": [
+    "Abaqus Error: Analysis Input File Processor exited with an error - Please see the",
+    "***ERROR: in keyword *BEAMSECTION, file \"b2-t07.inp\", line 46: Illegal value"
+   ]
+  },
+  {
+   "id": "b2-t08",
+   "family": "torsion_shaft_b31",
+   "usage": {
+    "completion_tokens": 3871,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3407
+    },
+    "prompt_tokens": 342,
+    "prompt_tokens_details": {
+     "cached_tokens": 320
+    },
+    "total_tokens": 4213
+   },
+   "api_wall_s": 66.3,
+   "stage": "r0",
+   "r0_passed": true,
+   "r0_violations": [],
+   "advisory": [],
+   "probe_node": 9,
+   "probe_source": "comment",
+   "ok": true,
+   "dc_ok": true,
+   "solve_ok": true,
+   "r2_failures": [],
+   "rel_err_pct": -0.0
+  },
+  {
+   "id": "b2-t09",
+   "family": "torsion_shaft_b31",
+   "usage": {
+    "completion_tokens": 2945,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2293
+    },
+    "prompt_tokens": 344,
+    "prompt_tokens_details": {
+     "cached_tokens": 320
+    },
+    "total_tokens": 3289
+   },
+   "api_wall_s": 53.9,
+   "stage": "r0",
+   "r0_passed": true,
+   "r0_violations": [],
+   "advisory": [],
+   "probe_node": 10,
+   "probe_source": "comment",
+   "ok": true,
+   "dc_ok": true,
+   "solve_ok": false,
+   "r2_failures": [
+    "UR1@N10: rel_err=-93.750% > tol=3.0%"
+   ],
+   "rel_err_pct": -93.75
+  },
+  {
+   "id": "b2-t10",
+   "family": "torsion_shaft_b31",
+   "usage": {
+    "completion_tokens": 2441,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1974
+    },
+    "prompt_tokens": 340,
+    "prompt_tokens_details": {
+     "cached_tokens": 320
+    },
+    "total_tokens": 2781
+   },
+   "api_wall_s": 46.5,
+   "stage": "r0",
+   "r0_passed": true,
+   "r0_violations": [],
+   "advisory": [],
+   "probe_node": 11,
+   "probe_source": "comment",
+   "ok": true,
+   "dc_ok": true,
+   "solve_ok": true,
+   "r2_failures": [],
+   "rel_err_pct": 0.0
+  },
+  {
+   "id": "b2-x01",
+   "family": "tension_cps4r",
+   "usage": {
+    "completion_tokens": 1707,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1251
+    },
+    "prompt_tokens": 334,
+    "prompt_tokens_details": {
+     "cached_tokens": 320
+    },
+    "total_tokens": 2041
+   },
+   "api_wall_s": 32.0,
+   "stage": "r0",
+   "r0_passed": true,
+   "r0_violations": [],
+   "advisory": [],
+   "probe_node": 2,
+   "probe_source": "comment",
+   "ok": true,
+   "dc_ok": true,
+   "solve_ok": true,
+   "r2_failures": [],
+   "rel_err_pct": 0.0
+  },
+  {
+   "id": "b2-x02",
+   "family": "tension_cps4r",
+   "usage": {
+    "completion_tokens": 1561,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1116
+    },
+    "prompt_tokens": 334,
+    "prompt_tokens_details": {
+     "cached_tokens": 320
+    },
+    "total_tokens": 1895
+   },
+   "api_wall_s": 28.7,
+   "stage": "r0",
+   "r0_passed": true,
+   "r0_violations": [],
+   "advisory": [],
+   "probe_node": 2,
+   "probe_source": "comment",
+   "ok": true,
+   "dc_ok": true,
+   "solve_ok": true,
+   "r2_failures": [],
+   "rel_err_pct": -0.0
+  },
+  {
+   "id": "b2-x03",
+   "family": "tension_cps4r",
+   "usage": {
+    "completion_tokens": 2741,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2207
+    },
+    "prompt_tokens": 334,
+    "prompt_tokens_details": {
+     "cached_tokens": 320
+    },
+    "total_tokens": 3075
+   },
+   "api_wall_s": 50.6,
+   "stage": "r0",
+   "r0_passed": true,
+   "r0_violations": [],
+   "advisory": [],
+   "probe_node": 2,
+   "probe_source": "comment",
+   "ok": true,
+   "dc_ok": true,
+   "solve_ok": true,
+   "r2_failures": [],
+   "rel_err_pct": -0.0
+  },
+  {
+   "id": "b2-x04",
+   "family": "tension_cps4r",
+   "usage": {
+    "completion_tokens": 2253,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1621
+    },
+    "prompt_tokens": 334,
+    "prompt_tokens_details": {
+     "cached_tokens": 320
+    },
+    "total_tokens": 2587
+   },
+   "api_wall_s": 39.3,
+   "stage": "r0",
+   "r0_passed": false,
+   "r0_violations": [
+    "[loads_total_mismatch] spec={1: 30000.0} deck={1: 15000.0}"
+   ],
+   "advisory": [],
+   "probe_node": 2,
+   "probe_source": "comment",
+   "ok": false,
+   "dc_ok": true,
+   "solve_ok": true,
+   "r2_failures": [],
+   "rel_err_pct": -0.0
+  },
+  {
+   "id": "b2-x06",
+   "family": "tension_cps4r",
+   "usage": {
+    "completion_tokens": 2746,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2295
+    },
+    "prompt_tokens": 334,
+    "prompt_tokens_details": {
+     "cached_tokens": 320
+    },
+    "total_tokens": 3080
+   },
+   "api_wall_s": 51.9,
+   "stage": "r0",
+   "r0_passed": true,
+   "r0_violations": [],
+   "advisory": [],
+   "probe_node": 2,
+   "probe_source": "comment",
+   "ok": true,
+   "dc_ok": true,
+   "solve_ok": true,
+   "r2_failures": [],
+   "rel_err_pct": 0.0
+  }
+ ]
+}

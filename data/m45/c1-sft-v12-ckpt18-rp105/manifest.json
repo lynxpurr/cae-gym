@@ -1,0 +1,24 @@
+{
+  "run_id": "c1-sft-v12-ckpt18-rp105",
+  "arm": "C1",
+  "model": "Qwen3-8B",
+  "model_path": "Qwen3-8B",
+  "adapter": "output/m45-sft-v12/run-qlora-e5/checkpoint-18",
+  "sft_dataset": {
+    "train": 133,
+    "heldout": 10,
+    "source_md5": "7f611dfe6dca8cd23ab47286e33e681b",
+    "admission": "tutorial r0_pass AND r1_pass | trajectory arm-ok/solved_round=1 + R0 复验硬门",
+    "dataset_file": "m45-corpus/sft/train-v11.jsonl"
+  },
+  "framework": "ms-swift 4.5.3 transformers backend (py3.12.13;QLoRA 训练同源栈)",
+  "temperature": 0.0,
+  "repetition_penalty": 1.05,
+  "max_new_tokens": 16384,
+  "seed": 20261006,
+  "note": "completion 为字符口径(swift infer 无逐题 token 计数)",
+  "date": "2026-10-07",
+  "author_machine": "host-a",
+  "problems": 24,
+  "decks_extracted": 23
+}

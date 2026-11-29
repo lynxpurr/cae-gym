@@ -1,0 +1,34 @@
+*HEADING
+Plane stress membrane under uniaxial tension
+**
+*NODE
+1,   0., 0.
+2,  10., 0.
+3,  20., 0.
+4,  20., 10.
+5,   0., 10.
+**
+*ELEMENT, TYPE=CPS4R, ELSET=MEMBRANE
+1, 1, 2, 3, 4, 5
+**
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+*BEAM SECTION, ELSET=MEMBRANE, MATERIAL=STEEL, SECTION=RECT
+1., 1.
+**
+*STEP
+*STATIC
+**
+*BOUNDARY
+1, 1, 1
+1, 2, 2
+**
+*CLOAD
+2, 1, -1000.
+**
+*NODE PRINT, NSET=NMEASURE
+U,
+**
+*END STEP

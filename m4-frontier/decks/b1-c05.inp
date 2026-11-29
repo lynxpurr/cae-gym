@@ -1,0 +1,58 @@
+** CANTILEVER BEAM - STATIC TIP LOAD
+** UNITS: mm, N, MPa (consistent: E in MPa, force in N)
+*HEADING
+   CANTILEVER BEAM 150 MM LONG, 10X10 MM SQUARE SECTION, B31 MESH
+** -----------------------------------------------
+** NODE DEFINITIONS (9 NODES ALONG X, SPACING 18.75 MM)
+*NODE
+1,    0.00, 0., 0.
+2,   18.75, 0., 0.
+3,   37.50, 0., 0.
+4,   56.25, 0., 0.
+5,   75.00, 0., 0.
+6,   93.75, 0., 0.
+7,  112.50, 0., 0.
+8,  131.25, 0., 0.
+9,  150.00, 0., 0.
+** -----------------------------------------------
+** NODE SETS
+*NSET, NSET=ROOT
+1,
+*NSET, NSET=TIP
+9,
+** -----------------------------------------------
+** ELEMENTS: 8 X B31 TIMOSHENKO BEAM ELEMENTS
+*ELEMENT, TYPE=B31, ELSET=BEAMALL
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+** -----------------------------------------------
+** MATERIAL: LINEAR ELASTIC
+*MATERIAL, NAME=ALUMINUM
+*ELASTIC
+70000., 0.33
+** -----------------------------------------------
+** BEAM SECTION: RECTANGULAR 10 MM X 10 MM
+*BEAM SECTION, ELSET=BEAMALL, MATERIAL=ALUMINUM, SECTION=RECT
+10., 10.
+0., 0., 1.
+** -----------------------------------------------
+** STEP: STATIC ANALYSIS
+*STEP
+*STATIC
+** FULLY CLAMPED ROOT (ALL 6 DOF) - NO RIGID BODY MODES
+*BOUNDARY
+ROOT, 1, 6, 0.
+** TIP LOAD: 50 N IN NEGATIVE Y
+*CLOAD
+TIP, 2, -50.
+** PRINT TIP DISPLACEMENTS (U) TO .DAT FILE
+*NODE PRINT, NSET=TIP, FREQUENCY=1
+U,
+*END STEP
+** PROBE 9

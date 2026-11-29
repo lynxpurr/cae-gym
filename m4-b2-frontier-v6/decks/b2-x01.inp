@@ -1,0 +1,67 @@
+** =====================================================================
+** Plane-stress rectangular membrane under uniform uniaxial tension
+** Units: mm, N, MPa (consistent: E in MPa, forces in N, dims in mm)
+** Geometry: 50 mm (X) x 25 mm (Y), thickness 2 mm
+** =====================================================================
+*HEADING
+   PLANE STRESS MEMBRANE - UNIFORM TENSION (mm-N-MPa)
+**
+** ---------------------------------------------------------------------
+** NODES (single CPS4R element)
+** ---------------------------------------------------------------------
+*NODE
+1,    0.0,    0.0
+2,   50.0,    0.0
+3,   50.0,   25.0
+4,    0.0,   25.0
+**
+** ---------------------------------------------------------------------
+** ELEMENT (plane stress, reduced integration)
+** ---------------------------------------------------------------------
+*ELEMENT, TYPE=CPS4R, ELSET=PLATE
+1, 1, 2, 3, 4
+**
+** ---------------------------------------------------------------------
+** SECTION AND MATERIAL (thickness 2 mm; linear elastic steel)
+** ---------------------------------------------------------------------
+*SOLID SECTION, ELSET=PLATE, MATERIAL=STEEL
+2.0
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** ---------------------------------------------------------------------
+** NODE SETS (right edge for loading; single probe node for output)
+** ---------------------------------------------------------------------
+*NSET, NSET=RIGHT_EDGE
+2, 3
+*NSET, NSET=PROBE
+3
+**
+** =====================================================================
+** STEP: static solution
+** =====================================================================
+*STEP
+*STATIC
+**
+** Boundary conditions:
+** Left edge (x=0): nodes 1 and 4 restrained in X (kills X translation
+** and rotation about Z). Node 1 additionally fixed in Y (kills Y
+** translation). No rigid-body modes remain.
+*BOUNDARY
+1, 1, 1
+1, 2, 2
+4, 1, 1
+**
+** Consistent nodal forces on right edge (x=50):
+** uniform traction sigma = 50 MPa over 25 mm edge with 2 mm thickness
+** total = 50 * 25 * 2 = 2500 N, split equally (linear edge) = 1250 N/node
+*CLOAD
+2, 1, 1250.
+3, 1, 1250.
+**
+** Request displacement output (U) at measurement node
+*NODE PRINT, NSET=PROBE, FREQUENCY=1
+U
+*END STEP
+** PROBE 3

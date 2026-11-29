@@ -1,0 +1,1878 @@
+*HEADING
+Cantilever beam, B31 elements, 10 elements, 11 nodes
+*NODE
+1, 0., 0., 0.
+2, 5., 0., 0.
+3, 10., 0., 0.
+4, 15., 0., 0.
+5, 20., 0., 0.
+6, 25., 0., 0.
+7, 30., 0., 0.
+8, 35., 0., 0.
+9, 40., 0., 0.
+10, 45., 0., 0.
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*ELGEN, ELSET=BEAM
+1, 10, 1, 1
+*NODE PRINT, NSET=MEAS
+U
+*NODE
+11, 50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 1

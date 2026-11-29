@@ -1,0 +1,22 @@
+{
+  "run_id": "c1-sft-v1-ckpt30",
+  "arm": "C1",
+  "model": "Qwen3-4B-Instruct-2507",
+  "model_path": "Qwen3-4B-Instruct-2507",
+  "adapter": "output/m45-sft-v1/run-lora-e5/checkpoint-30",
+  "sft_dataset": {
+    "source_md5": "7f611dfe6dca8cd23ab47286e33e681b",
+    "train": 88,
+    "heldout": 10,
+    "admission": "r0_pass AND r1_pass"
+  },
+  "framework": "vllm 0.31.0 (py3.13.12)",
+  "temperature": 0.0,
+  "max_new_tokens": 16384,
+  "seed": 20261006,
+  "date": "2026-10-07",
+  "author_machine": "host-a",
+  "problems": 24,
+  "decks_extracted": 24,
+  "infer_wall_s": 819.0
+}

@@ -1,0 +1,45 @@
+*HEADING
+Cantilever plate - corrected deck (R0 fixes: load node, MAT1 values, element count)
+*NODE, NSET=NALL
+1,  0.,  0.
+2,  0.,  5.
+3,  0., 10.
+4, 10.,  0.
+5, 10.,  5.
+6, 10., 10.
+7, 20.,  0.
+8, 20.,  5.
+9, 20., 10.
+10, 30.,  0.
+11, 30.,  5.
+12, 30., 10.
+13, 40.,  0.
+14, 40.,  5.
+15, 40., 10.
+*ELEMENT, TYPE=CPS4, ELSET=PLATE
+1, 1, 4, 5, 2
+2, 2, 5, 6, 3
+3, 4, 7, 8, 5
+4, 5, 8, 9, 6
+5, 7, 10, 11, 8
+6, 8, 11, 12, 9
+7, 10, 13, 14, 11
+8, 11, 14, 15, 12
+*NSET, NSET=FIXED
+1, 2, 3
+*MATERIAL, NAME=MAT1
+*ELASTIC
+70000., 0.33
+*SOLID SECTION, ELSET=PLATE, MATERIAL=MAT1
+2.0
+*BOUNDARY
+FIXED, 1, 2
+*STEP
+*STATIC
+*CLOAD
+4, 2, 500.
+*NODE PRINT, NSET=NALL
+U,
+*EL PRINT, ELSET=PLATE
+S,
+*END STEP

@@ -1,0 +1,78 @@
+** ==========================================================
+** Torsion shaft: L = 50 mm along X, solid circular d = 14 mm
+** Units: mm, N, MPa (torque in N.mm)
+** Fixed at x=0, applied torque about -X at x=L (CLOAD DOF 4 = -800)
+** Mesh: 10 B31 beam elements (>= 8 required)
+** ==========================================================
+*HEADING
+Torsion shaft - static structural - B31 beam elements
+**
+** ----------------------------------------------------------
+** Node definitions (flat model, no part/assembly)
+** ----------------------------------------------------------
+*NODE
+1,  0., 0., 0.
+2,  5., 0., 0.
+3, 10., 0., 0.
+4, 15., 0., 0.
+5, 20., 0., 0.
+6, 25., 0., 0.
+7, 30., 0., 0.
+8, 35., 0., 0.
+9, 40., 0., 0.
+10, 45., 0., 0.
+11, 50., 0., 0.
+**
+** ----------------------------------------------------------
+** Element definitions: B31 (Timoshenko beam, 2-node)
+** ----------------------------------------------------------
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+**
+** ----------------------------------------------------------
+** Node sets
+** ----------------------------------------------------------
+*NSET, NSET=FIXED_END
+1,
+*NSET, NSET=LOADED_END
+11,
+**
+** ----------------------------------------------------------
+** Material: linear elastic
+** ----------------------------------------------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** ----------------------------------------------------------
+** Beam section: solid circular, diameter = 14 mm
+** (n1 direction given for completeness; arbitrary for circular)
+** ----------------------------------------------------------
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=STEEL, SECTION=CIRCULAR
+14.,
+0., 1., 0.
+**
+** ----------------------------------------------------------
+** Static step: fully clamp node at x=0 (DOF 1-6 removes all
+** rigid-body modes), apply torque about X at free-end node
+** ----------------------------------------------------------
+*STEP
+*STATIC
+*BOUNDARY
+FIXED_END, 1, 6
+*CLOAD
+LOADED_END, 4, -800.
+*NODE PRINT, NSET=LOADED_END
+U,
+*END STEP
+**
+** PROBE 11

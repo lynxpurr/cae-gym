@@ -1,0 +1,52 @@
+*HEADING
+Corrected verification model -- consistent units: mm, N, MPa (stress = N/mm^2)
+** ---------------------------------------------------------------
+** Nodes: 11 nodes along +X, 100 mm spacing, total length L = 1000 mm
+*NODE
+1,     0.0, 0.0, 0.0
+11, 1000.0, 0.0, 0.0
+*NGEN, NSET=NALL
+1, 11, 1
+** ---------------------------------------------------------------
+** Elements: 10 two-node beams (matches 11-node numbering)
+*ELEMENT, TYPE=B31, ELSET=BARALL
+1, 1, 2
+*ELGEN, ELSET=BARALL
+1, 10, 1, 1
+** ---------------------------------------------------------------
+** Material: steel, E in MPa (NOT GPa)
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000.0, 0.3
+** ---------------------------------------------------------------
+** Section: solid square 10 mm x 10 mm (A = 100 mm^2)
+*BEAM SECTION, ELSET=BARALL, MATERIAL=STEEL, SECTION=RECT
+10.0, 10.0
+0.0, 0.0, 1.0
+** ---------------------------------------------------------------
+** Node sets
+*NSET, NSET=FIXEND
+1,
+*NSET, NSET=LOADNODE
+11,
+*NSET, NSET=PROBE
+11,
+** ---------------------------------------------------------------
+** BCs: fully fix root node ONLY (all 6 DOFs); tip left free
+*BOUNDARY
+FIXEND, 1, 6, 0.0
+** ---------------------------------------------------------------
+** Step: axial tension 1000 N at node 11 in +X (DOF 1)
+*STEP
+*STATIC
+*CLOAD
+LOADNODE, 1, 1000.0
+** ---------------------------------------------------------------
+** Output: U at PROBE node -> pipeline reads U1 @ N11 from .dat
+*NODE PRINT, NSET=PROBE, TOTALS=NO
+U,
+*NODE FILE, NSET=PROBE, FREQUENCY=1
+U,
+*EL FILE
+S,
+*END STEP

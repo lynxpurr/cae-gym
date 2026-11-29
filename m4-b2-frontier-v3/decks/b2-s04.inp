@@ -1,0 +1,62 @@
+*HEADING
+Simply supported beam, L=90 mm, 6x6 mm square section, P=40 N downward at x=60 mm
+** Units: mm, N, MPa
+** 12 B31 beam elements, element length 7.5 mm; node 9 at x=60 mm (load point)
+**
+*NODE
+1,    0., 0., 0.
+2,   7.5, 0., 0.
+3,  15.0, 0., 0.
+4,  22.5, 0., 0.
+5,  30.0, 0., 0.
+6,  37.5, 0., 0.
+7,  45.0, 0., 0.
+8,  52.5, 0., 0.
+9,  60.0, 0., 0.
+10, 67.5, 0., 0.
+11, 75.0, 0., 0.
+12, 82.5, 0., 0.
+13, 90.0, 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+11, 11, 12
+12, 12, 13
+**
+*MATERIAL, NAME=AL6061
+*ELASTIC
+70000., 0.33
+**
+*BEAM SECTION, ELSET=BEAM, MATERIAL=AL6061, SECTION=RECT
+6., 6., 0., 0., -1.
+**
+*NSET, NSET=NPIN
+1,
+*NSET, NSET=NROLLER
+13,
+*NSET, NSET=NLOAD
+9,
+**
+*STEP
+*STATIC
+** Pin at x=0: translations fixed (1,2,3); DOF 4,5 also fixed to suppress
+** torsional and out-of-plane rigid-body modes (zero reaction under planar load)
+*BOUNDARY
+NPIN, 1, 5, 0.
+** Roller at x=L: vertical translation fixed
+NROLLER, 2, 2, 0.
+** Concentrated load P = 40 N downward (-Y) at x=60 mm
+*CLOAD
+NLOAD, 2, -40.
+*NODE PRINT, NSET=NLOAD, FREQUENCY=1
+U,
+*END STEP
+** PROBE 9

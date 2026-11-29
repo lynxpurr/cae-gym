@@ -1,0 +1,44 @@
+** ==================================================================
+** Corrected deck — R0 fixes:
+**   element_type_mismatch : C3D8I  -> CPS4R (plane stress)
+**   loads_multiset_mismatch: (2, -250.0) -> {(1, 200.0), (1, 200.0)}
+**   boundary_overconstraint: DOF 3 removed; pattern now [[1],[1,2]]
+** ==================================================================
+*HEADING
+Plane-stress panel under two X-direction point loads (200.0 each), CPS4R
+*NODE, NSET=NALL
+1, 0.0, 0.0
+2, 0.0, 1.0
+3, 1.0, 1.0
+4, 1.0, 0.0
+*ELEMENT, TYPE=CPS4R, ELSET=PLATE
+1, 1, 2, 3, 4
+*SOLID SECTION, ELSET=PLATE, MATERIAL=STEEL
+1.0,
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+*NSET, NSET=NSUP
+1, 2
+*NSET, NSET=NLOAD
+3, 4
+**
+** Minimal rigid-body suppression — DOFs 1-2 only (spec pattern [[1],[1,2]])
+*BOUNDARY
+1, 1, 1
+2, 1, 2
+**
+*STEP
+*STATIC
+*CLOAD
+3, 1, 200.0
+4, 1, 200.0
+*NODE PRINT, NSET=NALL
+U, RF
+*EL PRINT, ELSET=PLATE
+S, E
+*NODE FILE, FREQUENCY=1
+U, RF
+*EL FILE, FREQUENCY=1
+S, E
+*END STEP

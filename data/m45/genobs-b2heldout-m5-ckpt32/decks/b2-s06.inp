@@ -1,0 +1,72 @@
+*HEADING
+Simply supported beam - static point load at midspan (x = 133.333 mm)
+Units: mm, N, MPa
+**
+** Nodes: 13 nodes, spacing 15.3846 mm (200 / 13)
+*NODE
+1,    0., 0., 0.
+2,   15.3846, 0., 0.
+3,   30.7692, 0., 0.
+4,   46.1538, 0., 0.
+5,   61.5385, 0., 0.
+6,   76.9231, 0., 0.
+7,   92.3077, 0., 0.
+8,  107.6923, 0., 0.
+9,  123.0769, 0., 0.
+10, 138.4615, 0., 0.
+11, 153.8462, 0., 0.
+12, 169.2308, 0., 0.
+13, 184.6154, 0., 0.
+14, 200., 0., 0.
+**
+** Elements: 12 B31 beam elements
+*ELEMENT, TYPE=B31, ELSET=EBEAM
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+11, 11, 12
+12, 12, 13
+14, 13, 14
+**
+** Node sets
+*NSET, NSET=NLOAD
+10,
+**
+** Material: linear elastic steel
+*MATERIAL, NAME=STEEL
+*ELASTIC
+70000., 0.33
+**
+** Beam section: rectangular 9 mm x 9 mm, n1 direction along global Z
+*BEAM SECTION, ELSET=EBEAM, MATERIAL=STEEL, SECTION=RECT
+9., 9.
+0., 0., 1.
+**
+** -----------------------------------------------
+** STEP: static analysis
+** -----------------------------------------------
+*STEP
+*STATIC
+**
+** Pin support at x = 0 (node 1): all translations fixed
+*BOUNDARY
+1, 1, 6, 0.
+** Roller support at x = L (node 14): vertical translation fixed
+14, 2, 2, 0.
+**
+** Concentrated load P = 120 N in -Y at x = 133.333 mm (node 10)
+*CLOAD
+10, 2, -120.
+**
+** Print displacements (including DOF 2) at the loaded node
+*NODE PRINT, NSET=NLOAD, FREQUENCY=1
+U,
+*END STEP
+** PROBE 10

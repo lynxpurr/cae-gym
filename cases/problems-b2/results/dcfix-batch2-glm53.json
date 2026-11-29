@@ -1,0 +1,36 @@
+{
+ "model": "glm-5.3",
+ "temperature": 0.6,
+ "source": "batch2",
+ "total": 2,
+ "ok": 1,
+ "results": [
+  {
+   "id": "b2-t01",
+   "api_wall_s": 70.4,
+   "source": "problems-b2",
+   "ok": true,
+   "stage": "r0",
+   "r0_passed": true,
+   "r0_violations": [],
+   "dc_ok": true,
+   "solve_ok": true,
+   "r2_failures": [],
+   "rel_err_pct": -0.0
+  },
+  {
+   "id": "b2-t08",
+   "api_wall_s": 34.3,
+   "source": "problems-b2",
+   "ok": false,
+   "stage": "r0",
+   "r0_passed": true,
+   "r0_violations": [],
+   "dc_ok": false,
+   "dc_errors": [
+    "Abaqus Error: Analysis Input File Processor exited with an error - Please see the",
+    "***ERROR: in keyword *BEAMSECTION, file \"b2-t08.inp\", line 32: OdbError: The"
+   ]
+  }
+ ]
+}

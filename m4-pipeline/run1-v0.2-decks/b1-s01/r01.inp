@@ -1,0 +1,65 @@
+*HEADING
+Simply supported beam - static analysis - B31 beam elements
+Units: mm, N, MPa (E in MPa)
+L = 100 mm, square section 10 x 10 mm, P = 100 N in -Y at x = 50 (node 7)
+** ----------------------------------------------------------------
+** NODES: 13 nodes, 12 B31 elements, spacing = 100/12 = 8.333333 mm
+*NODE
+1,    0.000000, 0., 0.
+2,    8.333333, 0., 0.
+3,   16.666667, 0., 0.
+4,   25.000000, 0., 0.
+5,   33.333333, 0., 0.
+6,   41.666667, 0., 0.
+7,   50.000000, 0., 0.
+8,   58.333333, 0., 0.
+9,   66.666667, 0., 0.
+10,  75.000000, 0., 0.
+11,  83.333333, 0., 0.
+12,  91.666667, 0., 0.
+13, 100.000000, 0., 0.
+**
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+11, 11, 12
+12, 12, 13
+**
+*NSET, NSET=LOADNODE
+7,
+**
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+*BEAM SECTION, ELSET=BEAM, MATERIAL=STEEL, SECTION=RECT
+10., 10.
+0., 0., 1.
+** n1-direction = global Z; local 1 along Z, local 2 along Y
+** ----------------------------------------------------------------
+*STEP
+*STATIC
+**
+** Pin at x = 0: translations fixed (DOF 1-3). DOF 4 and 5 are
+** fixed to suppress torsional and out-of-plane rigid-body modes
+** (no effect on the in-plane solution). DOF 6 free = hinge.
+*BOUNDARY
+1, 1, 5
+** Roller at x = L: vertical translation fixed
+13, 2, 2, 0.
+** Concentrated load P = 100 N downward (-Y) at midspan node 7
+*CLOAD
+7, 2, -100.
+**
+*NODE PRINT, NSET=LOADNODE, FREQUENCY=1
+U,
+*END STEP
+** PROBE 7

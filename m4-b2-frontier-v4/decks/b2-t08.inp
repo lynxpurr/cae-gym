@@ -1,0 +1,78 @@
+** ==========================================================
+** Abaqus 2024 Input File - Static Structural
+** Torsion shaft: L = 200 mm (X axis), d = 12 mm, B31 beams
+** Units: mm, N, MPa
+** Clamped at x = 0; CM1 = -6000 N.mm applied at x = 200 (DOF 4)
+** ==========================================================
+*HEADING
+TORSION SHAFT - B31 BEAM ELEMENTS - STATIC ANALYSIS
+**
+** ----------------------------------------------------------
+** NODE DEFINITIONS (9 nodes, 8 elements along X axis)
+** ----------------------------------------------------------
+*NODE, NSET=NALL
+1,    0., 0., 0.
+2,   25., 0., 0.
+3,   50., 0., 0.
+4,   75., 0., 0.
+5,  100., 0., 0.
+6,  125., 0., 0.
+7,  150., 0., 0.
+8,  175., 0., 0.
+9,  200., 0., 0.
+**
+** ----------------------------------------------------------
+** ELEMENT DEFINITIONS (B31 - 2-node Timoshenko beam)
+** ----------------------------------------------------------
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+**
+** ----------------------------------------------------------
+** NODE SETS
+** ----------------------------------------------------------
+*NSET, NSET=NFIX
+1,
+*NSET, NSET=NLOAD
+9,
+**
+** ----------------------------------------------------------
+** MATERIAL (linear elastic; mm-N-MPa)
+** ----------------------------------------------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** ----------------------------------------------------------
+** BEAM SECTION (solid circular, radius = 6 mm)
+** ----------------------------------------------------------
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=STEEL, SECTION=CIRC
+6.
+0., 0., 1.
+**
+** ==========================================================
+** ANALYSIS STEP
+** ==========================================================
+*STEP
+*STATIC
+**
+** Fully clamped end at x = 0 (all 6 DOF; no rigid-body modes)
+*BOUNDARY
+NFIX, 1, 6, 0.
+**
+** Concentrated torque at free end (x = 200), node 9:
+** rotation DOF 4 (rotation about X), signed value -6000 N.mm
+*CLOAD
+9, 4, -6000.
+**
+** Print nodal output (U includes UR1) for loaded end node to .dat
+*NODE PRINT, NSET=NLOAD, FREQUENCY=1
+U
+*END STEP
+** PROBE 9

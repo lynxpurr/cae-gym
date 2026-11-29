@@ -1,0 +1,41 @@
+*HEADING
+b2-t01 torsion shaft B31 CIRC L=40 d=6 E=210000 T=200
+Analytic: UR1_tip = TL/GJ, J=pi*d^4/32 (St.Venant, circular exact)
+*NODE
+1, 0, 0., 0.
+2, 5, 0., 0.
+3, 10, 0., 0.
+4, 15, 0., 0.
+5, 20, 0., 0.
+6, 25, 0., 0.
+7, 30, 0., 0.
+8, 35, 0., 0.
+9, 40, 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+*MATERIAL, NAME=MAT
+*ELASTIC
+210000, 0.3
+*BEAM SECTION, ELSET=BEAM, MATERIAL=MAT, SECTION=CIRC
+3
+0., 0., 1.
+*NSET, NSET=BASE
+1,
+*NSET, NSET=TIP
+9,
+*BOUNDARY
+BASE, ENCASTRE
+*STEP
+*STATIC
+*CLOAD
+9, 4, 200
+*NODE PRINT, NSET=TIP
+U,
+*END STEP

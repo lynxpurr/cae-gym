@@ -1,0 +1,70 @@
+*HEADING
+TORSION SHAFT - STATIC STRUCTURAL - B31 BEAM ELEMENTS
+** UNITS: mm, N, MPa
+** SHAFT: L=200 mm ALONG X, SOLID CIRCULAR SECTION d=20 mm
+** FIXED END AT x=0, TORQUE 10000 N*mm (+X) AT x=L VIA DOF 4
+**
+** ---------------- NODE DEFINITIONS ----------------
+** 11 nodes, 10 B31 elements (>= 8 required), spacing 20 mm
+*NODE
+1,    0., 0., 0.
+2,   20., 0., 0.
+3,   40., 0., 0.
+4,   60., 0., 0.
+5,   80., 0., 0.
+6,  100., 0., 0.
+7,  120., 0., 0.
+8,  140., 0., 0.
+9,  160., 0., 0.
+10, 180., 0., 0.
+11, 200., 0., 0.
+**
+** ---------------- ELEMENT DEFINITIONS ----------------
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+**
+** ---------------- SETS ----------------
+*NSET, NSET=FIXEND
+1,
+*NSET, NSET=LOADEND
+11,
+**
+** ---------------- MATERIAL ----------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** ---------------- BEAM SECTION ----------------
+** SECTION=CIRCLE: FIRST VALUE IS RADIUS r = 10 mm, THEN n1 DIRECTION
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=STEEL, SECTION=CIRCLE
+10., 0., 0., 1.
+**
+** ---------------- ANALYSIS STEP ----------------
+*STEP
+*STATIC
+1., 1.
+**
+** FULLY CLAMP END AT x=0 (ALL 6 DOF) - REMOVES ALL RIGID BODY MODES
+*BOUNDARY
+FIXEND, 1, 6, 0.
+**
+** CONCENTRATED TORQUE ABOUT +X AT FREE END NODE (DOF 4 = UR1)
+*CLOAD
+LOADEND, 4, 10000.
+**
+** ---------------- OUTPUT REQUESTS ----------------
+*NODE PRINT, NSET=LOADEND
+U,
+*EL PRINT, ELSET=SHAFT
+S,
+*END STEP
+** PROBE 11

@@ -1,0 +1,46 @@
+** ============================================================
+** Abaqus 2024 Input File
+** Plane-stress rectangular membrane under uniaxial tension
+** Units: mm, N, MPa (consistent: E in MPa, forces in N)
+** Geometry: 200 mm (X) x 100 mm (Y), thickness 8 mm
+** Load: sigma = 30 MPa on right edge, total = 30*100*8 = 24000 N
+**       split as consistent nodal forces, 12000 N per corner node
+** ============================================================
+*HEADING
+ Plane stress membrane - uniaxial tension, CPS4R
+*NODE, NSET=NALL
+1,    0.,    0., 0.
+2,  200.,    0., 0.
+3,  200.,  100., 0.
+4,    0.,  100., 0.
+*ELEMENT, TYPE=CPS4R, ELSET=MESH
+1, 1, 2, 3, 4
+*NSET, NSET=LEFTEDGE
+1, 4
+*NSET, NSET=RIGHTEDGE
+2, 3
+*NSET, NSET=PROBE
+3
+*SOLID SECTION, ELSET=MESH, MATERIAL=STEEL
+8.,
+*MATERIAL, NAME=STEEL
+*ELASTIC
+ 210000., 0.3
+**
+** ------------------------------------------------------------
+** STEP: static tension
+** BCs: left edge restrained in X (nodes 1 and 4);
+**      node 1 also fixed in Y -> no rigid-body modes
+** ------------------------------------------------------------
+*STEP
+*STATIC
+*BOUNDARY
+LEFTEDGE, 1, 1
+1, 2, 2
+*CLOAD
+2, 1, 12000.
+3, 1, 12000.
+*NODE PRINT, NSET=PROBE, FREQUENCY=1
+U,
+*END STEP
+** PROBE 3

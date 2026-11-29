@@ -1,0 +1,48 @@
+*HEADING
+Cantilever beam under tip load - static analysis (units: mm, N, MPa)
+** L = 250 mm, cross-section 16 x 16 mm, E = 70000 MPa, nu = 0.33
+** 11 nodes, 10 B31 elements along X axis
+*NODE
+1,    0.,    0.,    0.
+2,   25.,    0.,    0.
+3,   50.,    0.,    0.
+4,   75.,    0.,    0.
+5,  100.,    0.,    0.
+6,  125.,    0.,    0.
+7,  150.,    0.,    0.
+8,  175.,    0.,    0.
+9,  200.,    0.,    0.
+10, 225.,    0.,    0.
+11, 250.,    0.,    0.
+*ELEMENT, TYPE=B31, ELSET=BEAMALL
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*NSET, NSET=TIP
+11,
+*MATERIAL, NAME=ALUM
+*ELASTIC
+70000., 0.33
+*BEAM SECTION, ELSET=BEAMALL, MATERIAL=ALUM, SECTION=RECT
+16., 16.
+0., 1., 0.
+** ----------------------------------------------------------------
+** Static step: clamp root (node 1, DOF 1-6), tip load P = -80 N in Y
+** ----------------------------------------------------------------
+*STEP
+*STATIC
+*BOUNDARY
+1, 1, 6
+*CLOAD
+11, 2, -80.
+*NODE PRINT, NSET=TIP, FREQUENCY=1
+U,
+*END STEP
+** PROBE 11

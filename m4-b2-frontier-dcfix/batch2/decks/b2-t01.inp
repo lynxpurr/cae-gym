@@ -1,0 +1,64 @@
+** =====================================================================
+** Torsion shaft - static structural analysis
+** Units: mm, N, MPa (torque in N*mm)
+** Geometry: L = 40 mm along X, solid circular section d = 6 mm (r = 3)
+** Fixed at x=0, torque +200 N*mm about X (DOF 4) at x=40
+** Elements: B31 (2-node Timoshenko beam), 8 elements / 9 nodes
+** =====================================================================
+*HEADING
+Torsion shaft L=40mm d=6mm, clamped at x=0, torque 200 N.mm about +X
+** ---------------------------------------------------------------------
+** Nodes
+*NODE
+1,    0., 0., 0.
+2,    5., 0., 0.
+3,   10., 0., 0.
+4,   15., 0., 0.
+5,   20., 0., 0.
+6,   25., 0., 0.
+7,   30., 0., 0.
+8,   35., 0., 0.
+9,   40., 0., 0.
+** ---------------------------------------------------------------------
+** Elements
+*ELEMENT, TYPE=B31, ELSET=EALL
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+** ---------------------------------------------------------------------
+** Node sets
+*NSET, NSET=NFIX
+1,
+*NSET, NSET=NLOAD
+9,
+** ---------------------------------------------------------------------
+** Material: linear elastic steel
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+** ---------------------------------------------------------------------
+** Beam section: solid circular cross-section, radius = 3.0 mm
+** Data line 1: r ; Data line 2: n1-direction cosines (valid, nonzero)
+*BEAM SECTION, ELSET=EALL, MATERIAL=STEEL, SECTION=CIRC
+3.0
+0., 1., 0.
+** ---------------------------------------------------------------------
+** Step: static
+*STEP
+*STATIC
+** Fully clamp end at x = 0 (all 6 DOF) - no rigid body modes
+*BOUNDARY
+1, 1, 6
+** Concentrated torque about +X applied at free-end node 9 (rotation DOF 4)
+*CLOAD
+9, 4, 200.
+** Print displacements/rotations (U1-U6, includes UR1 = U4) at loaded node
+*NODE PRINT, NSET=NLOAD
+U
+*END STEP
+** PROBE 9

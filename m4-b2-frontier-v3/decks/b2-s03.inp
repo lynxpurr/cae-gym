@@ -1,0 +1,114 @@
+** =========================================================
+** Simply supported beam - concentrated load at midspan
+** Units: mm, N, MPa
+** L = 240 mm (X axis), square cross-section 12 x 12 mm
+** E = 210000 MPa, nu = 0.3, P = 90 N in -Y at x = 120 mm
+** Mesh: 24 B31 beam elements, 25 nodes (spacing 10 mm)
+** Expected U2 at midspan ~ -0.0714 mm (PL^3/48EI)
+** =========================================================
+*HEADING
+Simply supported B31 beam - static point load at midspan
+**
+** ---------------------------- NODES ----------------------------
+*NODE
+1,    0., 0., 0.
+2,   10., 0., 0.
+3,   20., 0., 0.
+4,   30., 0., 0.
+5,   40., 0., 0.
+6,   50., 0., 0.
+7,   60., 0., 0.
+8,   70., 0., 0.
+9,   80., 0., 0.
+10,  90., 0., 0.
+11, 100., 0., 0.
+12, 110., 0., 0.
+13, 120., 0., 0.
+14, 130., 0., 0.
+15, 140., 0., 0.
+16, 150., 0., 0.
+17, 160., 0., 0.
+18, 170., 0., 0.
+19, 180., 0., 0.
+20, 190., 0., 0.
+21, 200., 0., 0.
+22, 210., 0., 0.
+23, 220., 0., 0.
+24, 230., 0., 0.
+25, 240., 0., 0.
+**
+** --------------------------- ELEMENTS --------------------------
+*ELEMENT, TYPE=B31, ELSET=EBEAM
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+11, 11, 12
+12, 12, 13
+13, 13, 14
+14, 14, 15
+15, 15, 16
+16, 16, 17
+17, 17, 18
+18, 18, 19
+19, 19, 20
+20, 20, 21
+21, 21, 22
+22, 22, 23
+23, 23, 24
+24, 24, 25
+**
+** ----------------------------- SETS ----------------------------
+*NSET, NSET=NPIN
+1,
+*NSET, NSET=NROLLER
+25,
+*NSET, NSET=NMEAS
+13,
+**
+** --------------------------- MATERIAL --------------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** ------------------------- BEAM SECTION ------------------------
+** RECT: a = 12 (along n1), b = 12 (along n2), n1 = global Y
+*BEAM SECTION, ELSET=EBEAM, MATERIAL=STEEL, SECTION=RECT
+12., 12., 0., 1., 0.
+**
+** ============================== STEP ===========================
+*STEP
+*STATIC
+1., 1.
+**
+** Pin support at x = 0: fix translations (DOF 1-3)
+*BOUNDARY
+NPIN, 1, 3
+** Rigid-body restraints: torsion about beam axis (DOF 4)
+** and out-of-plane swing (DOF 5) at the pin; these remove
+** the remaining rigid-body modes without affecting the
+** in-plane (XY) bending solution
+NPIN, 4, 5
+** Roller support at x = L: fix vertical translation (DOF 2)
+NROLLER, 2, 2
+**
+** Point load: P = 90 N downward (-Y) at x = 120 mm (node 13)
+*CLOAD
+NMEAS, 2, -90.
+**
+** Print displacement U at the loaded/measurement node
+*NODE PRINT, NSET=NMEAS, FREQUENCY=1
+U,
+** Field output for post-processing
+*NODE FILE, FREQUENCY=1
+U, RF
+*EL FILE, FREQUENCY=1
+S,
+*END STEP
+** PROBE 13

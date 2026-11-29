@@ -1,0 +1,76 @@
+** CANTILEVER BEAM - STATIC STRUCTURAL ANALYSIS
+** UNITS: mm, N, MPa
+** L = 150 mm (X axis, root at x=0), SQUARE SECTION 6 mm x 6 mm
+** E = 70000 MPa, NU = 0.33, TIP LOAD P = 180 N IN -Y AT x = L
+*HEADING
+CANTILEVER BEAM - B31 ELEMENTS - STATIC BENDING
+**
+** -----------------------------------------------
+** NODES (11 nodes, 10 elements along length)
+** -----------------------------------------------
+*NODE
+1,    0., 0., 0.
+2,   15., 0., 0.
+3,   30., 0., 0.
+4,   45., 0., 0.
+5,   60., 0., 0.
+6,   75., 0., 0.
+7,   90., 0., 0.
+8,  105., 0., 0.
+9,  120., 0., 0.
+10, 135., 0., 0.
+11, 150., 0., 0.
+**
+** -----------------------------------------------
+** ELEMENTS - B31 TIMOSHENKO BEAM ELEMENTS
+** -----------------------------------------------
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+**
+** NODE SETS
+**
+*NSET, NSET=ROOT
+1,
+*NSET, NSET=TIP
+11,
+**
+** -----------------------------------------------
+** MATERIAL - LINEAR ELASTIC
+** -----------------------------------------------
+*MATERIAL, NAME=AL
+*ELASTIC
+70000., 0.33
+**
+** BEAM SECTION - RECTANGULAR 6 x 6 mm
+** SECOND DATA LINE GIVES LOCAL N1 DIRECTION
+** -----------------------------------------------
+*BEAM SECTION, ELSET=BEAM, MATERIAL=AL, SECTION=RECT
+6., 6.
+0., 0., 1.
+**
+** -----------------------------------------------
+** STEP - STATIC ANALYSIS
+** -----------------------------------------------
+*STEP
+*STATIC
+1., 1.
+** FULLY CLAMP ROOT NODE (ALL 6 DOF) - NO RIGID BODY MODES
+*BOUNDARY
+1, 1, 6, 0.
+** CONCENTRATED TIP LOAD, -Y DIRECTION
+*CLOAD
+11, 2, -180.
+** NODE OUTPUT REQUEST FOR MEASUREMENT NODE
+*NODE PRINT, NSET=TIP, FREQUENCY=1
+U,
+*END STEP
+** PROBE 11

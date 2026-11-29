@@ -1,0 +1,35 @@
+*Heading
+Corrected model - two 1500 N point loads in DOF 1, pin + single-DOF support per spec
+*Node, nset=NALL
+1, 0.0, 0.0
+2, 1.0, 0.0
+3, 2.0, 0.0
+4, 3.0, 0.0
+5, 4.0, 0.0
+6, 5.0, 0.0
+*Element, type=T2D2, elset=BAR
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+*Solid Section, elset=BAR, material=STEEL
+1.0E-02,
+*Material, name=STEEL
+*Elastic
+2.0E11, 0.3
+*Boundary
+6, 1, 1
+1, 1, 2
+*Step, name=LOAD, nlgeom=NO
+*Static
+*Cload
+3, 1, 1500.0
+4, 1, 1500.0
+*Node Print, nset=NALL
+U, RF
+*Node File
+U, RF
+*El File
+S, E
+*End Step

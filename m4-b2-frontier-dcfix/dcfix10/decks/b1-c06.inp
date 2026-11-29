@@ -1,0 +1,42 @@
+** CANTILEVER BEAM - STATIC ANALYSIS - UNITS: mm, N, MPa
+** FIX: invalid *UNITS option dataline removed (its third field caused
+**      the Input File Processor error); everything else unchanged.
+*HEADING
+CANTILEVER BEAM L=100 MM, 8X8 MM SECTION, TIP LOAD P=150 N IN -Y
+*NODE
+      1,    0.,    0.,    0.
+      2,   12.5,   0.,    0.
+      3,   25.,    0.,    0.
+      4,   37.5,   0.,    0.
+      5,   50.,    0.,    0.
+      6,   62.5,   0.,    0.
+      7,   75.,    0.,    0.
+      8,   87.5,   0.,    0.
+      9,  100.,    0.,    0.
+*ELEMENT, TYPE=B31, ELSET=BEAMS
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+*NSET, NSET=TIP
+9,
+*MATERIAL, NAME=AL
+*ELASTIC
+70000., 0.33
+*BEAM SECTION, ELSET=BEAMS, MATERIAL=AL, SECTION=RECT
+8., 8.
+0., 1., 0.
+*STEP
+*STATIC
+*BOUNDARY
+1, 1, 6, 0.
+*CLOAD
+9, 2, -150.
+*NODE PRINT, NSET=TIP
+U,
+*END STEP
+** PROBE 9

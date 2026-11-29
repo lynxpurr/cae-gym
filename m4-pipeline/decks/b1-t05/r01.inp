@@ -1,0 +1,59 @@
+** ==================================================================
+** Abaqus 2024 input file - Static torsion of a solid circular shaft
+** Units: mm, N, MPa (torque in N.mm)
+** Geometry: L = 120 mm along +X, solid circular section d = 10 mm
+**           (B31 beam, SECTION=CIRCLE with radius r = 5.0 mm)
+** Mesh: 9 nodes, 8 B31 elements (15 mm spacing)
+** BC: node 1 (x=0) fully clamped (ENCASTRE, all 6 DOF)
+** Load: CLOAD on DOF 4 (rotation about X) at node 9 (x=L): -1500 N.mm
+**       (torque vector in -X, clockwise viewed from +X)
+** Measure: UR1 at node 9; analytic check UR1 = -T*L/(G*J) ~ -2.27e-3 rad
+** ==================================================================
+*HEADING
+STATIC TORSION OF SOLID CIRCULAR SHAFT (B31 BEAM, UNITS mm-N-MPa)
+**
+*NODE
+1,   0., 0., 0.
+2,  15., 0., 0.
+3,  30., 0., 0.
+4,  45., 0., 0.
+5,  60., 0., 0.
+6,  75., 0., 0.
+7,  90., 0., 0.
+8, 105., 0., 0.
+9, 120., 0., 0.
+**
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+**
+*NSET, NSET=NFIX
+1,
+*NSET, NSET=NTIP
+9,
+**
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=STEEL, SECTION=CIRCLE
+5., 0., 1., 0.
+** (data line: radius = 5.0 mm ; n1 direction = global Y)
+**
+*STEP
+*STATIC
+1., 1.
+*BOUNDARY
+NFIX, ENCASTRE
+*CLOAD
+NTIP, 4, -1500.
+*NODE PRINT, NSET=NTIP, FREQUENCY=1
+U,
+*END STEP
+** PROBE 9

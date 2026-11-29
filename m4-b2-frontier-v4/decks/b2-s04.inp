@@ -1,0 +1,83 @@
+*HEADING
+Simply supported beam - static point load (units: mm, N, MPa)
+L = 90 mm along X, 6 x 6 mm square section, E = 70000, nu = 0.33
+P = 40 N downward (-Y) at x = 60 mm (node 13), B31 elements (18 elements)
+**
+*NODE
+1,    0., 0., 0.
+2,    5., 0., 0.
+3,   10., 0., 0.
+4,   15., 0., 0.
+5,   20., 0., 0.
+6,   25., 0., 0.
+7,   30., 0., 0.
+8,   35., 0., 0.
+9,   40., 0., 0.
+10,  45., 0., 0.
+11,  50., 0., 0.
+12,  55., 0., 0.
+13,  60., 0., 0.
+14,  65., 0., 0.
+15,  70., 0., 0.
+16,  75., 0., 0.
+17,  80., 0., 0.
+18,  85., 0., 0.
+19,  90., 0., 0.
+**
+*ELEMENT, TYPE=B31, ELSET=BEAM_EL
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+11, 11, 12
+12, 12, 13
+13, 13, 14
+14, 14, 15
+15, 15, 16
+16, 16, 17
+17, 17, 18
+18, 18, 19
+**
+*NSET, NSET=NPIN
+1,
+*NSET, NSET=NROLLER
+19,
+*NSET, NSET=NLOAD
+13,
+**
+*MATERIAL, NAME=AL7075
+*ELASTIC
+70000., 0.33
+**
+*BEAM SECTION, ELSET=BEAM_EL, MATERIAL=AL7075, SECTION=RECT
+6., 6.
+0., 1., 0.
+**
+*STEP
+*STATIC
+**
+** Pin at x = 0: all translations fixed (U1, U2, U3)
+** UR1 fixed to prevent rigid-body rotation about beam axis (3D torsion mode)
+*BOUNDARY
+NPIN, 1, 3
+NPIN, 4, 4
+** Roller at x = L: vertical translation fixed
+** U3 also fixed to prevent out-of-plane rigid-body rotation about Y axis
+NROLLER, 2, 3
+**
+** Concentrated load P = 40 N in -Y at x = 60 mm (node 13)
+*CLOAD
+NLOAD, 2, -40.
+**
+** Print vertical displacement (DOF 2) at loaded node to .dat file
+*NODE PRINT, NSET=NLOAD, FREQUENCY=1
+U,
+*END STEP
+**
+** PROBE 13

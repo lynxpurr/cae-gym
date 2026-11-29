@@ -1,0 +1,62 @@
+** =====================================================================
+** Plane-stress rectangular membrane under uniform uniaxial tension
+** Units: mm, N, MPa
+** Geometry: 100 (X) x 50 (Y) mm, thickness 3 mm
+** Material: linear elastic, E = 70000 MPa, nu = 0.33
+** BC: left edge (x=0) ux = 0; node 1 also uy = 0 (no rigid-body modes)
+** Load: sigma = 40 MPa on right edge (x=100), consistent nodal forces
+**       Total = 40 * 50 * 3 = 6000 N  (corners 1500 N, mid 3000 N)
+** Mesh: 4 x 2 CPS4R plane-stress elements (5 x 3 nodes)
+** Expected ux at right edge ~ sigma*L/E = 40*100/70000 = 0.0571 mm
+** =====================================================================
+*HEADING
+Plane-stress membrane, uniform tension on right edge (mm-N-MPa)
+*NODE, NSET=NALL
+1,  0.,  0., 0.
+2, 25.,  0., 0.
+3, 50.,  0., 0.
+4, 75.,  0., 0.
+5, 100.,  0., 0.
+6,  0., 25., 0.
+7, 25., 25., 0.
+8, 50., 25., 0.
+9, 75., 25., 0.
+10, 100., 25., 0.
+11,  0., 50., 0.
+12, 25., 50., 0.
+13, 50., 50., 0.
+14, 75., 50., 0.
+15, 100., 50., 0.
+*NSET, NSET=LEFT
+1, 6, 11
+*NSET, NSET=LOADED
+5, 10, 15
+*NSET, NSET=PROBE
+5
+*ELEMENT, TYPE=CPS4R, ELSET=ALL
+1, 1, 2, 7, 6
+2, 2, 3, 8, 7
+3, 3, 4, 9, 8
+4, 4, 5, 10, 9
+5, 6, 7, 12, 11
+6, 7, 8, 13, 12
+7, 8, 9, 14, 13
+8, 9, 10, 15, 14
+*SOLID SECTION, ELSET=ALL, MATERIAL=ALU
+3.0
+*MATERIAL, NAME=ALU
+*ELASTIC
+70000., 0.33
+*STEP
+*STATIC
+*BOUNDARY
+LEFT, 1, 1
+1, 2, 2
+*CLOAD
+5, 1, 1500.
+10, 1, 3000.
+15, 1, 1500.
+*NODE PRINT, NSET=PROBE, FREQUENCY=1
+U,
+*END STEP
+** PROBE 5

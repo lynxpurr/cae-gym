@@ -1,0 +1,47 @@
+*HEADING
+TORSION SHAFT - STATIC TORSION ABOUT X (UNITS: mm, N, MPa)
+** L = 50 mm, d = 14 mm, E = 210000 MPa, NU = 0.3
+** Torque = -800 N.mm about X at free end (node 11)
+*NODE, NSET=NALL
+1,  0.0, 0.0, 0.0
+2,  5.0, 0.0, 0.0
+3, 10.0, 0.0, 0.0
+4, 15.0, 0.0, 0.0
+5, 20.0, 0.0, 0.0
+6, 25.0, 0.0, 0.0
+7, 30.0, 0.0, 0.0
+8, 35.0, 0.0, 0.0
+9, 40.0, 0.0, 0.0
+10, 45.0, 0.0, 0.0
+11, 50.0, 0.0, 0.0
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*NSET, NSET=FIXED
+1,
+*NSET, NSET=TIP
+11,
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=STEEL, SECTION=CIRC
+7.
+0., 1., 0.
+*STEP
+*STATIC
+*BOUNDARY
+1, 1, 6
+*CLOAD
+11, 4, -800.
+*NODE PRINT, NSET=TIP, FREQUENCY=1
+U,
+*END STEP
+** PROBE 11

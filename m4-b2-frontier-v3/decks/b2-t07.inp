@@ -1,0 +1,73 @@
+** =====================================================================
+** ABAQUS 2024 INPUT FILE
+** STATIC TORSION OF A SOLID CIRCULAR CANTILEVER SHAFT (B31 BEAMS)
+** UNITS: mm, N, MPa
+** L = 180 mm (X axis), d = 20 mm solid circular section
+** E = 70000 MPa, nu = 0.33, Torque = +8000 N.mm about X at x = L
+** =====================================================================
+*HEADING
+TORSION SHAFT - CLAMPED AT X=0, TORQUE AT FREE END X=180
+**
+** ------------------------------ NODES -------------------------------
+** 11 nodes, 10 B31 elements along length (spacing = 18 mm)
+*NODE
+1,    0., 0., 0.
+2,   18., 0., 0.
+3,   36., 0., 0.
+4,   54., 0., 0.
+5,   72., 0., 0.
+6,   90., 0., 0.
+7,  108., 0., 0.
+8,  126., 0., 0.
+9,  144., 0., 0.
+10, 162., 0., 0.
+11, 180., 0., 0.
+**
+** ---------------------------- ELEMENTS ------------------------------
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+**
+** ---------------------------- NODE SETS -----------------------------
+*NSET, NSET=NFIX
+1
+*NSET, NSET=NLOAD
+11
+**
+** ---------------------------- MATERIAL ------------------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+70000., 0.33
+**
+** --------------------------- BEAM SECTION ---------------------------
+** SECTION=CIRC uses the radius: r = 10.0 mm (d = 20 mm)
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=STEEL, SECTION=CIRC
+10.
+0., 1., 0.
+**
+** ------------------------------ STEP --------------------------------
+*STEP
+*STATIC
+**
+** CLAMP ROOT NODE 1: ALL 6 DOF FIXED (NO RIGID-BODY MODES)
+*BOUNDARY
+1, 1, 6
+**
+** CONCENTRATED TORQUE AT FREE END NODE 11:
+** DOF 4 = UR1 (ROTATION ABOUT X), +8000 N.mm (+X, CCW FROM +X)
+*CLOAD
+11, 4, 8000.
+**
+** NODE PRINT FOR MEASUREMENT NODE (U INCLUDES UR1 TWIST)
+*NODE PRINT, NSET=NLOAD
+U
+*END STEP
+** PROBE 11

@@ -1,0 +1,44 @@
+*HEADING
+Torsion shaft - B31 beams, fixed at x=0, CLOAD DOF4 = -1500 N.mm at free end
+** Units: mm, N, MPa
+*NODE, NSET=NALL
+1,  0., 0., 0.
+2, 15., 0., 0.
+3, 30., 0., 0.
+4, 45., 0., 0.
+5, 60., 0., 0.
+6, 75., 0., 0.
+7, 90., 0., 0.
+8, 105., 0., 0.
+9, 120., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+*NSET, NSET=BASE
+1,
+*NSET, NSET=TIP
+9,
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=STEEL, SECTION=CIRC
+5.
+0., 0., 1.
+**
+*STEP
+*STATIC
+*BOUNDARY
+BASE, 1, 6
+*CLOAD
+9, 4, -1500.
+*NODE PRINT, NSET=TIP, FREQUENCY=1
+U,
+*END STEP
+**
+** PROBE 9

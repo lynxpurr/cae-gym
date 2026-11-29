@@ -1,0 +1,81 @@
+** =====================================================================
+** Abaqus 2024 Input File
+** Torsion of a solid circular shaft (B31 beam elements)
+** Units: mm, N, MPa (consistent: stress MPa, torque N*mm, rotation rad)
+** Geometry: L = 120 mm along X, clamped at x=0, free end at x=120
+**           solid circular cross-section, d = 16 mm (radius = 8 mm)
+** Material: E = 210000 MPa, nu = 0.3 (G = 80769.23 MPa)
+** Load: concentrated torque about +X (DOF 4) = +4000 N*mm at free end
+** Expected analytic twist: T*L/(G*J), J = pi*d^4/32 = 6433.98 mm^4
+**   -> UR1 ~ 9.24e-4 rad at the loaded node
+** =====================================================================
+*HEADING
+Torsion shaft - B31 beams, clamped-free, end torque about X
+**
+** ------------------------------- NODES -------------------------------
+*NODE, NSET=NALL
+1,    0.,   0.,   0.
+2,   10.,   0.,   0.
+3,   20.,   0.,   0.
+4,   30.,   0.,   0.
+5,   40.,   0.,   0.
+6,   50.,   0.,   0.
+7,   60.,   0.,   0.
+8,   70.,   0.,   0.
+9,   80.,   0.,   0.
+10,  90.,   0.,   0.
+11, 100.,   0.,   0.
+12, 110.,   0.,   0.
+13, 120.,   0.,   0.
+**
+** Node sets: fixed end (x=0) and loaded/measurement end (x=L)
+*NSET, NSET=NFIX
+1,
+*NSET, NSET=NLOAD
+13,
+**
+** ------------------------------ ELEMENTS ----------------------------
+** 12 B31 beam elements along the shaft axis (>= 8 required)
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+11, 11, 12
+12, 12, 13
+**
+** ------------------------------ MATERIAL ----------------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** --------------------------- BEAM SECTION ---------------------------
+** Circular solid section, radius = 8.0 mm (d = 16 mm)
+** n1 cross-section direction = global Y (irrelevant for axisymmetric
+** circular section, but specified explicitly)
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=STEEL, SECTION=CIRCLE
+8.
+0., 1., 0.
+**
+** ------------------------------- STEP -------------------------------
+*STEP
+*STATIC
+1., 1.
+** Fully clamp the root node (all 6 DOF) -> no rigid-body modes
+*BOUNDARY
+NFIX, ENCASTRE
+** Concentrated torque about +X (right-hand rule, DOF 4 = UR1)
+** +4000 N*mm at the free-end node 13
+*CLOAD
+NLOAD, 4, 4000.
+** Print displacements (U1-U3, UR1-UR3) for the loaded node to .dat
+*NODE PRINT, NSET=NLOAD
+U,
+*END STEP
+** PROBE 13

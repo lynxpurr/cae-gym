@@ -1,0 +1,55 @@
+{
+ "host": "host-a",
+ "date": "2026-10-05",
+ "version": {
+  "abaqus": "2024",
+  "sequence": "2023_09_21-20.55.25 RELr426 190762",
+  "install_root": "<abaqus install dir>",
+  "commands": "<abaqus command dir>",
+  "kernel_python": "3.10.5",
+  "license": "FlexNet 本机许可"
+ },
+ "headless": {
+  "method": "bash direct",
+  "exit_codes_trusted": false,
+  "truth_chain": "verified: .sta 'COMPLETED SUCCESSFULLY' + .dat AT NODE blocks",
+  "gotcha": ".dat 表头是间隔字符(N O D E  O U T P U T),naive grep 会漏;按 AT NODE 块解析"
+ },
+ "cases": {
+  "s1_cantilever": {
+   "u2_tip": -0.1918,
+   "analytic": -0.190476,
+   "shear_corrected": -0.19196,
+   "rel_err_pct": 0.69,
+   "tol_pct": 3,
+   "pass": true,
+   "dc_wall_s": 3.35,
+   "solve_wall_s": 3.19
+  },
+  "s2_tension": {
+   "u1": 0.0047619,
+   "u2": -0.0014286,
+   "analytic_u1": 0.0047619,
+   "rel_err_pct": 0.0,
+   "tol_pct": 1,
+   "pass": true,
+   "dc_wall_s": 2.96,
+   "solve_wall_s": 3.13
+  },
+  "s3_ssbeam": {
+   "u2_mid": -0.012262,
+   "analytic": -0.011905,
+   "shear_corrected": -0.012276,
+   "rel_err_pct": 3.0,
+   "tol_pct": 5,
+   "pass": true,
+   "dc_wall_s": 3.0,
+   "solve_wall_s": 3.11
+  }
+ },
+ "notes": [
+  "B31 Timoshenko 剪切修正与理论吻合 <0.1%(S1/S3)",
+  "2024 内核 Python 3.10.5(abaqus_agent 文档的 Py2.7 是 2021 时代)",
+  "单题全链(datacheck+solve)约 6.3s 含 license checkout"
+ ]
+}

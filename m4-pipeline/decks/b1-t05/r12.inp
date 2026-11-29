@@ -1,0 +1,34 @@
+*Heading
+Corrected B31 beam model
+*Node
+1, 0.0, 0.0, 0.0
+2, 125.0, 0.0, 0.0
+3, 250.0, 0.0, 0.0
+4, 375.0, 0.0, 0.0
+5, 500.0, 0.0, 0.0
+6, 625.0, 0.0, 0.0
+7, 750.0, 0.0, 0.0
+8, 875.0, 0.0, 0.0
+9, 1000.0, 0.0, 0.0
+*Element, type=B31, elset=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+*Material, name=STEEL
+*Elastic
+210000., 0.3
+*Beam Section, elset=BEAM, material=STEEL, section=RECT
+20., 20.
+0., 0., 1.
+*Step
+*Static
+*Boundary
+1, 1, 6
+*Cload
+4, 2, -1500.
+*End Step

@@ -1,0 +1,37 @@
+*Heading
+1D axial bar
+*Node, nset=NALL
+1, 0.0, 0.0, 0.0
+2, 1.0, 0.0, 0.0
+3, 2.0, 0.0, 0.0
+4, 3.0, 0.0, 0.0
+5, 4.0, 0.0, 0.0
+6, 5.0, 0.0, 0.0
+7, 6.0, 0.0, 0.0
+8, 7.0, 0.0, 0.0
+9, 8.0, 0.0, 0.0
+*Element, type=T3D2, elset=EALL
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+*Nset, nset=NFIX
+1,
+*Material, name=MAT
+*Elastic
+1000.0, 0.0
+*Solid Section, elset=EALL, material=MAT
+1.0,
+*Boundary
+NFIX, 1, 1, 0.0
+*Step
+*Static
+*Cload
+4, 1, 500.0
+*Node File
+U
+*End Step

@@ -1,0 +1,32 @@
+*HEADING
+Plane-stress membrane 120 x 60 x 5 mm, uniaxial tension 100 MPa (units: mm-N-MPa)
+*NODE
+1, 0., 0.
+2, 120., 0.
+3, 120., 60.
+4, 0., 60.
+*ELEMENT, TYPE=CPS4R, ELSET=MESH
+1, 1, 2, 3, 4
+*SOLID SECTION, ELSET=MESH, MATERIAL=STEEL
+5.
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+*NSET, NSET=RIGHT
+2, 3
+*NSET, NSET=PROBE
+2,
+*STEP
+*STATIC
+*BOUNDARY
+1, 1, 1
+4, 1, 1
+1, 2, 2
+*CLOAD
+** Total force = 100 MPa * 60 mm * 5 mm = 30000 N, split 15000 N per right-edge node
+2, 1, 15000.
+3, 1, 15000.
+*NODE PRINT, NSET=PROBE
+U,
+*END STEP
+** PROBE 2

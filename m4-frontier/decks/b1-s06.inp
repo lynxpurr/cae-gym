@@ -1,0 +1,87 @@
+*HEADING
+Simply supported beam, L=180 mm, 10x10 mm square section, B31 elements
+Units: mm, N, MPa (E in MPa)
+**
+** Nodes: 19 nodes, 10 mm spacing, beam axis along X
+*NODE
+1, 0., 0., 0.
+2, 10., 0., 0.
+3, 20., 0., 0.
+4, 30., 0., 0.
+5, 40., 0., 0.
+6, 50., 0., 0.
+7, 60., 0., 0.
+8, 70., 0., 0.
+9, 80., 0., 0.
+10, 90., 0., 0.
+11, 100., 0., 0.
+12, 110., 0., 0.
+13, 120., 0., 0.
+14, 130., 0., 0.
+15, 140., 0., 0.
+16, 150., 0., 0.
+17, 160., 0., 0.
+18, 170., 0., 0.
+19, 180., 0., 0.
+**
+** 18 B31 beam elements
+*ELEMENT, TYPE=B31, ELSET=EBEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+11, 11, 12
+12, 12, 13
+13, 13, 14
+14, 14, 15
+15, 15, 16
+16, 16, 17
+17, 17, 18
+18, 18, 19
+**
+** Node sets
+*NSET, NSET=NPIN
+1,
+*NSET, NSET=NROLL
+19,
+*NSET, NSET=NLOAD
+7,
+**
+** Material: linear elastic, E = 70000 MPa, nu = 0.33
+*MATERIAL, NAME=ALU
+*ELASTIC
+70000., 0.33
+**
+** Beam section: rectangular 10 mm x 10 mm, n1 along global Z
+*BEAM SECTION, ELSET=EBEAM, MATERIAL=ALU, SECTION=RECT
+10., 10.
+0., 0., 1.
+**
+*STEP
+*STATIC
+**
+** Pin at x=0: all translations fixed (DOF 1-3) plus torsion restraint (DOF 4)
+** to remove rigid-body rotation about the beam axis
+*BOUNDARY
+NPIN, 1, 3
+NPIN, 4, 4
+** Roller at x=L: vertical translation fixed (DOF 2) plus lateral restraint (DOF 3)
+** to remove out-of-plane rigid-body rotation (no effect on in-plane response)
+NROLL, 2, 2
+NROLL, 3, 3
+**
+** Concentrated load P = 80 N in -Y at x = 60 mm (node 7, DOF 2)
+*CLOAD
+NLOAD, 2, -80.
+**
+** Print vertical displacement at loaded node to .dat file
+*NODE PRINT, NSET=NLOAD
+U,
+*END STEP
+** PROBE 7

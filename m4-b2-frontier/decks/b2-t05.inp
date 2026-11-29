@@ -1,0 +1,73 @@
+** ------------------------------------------------------------------
+** Torsion shaft - static structural analysis (Abaqus 2024)
+** Units: mm, N, MPa
+** L = 120 mm along X, solid circular section d = 16 mm (r = 8 mm)
+** Fixed end: x = 0 (all 6 DOF)
+** Free end: x = 120 mm, concentrated torque +4000 N.mm about +X (DOF 4)
+** Element type: B31 (2-node Timoshenko beam), 12 elements / 13 nodes
+** ------------------------------------------------------------------
+*HEADING
+ TORSION SHAFT - TWIST ABOUT X, B31 BEAM ELEMENTS
+**
+** Node definitions along the X axis (spacing 10 mm)
+*NODE
+1,    0., 0., 0.
+2,   10., 0., 0.
+3,   20., 0., 0.
+4,   30., 0., 0.
+5,   40., 0., 0.
+6,   50., 0., 0.
+7,   60., 0., 0.
+8,   70., 0., 0.
+9,   80., 0., 0.
+10,  90., 0., 0.
+11, 100., 0., 0.
+12, 110., 0., 0.
+13, 120., 0., 0.
+**
+** Beam elements (B31) along the shaft axis
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+11, 11, 12
+12, 12, 13
+**
+** Linear elastic material (MPa)
+*MATERIAL, NAME=STEEL
+*ELASTIC
+ 210000., 0.3
+**
+** Solid circular beam section, radius = 8 mm, n1 = global Y
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=STEEL, SECTION=CIRC
+ 8.
+ 0., 1., 0.
+**
+** Node set for the loaded / measurement end
+*NSET, NSET=FREEEND
+ 13,
+**
+** ------------------------------- STEP -------------------------------
+*STEP
+*STATIC
+**
+** Fully clamped root at x = 0 (all 6 DOF) - removes rigid-body modes
+*BOUNDARY
+ 1, 1, 6
+**
+** Concentrated torque about +X applied at free end node 13 (DOF 4)
+*CLOAD
+ 13, 4, 4000.
+**
+** Print displacements/rotations at measurement node (U includes UR1)
+*NODE PRINT, NSET=FREEEND
+ U
+*END STEP
+** PROBE 13

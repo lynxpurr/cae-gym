@@ -1,0 +1,62 @@
+*HEADING
+CANTILEVER BEAM - TIP TRANSVERSE LOAD - PROBE: UR1 @ NODE 9
+** ===============================================================
+** UNITS: mm, N, MPa   (E [MPa], forces [N], geometry [mm])
+**
+** FIX vs rejected submission:
+**   n1 of *BEAM SECTION was (1.,0.,0.): with RECT 10 x 40 this put the
+**   40 mm depth along Z -> bending about STRONG axis (I = 53333 mm^4,
+**   16x too stiff) -> UR1 = 1/16 of reference (-93.75% error).
+**   Corrected to n1 = (0.,0.,1.): weak-axis bending,
+**   I = 10^3 * 40 / 12 = 3333.33 mm^4.
+** Verified: load at tip N9 (DOF 3, -100 N), ENCASTRE at N1,
+**           probe output UR1 at node 9, units mm-N-MPa.
+** Analytical check: UR1(N9) = -P*L^2/(2*E*I)
+**                         = -100*400^2/(2*210000*3333.333)
+**                         = -1.1429E-02 rad
+** ===============================================================
+*NODE, NSET=NALL
+1, 0.,   0., 0.
+2, 0.,  50., 0.
+3, 0., 100., 0.
+4, 0., 150., 0.
+5, 0., 200., 0.
+6, 0., 250., 0.
+7, 0., 300., 0.
+8, 0., 350., 0.
+9, 0., 400., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+*NSET, NSET=FIXED
+1,
+*NSET, NSET=PROBE
+9,
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+*BEAM SECTION, ELSET=BEAM, MATERIAL=STEEL, SECTION=RECT
+10., 40.
+0., 0., 1.
+** n1 along Z: 10 mm (n1) x 40 mm (n2 = X) -> weak axis resists Z-bending
+*BOUNDARY
+FIXED, ENCASTRE
+*STEP
+*STATIC
+*CLOAD
+9, 3, -100.
+*OUTPUT, FIELD
+*NODE OUTPUT
+U, UR
+*OUTPUT, HISTORY
+*NODE OUTPUT, NSET=PROBE
+UR1
+*NODE PRINT, NSET=PROBE, FREQUENCY=1
+UR1
+*END STEP

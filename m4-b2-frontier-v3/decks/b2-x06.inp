@@ -1,0 +1,37 @@
+** Abaqus 2024 Input File
+** Plane-stress rectangular membrane under uniaxial tension
+** Units: mm, N, MPa
+** Geometry: 200 (X) x 100 (Y) mm, thickness 8 mm
+** Material: E = 210000 MPa, nu = 0.3
+** Left edge (x=0) restrained in X; node 1 also fixed in Y
+** Right edge (x=200): uniform traction sigma = 30 MPa applied as
+** consistent nodal forces (total = 30*100*8 = 24000 N, 12000 N/node)
+*HEADING
+ Plane stress membrane 200x100x8 mm with 30 MPa edge tension
+*NODE
+ 1,    0.,   0., 0.
+ 2,  200.,   0., 0.
+ 3,  200., 100., 0.
+ 4,    0., 100., 0.
+*ELEMENT, TYPE=CPS4R, ELSET=MEMBRANE
+ 1, 1, 2, 3, 4
+*MATERIAL, NAME=STEEL
+*ELASTIC
+ 210000., 0.3
+*SOLID SECTION, ELSET=MEMBRANE, MATERIAL=STEEL
+ 8.
+*NSET, NSET=MEAS
+ 2
+*STEP
+*STATIC
+*BOUNDARY
+ 1, 1, 1
+ 4, 1, 1
+ 1, 2, 2
+*CLOAD
+ 2, 1, 12000.
+ 3, 1, 12000.
+*NODE PRINT, NSET=MEAS
+ U,
+*END STEP
+** PROBE 2

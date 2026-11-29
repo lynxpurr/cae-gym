@@ -1,0 +1,38 @@
+*HEADING
+CANTILEVER BEAM - B31 ELEMENTS - TIP LOAD AT NODE 4
+** =========================================================
+** UNITS: mm, N, MPa
+** PROBE NODE: 4   (TIP / LOAD APPLICATION POINT)
+** =========================================================
+*NODE
+1,      0.0,             0.0, 0.0
+2,    333.333333333,     0.0, 0.0
+3,    666.666666667,     0.0, 0.0
+** PROBE NODE 4 -- TIP
+4,   1000.0,             0.0, 0.0
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000.0, 0.3
+*BEAM SECTION, ELSET=BEAM, MATERIAL=STEEL, SECTION=RECT
+50.0, 50.0, 0.0, 1.0, 0.0
+*NSET, NSET=FIXED_END
+1,
+*NSET, NSET=TIP
+4,
+*BOUNDARY
+1, 1, 6
+*STEP
+*STATIC
+*CLOAD
+4, 2, 10000.0
+*NODE PRINT, NSET=TIP, FREQUENCY=1
+U,
+*EL PRINT, ELSET=BEAM, FREQUENCY=1
+S,
+*NODE FILE, NSET=TIP
+U,
+*END STEP

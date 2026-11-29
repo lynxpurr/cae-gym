@@ -1,0 +1,70 @@
+*HEADING
+Simply supported beam - static analysis, midspan point load
+Units: mm, N, MPa
+**
+** Nodes: 13 nodes, 12 elements, spacing 20 mm
+**
+*NODE, NSET=NALL
+1,    0., 0., 0.
+2,   20., 0., 0.
+3,   40., 0., 0.
+4,   60., 0., 0.
+5,   80., 0., 0.
+6,  100., 0., 0.
+7,  120., 0., 0.
+8,  140., 0., 0.
+9,  160., 0., 0.
+10, 180., 0., 0.
+11, 200., 0., 0.
+12, 220., 0., 0.
+13, 240., 0., 0.
+**
+*ELEMENT, TYPE=B31, ELSET=EBEAM
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+11, 11, 12
+12, 12, 13
+**
+** Measurement node (loaded node at x = 120 mm)
+**
+*NSET, NSET=NLOAD
+7,
+**
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+*BEAM SECTION, ELSET=EBEAM, MATERIAL=STEEL, SECTION=RECT
+12., 12.
+0., 0., -1.
+**
+*STEP
+*STATIC
+**
+** Pin at x = 0 (all translations fixed)
+*BOUNDARY
+1, 1, 3, 0.
+** Suppress torsional rigid-body mode (no effect on planar solution)
+1, 4, 4, 0.
+**
+** Roller at x = L (vertical translation fixed)
+13, 2, 2, 0.
+** Suppress out-of-plane rigid-body rotation (no effect on planar solution)
+13, 3, 3, 0.
+**
+** Concentrated load P = 90 N downward (-Y) at x = 120 mm
+*CLOAD
+7, 2, -90.
+**
+*NODE PRINT, NSET=NLOAD, FREQUENCY=1
+U,
+*END STEP
+** PROBE 7

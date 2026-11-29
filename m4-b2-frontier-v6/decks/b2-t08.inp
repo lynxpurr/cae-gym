@@ -1,0 +1,67 @@
+** ============================================================
+** Torsion shaft - static structural analysis
+** Units: mm, N, MPa  (E in MPa, torque in N*mm)
+** Geometry: L = 200 mm along X, solid circular section d = 12 mm
+** Mesh: 10 B31 beam elements, 11 nodes (spaced 20 mm)
+** Node 1  : x = 0   (clamped end)
+** Node 11 : x = 200 (loaded / measurement end)
+** ============================================================
+*HEADING
+TORSION SHAFT - STATIC, B31 BEAM ELEMENTS, mm-N-MPa
+** ------------------------------------------------------------
+** Node definitions
+*NODE
+1,    0.0, 0.0, 0.0
+2,   20.0, 0.0, 0.0
+3,   40.0, 0.0, 0.0
+4,   60.0, 0.0, 0.0
+5,   80.0, 0.0, 0.0
+6,  100.0, 0.0, 0.0
+7,  120.0, 0.0, 0.0
+8,  140.0, 0.0, 0.0
+9,  160.0, 0.0, 0.0
+10, 180.0, 0.0, 0.0
+11, 200.0, 0.0, 0.0
+** ------------------------------------------------------------
+** Element definitions (2-node Timoshenko beams)
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+** ------------------------------------------------------------
+** Node sets
+*NSET, NSET=FIXED
+1,
+*NSET, NSET=LOADED
+11,
+** ------------------------------------------------------------
+** Material (linear elastic)
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000.0, 0.3
+** ------------------------------------------------------------
+** Beam section: solid circular, radius = 6 mm
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=STEEL, SECTION=CIRC
+6.0,
+0.0, 1.0, 0.0
+** ------------------------------------------------------------
+** Step: static torsion load
+** Fully clamp node 1 (DOF 1-6); apply torque Mx = -6000 N*mm
+** on rotational DOF 4 of node 11 (torque vector in -X)
+*STEP, NAME=STATIC_TORSION
+*STATIC
+*BOUNDARY
+1, 1, 6, 0.0
+*CLOAD
+11, 4, -6000.0
+*NODE PRINT, NSET=LOADED, FREQUENCY=1
+U,
+*END STEP
+** PROBE 11

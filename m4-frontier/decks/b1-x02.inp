@@ -1,0 +1,91 @@
+** ============================================================
+** Abaqus 2024 Input File
+** Plane-stress rectangular membrane under uniform uniaxial tension
+** Units: mm - N - MPa  (E in MPa, forces in N, lengths in mm)
+** Geometry: 20 mm (X) x 10 mm (Y), thickness 1 mm
+** ============================================================
+*HEADING
+CPS4R plane-stress membrane, sigma = 100 MPa tension on right edge
+**
+** ------------------------------------------------------------
+** Nodes (5 x 3 grid, spacing 5 mm x 5 mm)
+** ------------------------------------------------------------
+*NODE
+1,    0.,    0.
+2,    5.,    0.
+3,   10.,    0.
+4,   15.,    0.
+5,   20.,    0.
+6,    0.,    5.
+7,    5.,    5.
+8,   10.,    5.
+9,   15.,    5.
+10,  20.,    5.
+11,   0.,   10.
+12,   5.,   10.
+13,  10.,   10.
+14,  15.,   10.
+15,  20.,   10.
+**
+** ------------------------------------------------------------
+** Elements: CPS4R (4-node plane stress, reduced integration)
+** ------------------------------------------------------------
+*ELEMENT, TYPE=CPS4R, ELSET=MESH
+1,  1,  2,  7,  6
+2,  2,  3,  8,  7
+3,  3,  4,  9,  8
+4,  4,  5, 10,  9
+5,  6,  7, 12, 11
+6,  7,  8, 13, 12
+7,  8,  9, 14, 13
+8,  9, 10, 15, 14
+**
+** ------------------------------------------------------------
+** Node sets
+** ------------------------------------------------------------
+*NSET, NSET=LEFTEDGE
+1, 6, 11
+*NSET, NSET=RIGHTEDGE
+5, 10, 15
+*NSET, NSET=MEASNODE
+5
+**
+** ------------------------------------------------------------
+** Material: linear elastic, E = 210000 MPa, nu = 0.3
+** ------------------------------------------------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** ------------------------------------------------------------
+** Section: plane-stress solid, thickness 1 mm
+** ------------------------------------------------------------
+*SOLID SECTION, ELSET=MESH, MATERIAL=STEEL
+1.,
+**
+** ------------------------------------------------------------
+** Step: static
+** ------------------------------------------------------------
+*STEP
+*STATIC
+**
+** Boundary conditions:
+** Left edge (x=0) restrained in X; node 1 also fixed in Y
+** (prevents rigid-body translation and rotation)
+*BOUNDARY
+LEFTEDGE, 1, 1, 0.
+1, 2, 2, 0.
+**
+** Load: uniform traction sigma = 100 MPa on right edge (x=20)
+** Total force = 100 MPa * 10 mm * 1 mm = 1000 N
+** Consistent nodal forces: end nodes 250 N, middle node 500 N
+*CLOAD
+5, 1, 250.
+10, 1, 500.
+15, 1, 250.
+**
+** Output: displacements at measurement node (right edge, loaded)
+*NODE PRINT, NSET=MEASNODE
+U,
+*END STEP
+** PROBE 5

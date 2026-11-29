@@ -1,0 +1,26 @@
+{
+  "run_id": "c1-sft-v11-ckpt27-rp105",
+  "arm": "C1",
+  "model": "Qwen3-4B-Instruct-2507",
+  "model_path": "Qwen3-4B-Instruct-2507",
+  "adapter": "output/m45-sft-v11/run-lora-e5/checkpoint-27",
+  "sft_dataset": {
+    "train": 133,
+    "heldout": 10,
+    "source_md5": "7f611dfe6dca8cd23ab47286e33e681b",
+    "admission": "tutorial r0_pass AND r1_pass | trajectory arm-ok/solved_round=1 + R0 纯函数复验硬门",
+    "composition": "88 tutorial (source_md5 7f611dfe6dca8cd23ab47286e33e681b) + 45 trajectory (A 臂 ok 23 ∪ B 臂 solved_round=1 22, 并集 24/24 全覆盖)",
+    "dataset_file": "m45-corpus/sft/train-v11.jsonl",
+    "manifest": "m45-corpus/sft/DATASET-v11.json"
+  },
+  "framework": "vllm 0.31.0 (py3.13.12)",
+  "temperature": 0.0,
+  "max_new_tokens": 16384,
+  "seed": 20261006,
+  "repetition_penalty": 1.05,
+  "date": "2026-10-07",
+  "author_machine": "host-a",
+  "problems": 24,
+  "decks_extracted": 24,
+  "infer_wall_s": 670.8
+}

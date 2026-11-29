@@ -1,0 +1,81 @@
+** ABAQUS 2024 INPUT FILE
+** CANTILEVER BEAM, STATIC STRUCTURAL ANALYSIS
+** UNITS: MM, N, MPA (CONSISTENT)
+** GEOMETRY: L = 150 MM ALONG X, SQUARE SECTION 6 MM X 6 MM
+** MATERIAL: LINEAR ELASTIC, E = 70000 MPA, NU = 0.33
+** BC: ROOT NODE (X=0) CLAMPED, DOF 1-6
+** LOAD: P = 180 N IN -Y AT TIP NODE (X=150)
+** MESH: 10 X B31 BEAM ELEMENTS
+*HEADING
+    CANTILEVER BEAM - TIP TRANSVERSE LOAD
+**
+** ---------------------------------------------------------------
+** NODE DEFINITIONS (X FROM 0 TO 150 MM, SPACING 15 MM)
+** ---------------------------------------------------------------
+*NODE
+1,    0.,   0.,   0.
+2,   15.,   0.,   0.
+3,   30.,   0.,   0.
+4,   45.,   0.,   0.
+5,   60.,   0.,   0.
+6,   75.,   0.,   0.
+7,   90.,   0.,   0.
+8,  105.,   0.,   0.
+9,  120.,   0.,   0.
+10, 135.,   0.,   0.
+11, 150.,   0.,   0.
+**
+** ---------------------------------------------------------------
+** ELEMENT DEFINITIONS - B31 (2-NODE TIMOSHENKO BEAM)
+** ---------------------------------------------------------------
+*ELEMENT, TYPE=B31, ELSET=EBEAM
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+**
+** ---------------------------------------------------------------
+** NODE SETS
+** ---------------------------------------------------------------
+*NSET, NSET=ROOT
+1,
+*NSET, NSET=TIP
+11,
+**
+** ---------------------------------------------------------------
+** MATERIAL DEFINITION
+** ---------------------------------------------------------------
+*MATERIAL, NAME=ALUMINUM
+*ELASTIC
+70000., 0.33
+**
+** ---------------------------------------------------------------
+** BEAM SECTION - RECTANGLE 6 MM X 6 MM (N1 ALONG GLOBAL Z)
+** ---------------------------------------------------------------
+*BEAM SECTION, ELSET=EBEAM, MATERIAL=ALUMINUM, SECTION=RECT
+6., 6.
+0., 0., 1.
+**
+** ---------------------------------------------------------------
+** STEP: STATIC STRUCTURAL ANALYSIS
+** ---------------------------------------------------------------
+*STEP
+*STATIC
+1., 1.
+** FULLY CLAMPED ROOT - ALL 6 DOF (NO RIGID BODY MODES)
+*BOUNDARY
+ROOT, 1, 6, 0.
+** CONCENTRATED TIP LOAD, -Y DIRECTION
+*CLOAD
+TIP, 2, -180.
+** PRINT TRANSLATIONAL DISPLACEMENT AT TIP NODE
+*NODE PRINT, NSET=TIP
+U,
+*END STEP
+** PROBE 11

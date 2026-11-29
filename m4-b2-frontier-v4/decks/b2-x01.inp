@@ -1,0 +1,33 @@
+*HEADING
+Plane-stress rectangular membrane under uniaxial tension
+Units: mm, N, MPa
+*NODE
+1,    0.0,   0.0, 0.0
+2,   50.0,   0.0, 0.0
+3,   50.0,  25.0, 0.0
+4,    0.0,  25.0, 0.0
+*ELEMENT, TYPE=CPS4R, ELSET=PLATE
+1, 1, 2, 3, 4
+*NSET, NSET=LEFT
+1, 4
+*NSET, NSET=RIGHT
+2, 3
+*NSET, NSET=PROBE
+2
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+*SOLID SECTION, ELSET=PLATE, MATERIAL=STEEL
+2.0
+*STEP
+*STATIC
+*BOUNDARY
+LEFT, 1, 1
+1, 2, 2
+*CLOAD
+2, 1, 1250.
+3, 1, 1250.
+*NODE PRINT, NSET=PROBE
+U,
+*END STEP
+** PROBE 2

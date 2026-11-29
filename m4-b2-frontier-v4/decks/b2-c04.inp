@@ -1,0 +1,77 @@
+** CANTILEVER BEAM - STATIC BENDING TEST
+** UNITS: mm, N, MPa
+** L = 250 mm (X AXIS, ROOT AT X=0), SQUARE SECTION 16 x 16 mm
+** E = 70000 MPa, NU = 0.33, TIP LOAD P = 80 N IN -Y
+*HEADING
+CANTILEVER BEAM B31 STATIC ANALYSIS
+**
+** -----------------------------------------------
+** NODES (10 B31 ELEMENTS, 11 NODES, SPACING 25 mm)
+** -----------------------------------------------
+*NODE
+1,    0., 0., 0.
+2,   25., 0., 0.
+3,   50., 0., 0.
+4,   75., 0., 0.
+5,  100., 0., 0.
+6,  125., 0., 0.
+7,  150., 0., 0.
+8,  175., 0., 0.
+9,  200., 0., 0.
+10, 225., 0., 0.
+11, 250., 0., 0.
+**
+** -----------------------------------------------
+** ELEMENTS
+** -----------------------------------------------
+*ELEMENT, TYPE=B31, ELSET=BEAMALL
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+**
+** NODE SETS
+*NSET, NSET=ROOT
+1,
+*NSET, NSET=TIP
+11,
+**
+** -----------------------------------------------
+** MATERIAL (LINEAR ELASTIC)
+** -----------------------------------------------
+*MATERIAL, NAME=ALUM
+*ELASTIC
+70000., 0.33
+**
+** -----------------------------------------------
+** BEAM SECTION (SQUARE 16 x 16 mm, n1-ALONG Z)
+** -----------------------------------------------
+*BEAM SECTION, ELSET=BEAMALL, MATERIAL=ALUM, SECTION=RECT
+0., 0., 1.
+16., 16.
+**
+** -----------------------------------------------
+** STEP: STATIC
+** -----------------------------------------------
+*STEP
+*STATIC
+**
+** CLAMPED ROOT (ALL 6 DOF) - REMOVES RIGID BODY MODES
+*BOUNDARY
+1, 1, 6
+**
+** TIP LOAD: P = 80 N IN NEGATIVE Y AT FREE END (x = L)
+*CLOAD
+11, 2, -80.
+**
+** PRINT DISPLACEMENT (U) AT LOADED TIP NODE
+*NODE PRINT, NSET=TIP
+U,
+*END STEP
+** PROBE 11

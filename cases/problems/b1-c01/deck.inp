@@ -1,0 +1,45 @@
+*HEADING
+b1-c01 cantilever B31 L=100 h=10 E=210000 P=-100 dof2
+Analytic(Timoshenko): U2_tip = PL^3/3EI + PL/GAs, As=A/1.2
+*NODE
+1, 0, 0., 0.
+2, 10, 0., 0.
+3, 20, 0., 0.
+4, 30, 0., 0.
+5, 40, 0., 0.
+6, 50, 0., 0.
+7, 60, 0., 0.
+8, 70, 0., 0.
+9, 80, 0., 0.
+10, 90, 0., 0.
+11, 100, 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*MATERIAL, NAME=MAT
+*ELASTIC
+210000, 0.3
+*BEAM SECTION, ELSET=BEAM, MATERIAL=MAT, SECTION=RECT
+10, 10
+0., 0., 1.
+*NSET, NSET=BASE
+1,
+*NSET, NSET=TIP
+11,
+*BOUNDARY
+BASE, ENCASTRE
+*STEP
+*STATIC
+*CLOAD
+11, 2, -100
+*NODE PRINT, NSET=TIP
+U,
+*END STEP

@@ -1,0 +1,69 @@
+*HEADING
+Simply supported beam, L=180 mm, 8x8 mm square section, midspan point load P=70 N (-Y)
+Units: mm, N, MPa
+**
+** ------------------- NODES -------------------
+*NODE
+1,    0., 0., 0.
+2,   18., 0., 0.
+3,   36., 0., 0.
+4,   54., 0., 0.
+5,   72., 0., 0.
+6,   90., 0., 0.
+7,  108., 0., 0.
+8,  126., 0., 0.
+9,  144., 0., 0.
+10, 162., 0., 0.
+11, 180., 0., 0.
+**
+** ------------------- ELEMENTS -------------------
+*ELEMENT, TYPE=B31, ELSET=EBEAM
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+**
+** ------------------- SETS -------------------
+*NSET, NSET=NLOAD
+5,
+**
+** ------------------- MATERIAL -------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** ------------------- BEAM SECTION -------------------
+*BEAM SECTION, ELSET=EBEAM, MATERIAL=STEEL, SECTION=RECT
+8., 8.
+0., 0., -1.
+**
+** ------------------- STEP: STATIC -------------------
+*STEP
+*STATIC
+**
+** Pin at x=0: fix translations 1-3; fix torsion DOF 4 to remove out-of-plane
+** rigid-body mode (DOF 5 remains free for in-plane bending rotation).
+*BOUNDARY
+1, 1, 3
+1, 4, 4
+** Roller at x=L: fix vertical translation 2; fix lateral DOF 3 to remove
+** out-of-plane rigid-body mode (DOF 1 remains free for in-plane bending
+** rotation). DOF 6 remains free at both supports as required.
+11, 2, 2
+11, 3, 3
+**
+** Concentrated load P = 70 N downward (-Y) at x = 45 mm (node 4)
+*CLOAD
+4, 2, -70.
+**
+** Print displacements at loaded node
+*NODE PRINT, NSET=NLOAD
+U,
+*END STEP
+** PROBE 5

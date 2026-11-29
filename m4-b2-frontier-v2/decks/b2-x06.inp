@@ -1,0 +1,45 @@
+** Abaqus 2024 Input File
+** Plane-stress rectangular membrane under uniform uniaxial tension
+** Units: mm, N, MPa
+** Geometry: 200 (X) x 100 (Y), thickness = 8 mm
+** Total tensile force = 30 MPa * 100 mm * 8 mm = 24000 N
+**   split as consistent nodal forces (12000 N each) on right-edge nodes
+*HEADING
+Plane-stress membrane under uniform tension (mm-N-MPa)
+*NODE
+      1,    0.000,    0.000,    0.000
+      2,  200.000,    0.000,    0.000
+      3,  200.000,  100.000,    0.000
+      4,    0.000,  100.000,    0.000
+*ELEMENT, TYPE=CPS4R, ELSET=MEMPANE
+1, 1, 2, 3, 4
+*NSET, NSET=MEASNODE
+2,
+*SOLID SECTION, ELSET=MEMPANE, MATERIAL=STEEL
+8.,
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** STEP: static structural
+**
+*STEP, NAME=STATIC_TENSION
+*STATIC
+**
+** Left edge (x=0) restrained in X; node 1 also fixed in Y
+** (prevents X translation, Z rotation, and Y translation of rigid body)
+*BOUNDARY
+1, 1, 1
+4, 1, 1
+1, 2, 2
+**
+** Consistent nodal forces on right edge (x=200), +X direction
+*CLOAD
+2, 1, 12000.
+3, 1, 12000.
+**
+** Print displacement at measurement node
+*NODE PRINT, NSET=MEASNODE, FREQUENCY=1
+U,
+*END STEP
+** PROBE 2

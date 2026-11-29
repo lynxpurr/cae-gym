@@ -1,0 +1,72 @@
+** ==========================================================
+** Simply supported beam - static bending (units: mm, N, MPa)
+** L = 150 mm, 10 x 10 mm square section, B31 elements
+** E = 210000 MPa, nu = 0.3, P = 150 N in -Y at x = 75 mm
+** ==========================================================
+*HEADING
+SIMPLY SUPPORTED B31 BEAM - MIDSPAN POINT LOAD
+**
+*NODE
+1, 0., 0., 0.
+2, 12.5, 0., 0.
+3, 25., 0., 0.
+4, 37.5, 0., 0.
+5, 50., 0., 0.
+6, 62.5, 0., 0.
+7, 75., 0., 0.
+8, 87.5, 0., 0.
+9, 100., 0., 0.
+10, 112.5, 0., 0.
+11, 125., 0., 0.
+12, 137.5, 0., 0.
+13, 150., 0., 0.
+**
+*ELEMENT, TYPE=B31, ELSET=BEAMALL
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+11, 11, 12
+12, 12, 13
+**
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+*BEAM SECTION, ELSET=BEAMALL, MATERIAL=STEEL, SECTION=RECT
+10., 10.
+0., 0., 1.
+**
+** Node sets (loaded/measure node set must exist for *NODE PRINT)
+*NSET, NSET=SUPPORT_PIN
+1,
+*NSET, NSET=SUPPORT_ROLL
+13,
+*NSET, NSET=NLOAD
+7,
+**
+*STEP
+*STATIC
+** Pin at x = 0: translations fixed; DOF 4 and 5 fixed to
+** remove rigid-body spin about beam axis and about Y axis
+*BOUNDARY
+SUPPORT_PIN, 1, 1
+SUPPORT_PIN, 2, 2
+SUPPORT_PIN, 3, 3
+SUPPORT_PIN, 4, 4
+SUPPORT_PIN, 5, 5
+** Roller at x = L: vertical translation fixed
+SUPPORT_ROLL, 2, 2
+** Concentrated force P = 150 N downward at midspan node
+*CLOAD
+NLOAD, 2, -150.
+*NODE PRINT, NSET=NLOAD
+U,
+*END STEP
+** PROBE 7

@@ -1,0 +1,61 @@
+*HEADING
+TORSION SHAFT - STATIC ANALYSIS (UNITS: mm, N, MPa)
+**
+** Geometry : L = 200 mm along X, clamped at x=0, free end at x=200
+** Section  : solid circular, diameter d = 12 mm (radius r = 6 mm)
+** Material : linear elastic, E = 210000 MPa, nu = 0.3
+** Load     : concentrated torque about X, CLOAD DOF 4 = -6000 N.mm
+**            at free-end node (torque vector pointing in -X)
+** Mesh     : 10 B31 beam elements along the length
+**
+*NODE, NSET=NALL
+1,    0., 0., 0.
+2,   20., 0., 0.
+3,   40., 0., 0.
+4,   60., 0., 0.
+5,   80., 0., 0.
+6,  100., 0., 0.
+7,  120., 0., 0.
+8,  140., 0., 0.
+9,  160., 0., 0.
+10, 180., 0., 0.
+11, 200., 0., 0.
+**
+*NSET, NSET=FIX
+1,
+*NSET, NSET=LOADEND
+11,
+**
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+**
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=STEEL, SECTION=CIRCLE
+6.
+0., 1., 0.
+**
+** ----------------------------------------------------------------
+** STEP: static torsion (fully clamped root prevents rigid-body modes)
+** ----------------------------------------------------------------
+*STEP
+*STATIC
+*BOUNDARY
+FIX, 1, 6, 0.
+*CLOAD
+11, 4, -6000.
+*NODE PRINT, NSET=LOADEND, FREQUENCY=1
+U,
+*END STEP
+** PROBE 11

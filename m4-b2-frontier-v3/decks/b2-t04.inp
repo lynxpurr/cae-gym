@@ -1,0 +1,68 @@
+** --------------------------------------------------------------
+** Torsion shaft - static structural analysis (Abaqus 2024)
+** Units: mm, N, MPa
+** Geometry: L = 100 mm along +X, solid circular section d = 6 mm
+**           (radius r = 3 mm); root fully clamped at x = 0
+** Load: concentrated torque Mx = -300 N.mm (DOF 4) at free end
+**       node 11 (x = 100), torque vector pointing in -X
+** Mesh: 10 B31 beam elements (11 nodes), spacing 10 mm
+** Measure: twist rotation UR1 at loaded end node 11
+** --------------------------------------------------------------
+*HEADING
+Torsion shaft - B31 beam elements - cantilever with end torque
+**
+*NODE
+1, 0., 0., 0.
+2, 10., 0., 0.
+3, 20., 0., 0.
+4, 30., 0., 0.
+5, 40., 0., 0.
+6, 50., 0., 0.
+7, 60., 0., 0.
+8, 70., 0., 0.
+9, 80., 0., 0.
+10, 90., 0., 0.
+11, 100., 0., 0.
+**
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+**
+*NSET, NSET=LOADNODE
+11,
+**
+*MATERIAL, NAME=STEEL
+*ELASTIC
+70000., 0.33
+**
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=STEEL, SECTION=CIRC
+3.,
+0., 0., 1.
+**
+** --------------------------------------------------------------
+*STEP
+*STATIC
+**
+** Fully clamp root node 1 (all 6 DOF) - removes all rigid body modes
+*BOUNDARY
+1, ENCASTRE
+**
+** Concentrated torque about X: -300 N.mm at loaded end node 11
+** (clockwise when viewed from +X looking toward origin)
+*CLOAD
+11, 4, -300.
+**
+** Print displacement/rotation output (U1-U3, UR1-UR3) at measurement node
+*NODE PRINT, NSET=LOADNODE, FREQUENCY=1
+U,
+**
+*END STEP
+** PROBE 11

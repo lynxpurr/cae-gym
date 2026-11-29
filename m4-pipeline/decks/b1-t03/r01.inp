@@ -1,0 +1,67 @@
+** =====================================================
+** Abaqus 2024 Static Structural Input File
+** Torsion shaft: L = 150 mm (X axis), solid circular d = 16 mm
+** Units: mm, N, MPa
+** Fixed at x=0 (all 6 DOF), torque 5000 N.mm (+X) at x=L via CLOAD DOF 4
+** 10 x B31 beam elements, 11 nodes
+** =====================================================
+*HEADING
+TORSION SHAFT - B31 BEAM, STATIC, TORQUE +5000 N.mm ABOUT +X
+**
+** ---------------- NODES ----------------
+*NODE
+1,    0.0, 0.0, 0.0
+2,   15.0, 0.0, 0.0
+3,   30.0, 0.0, 0.0
+4,   45.0, 0.0, 0.0
+5,   60.0, 0.0, 0.0
+6,   75.0, 0.0, 0.0
+7,   90.0, 0.0, 0.0
+8,  105.0, 0.0, 0.0
+9,  120.0, 0.0, 0.0
+10, 135.0, 0.0, 0.0
+11, 150.0, 0.0, 0.0
+**
+** ---------------- ELEMENTS ----------------
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+**
+** ---------------- SETS ----------------
+*NSET, NSET=TIP
+11
+**
+** ---------------- MATERIAL ----------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** ---------------- BEAM SECTION ----------------
+** SECTION=CIRC : data line = radius r (= d/2 = 8 mm)
+** second data line = approximate n1 direction (not critical for circular section)
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=STEEL, SECTION=CIRC
+8.
+0., 0., -1.
+**
+** ---------------- STEP ----------------
+*STEP
+*STATIC
+** Fully clamped end at x = 0 (all 6 DOF) -> no rigid-body modes
+*BOUNDARY
+1, 1, 6
+** Concentrated torque about +X at free end node 11 (DOF 4 = UR1)
+*CLOAD
+11, 4, 5000.
+** Print displacements/rotations (U includes UR1) at loaded end node
+*NODE PRINT, NSET=TIP
+U,
+*END STEP
+** PROBE 11

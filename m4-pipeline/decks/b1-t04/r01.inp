@@ -1,0 +1,58 @@
+*HEADING
+Torsion shaft - L=80 mm along X, solid circular section d=8 mm
+** Units: mm, N, MPa
+**
+** Nodes: 9 nodes, 10 mm spacing, x = 0 to 80
+*NODE
+1,  0., 0., 0.
+2, 10., 0., 0.
+3, 20., 0., 0.
+4, 30., 0., 0.
+5, 40., 0., 0.
+6, 50., 0., 0.
+7, 60., 0., 0.
+8, 70., 0., 0.
+9, 80., 0., 0.
+**
+** 8 two-node B31 beam elements along X
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+**
+** Loaded-end node set
+*NSET, NSET=FREEEND
+9,
+**
+** Linear elastic material: E = 70000 MPa, nu = 0.33
+*MATERIAL, NAME=STEEL
+*ELASTIC
+70000., 0.33
+**
+** Solid circular beam section, radius = 4.0 mm, n1 = global Z
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=STEEL, SECTION=CIRCLE
+4.0
+0., 0., 1.
+**
+** Static step
+*STEP
+*STATIC
+**
+** Fully clamp root node (x = 0): DOF 1-6 fixed (no rigid-body modes)
+*BOUNDARY
+1, 1, 6, 0.
+**
+** Concentrated torque +500 N.mm about +X at free end (DOF 4 = UR1)
+*CLOAD
+9, 4, 500.
+**
+** Print displacements/rotations (U, includes UR1) at loaded end
+*NODE PRINT, NSET=FREEEND
+U,
+*END STEP
+** PROBE 9

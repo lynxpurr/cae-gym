@@ -1,0 +1,59 @@
+*HEADING
+Cantilever beam, L=100 mm, 16x16 mm square section, B31 elements
+Units: mm, N, MPa
+** ---------------------------------------------------------------
+** NODE DEFINITIONS (11 nodes, 10 elements along X, spacing 10 mm)
+*NODE, NSET=NALL
+1,    0., 0., 0.
+2,   10., 0., 0.
+3,   20., 0., 0.
+4,   30., 0., 0.
+5,   40., 0., 0.
+6,   50., 0., 0.
+7,   60., 0., 0.
+8,   70., 0., 0.
+9,   80., 0., 0.
+10,  90., 0., 0.
+11, 100., 0., 0.
+** ---------------------------------------------------------------
+** ELEMENT DEFINITIONS (B31 beam elements)
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+** ---------------------------------------------------------------
+** NODE SET FOR MEASUREMENT NODE (loaded tip)
+*NSET, NSET=TIP
+11,
+** ---------------------------------------------------------------
+** MATERIAL (linear elastic, E=70000 MPa, nu=0.33)
+*MATERIAL, NAME=ALUM
+*ELASTIC
+70000., 0.33
+** ---------------------------------------------------------------
+** BEAM SECTION (square 16 x 16 mm), n1-direction = Z
+*BEAM SECTION, ELSET=BEAM, MATERIAL=ALUM, SECTION=RECT
+16., 16.
+0., 0., 1.
+** ---------------------------------------------------------------
+** ANALYSIS STEP
+*STEP
+*STATIC
+** Fully clamped root (all 6 DOF fixed at node 1)
+*BOUNDARY
+1, 1, 6
+** Concentrated tip load: P = 220 N in -Y (DOF 2)
+*CLOAD
+11, 2, -220.
+** Print displacement at loaded tip node
+*NODE PRINT, NSET=TIP
+U,
+*END STEP
+** PROBE 11

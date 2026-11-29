@@ -1,0 +1,65 @@
+*HEADING
+Simply supported beam, L=150 mm, 10x10 mm square section, midspan point load P=150 N (-Y)
+Units: mm, N, MPa
+**
+** ------------------- NODES -------------------
+*NODE
+1,    0., 0., 0.
+2,   18.75, 0., 0.
+3,   37.5, 0., 0.
+4,   56.25, 0., 0.
+5,   75., 0., 0.
+6,   93.75, 0., 0.
+7,  112.5, 0., 0.
+8,  131.25, 0., 0.
+9,  150., 0., 0.
+**
+** ------------------- ELEMENTS -------------------
+*ELEMENT, TYPE=B31, ELSET=EBEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+**
+** ------------------- SETS -------------------
+*NSET, NSET=NLOAD
+5,
+**
+** ------------------- MATERIAL -------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** ------------------- BEAM SECTION -------------------
+*BEAM SECTION, ELSET=EBEAM, MATERIAL=STEEL, SECTION=RECT
+10., 10.
+0., 0., -1.
+**
+** ------------------- STEP: STATIC ANALYSIS -------------------
+*STEP
+*STATIC
+**
+** Pin at x=0: fix translations (DOF 1-3); DOF 4-5 added to remove
+** out-of-plane rigid-body modes (DOF 6 remains free for in-plane bending).
+*BOUNDARY
+1, 1, 3
+1, 4, 5
+**
+** Roller at x=L: fix vertical translation (DOF 2); DOF 3 left free
+** to allow lateral displacement of the support (DOF 6 remains free).
+9, 2
+9, 3
+**
+** Concentrated load P = 150 N downward (-Y) at midspan node 5
+*CLOAD
+5, 2, -150.
+**
+** Print displacements (U) at loaded node 5
+*NODE PRINT, NSET=NLOAD
+U,
+*END STEP
+** PROBE 5

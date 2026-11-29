@@ -1,0 +1,14 @@
+{
+ "source": "AbaqusAgent(LIRAM-LIN) tutorials_details（上游 database/raw/）。其内容是 Abaqus 基准问题手册的转写，不随本仓分发：自行获取该文件后用 scripts/extract_tutorial_corpus.py --source 重建",
+ "source_md5": "7f611dfe6dca8cd23ab47286e33e681b",
+ "count": 104,
+ "split_rule": "sha256(cid) % 100 < 12",
+ "split": {
+  "train": 94,
+  "heldout": 10
+ },
+ "r0": {
+  "pass": 102,
+  "hard_fail": 2
+ }
+}

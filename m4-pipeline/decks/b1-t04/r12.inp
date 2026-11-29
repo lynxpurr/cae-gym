@@ -1,0 +1,35 @@
+*Heading
+Corrected deck: cantilever beam L=40 (x in [0,40]), B31 elements,
+tip node 4 at x=40 loaded with +500, root node 1 clamped (DOF 1-6)
+*Node
+1, 0.0, 0.0, 0.0
+2, 5.0, 0.0, 0.0
+3, 10.0, 0.0, 0.0
+5, 15.0, 0.0, 0.0
+6, 20.0, 0.0, 0.0
+7, 25.0, 0.0, 0.0
+8, 30.0, 0.0, 0.0
+9, 35.0, 0.0, 0.0
+4, 40.0, 0.0, 0.0
+*Element, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 5
+4, 5, 6
+5, 6, 7
+6, 7, 8
+7, 8, 9
+8, 9, 4
+*Material, NAME=STEEL
+*Elastic
+210000.0, 0.3
+*Beam Section, ELSET=BEAM, MATERIAL=STEEL, SECTION=RECT
+1.0, 1.0
+0.0, 0.0, -1.0
+*Boundary
+1, 1, 6
+*Step, NAME=LOAD
+*Static
+*Cload
+4, 2, 500.0
+*End Step

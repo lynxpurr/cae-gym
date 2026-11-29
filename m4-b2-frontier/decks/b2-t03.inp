@@ -1,0 +1,68 @@
+** ============================================================
+** Torsion shaft - static structural analysis (Abaqus 2024)
+** Units: mm, N, MPa (consistent: stress MPa, torque N-mm)
+** Geometry: L = 80 mm along X, solid circular section d = 12 mm
+** Fixed end: node 1 at x = 0 (all 6 DOF)
+** Load: torque 1500 N-mm about +X applied at free end node 9
+**       (CLOAD on DOF 4, positive = moment vector in +X)
+** Mesh: 8 x B31 beam elements, 9 nodes
+** ============================================================
+*HEADING
+ Torsion shaft - B31 beam elements, twist about X
+**
+** ---------------------------- NODES --------------------------
+*NODE, NSET=NALL
+1,   0., 0., 0.
+2,  10., 0., 0.
+3,  20., 0., 0.
+4,  30., 0., 0.
+5,  40., 0., 0.
+6,  50., 0., 0.
+7,  60., 0., 0.
+8,  70., 0., 0.
+9,  80., 0., 0.
+**
+*NSET, NSET=FIXED
+1,
+*NSET, NSET=LOADED
+9,
+**
+** -------------------------- ELEMENTS ------------------------
+*ELEMENT, TYPE=B31, ELSET=EBEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+**
+** -------------------------- MATERIAL ------------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+ 210000., 0.3
+**
+** ----------------------- BEAM SECTION -----------------------
+** SECTION=CIRCULAR: first data line = radius (d = 12 mm)
+** second data line = approximate n1 direction (transverse)
+*BEAM SECTION, ELSET=EBEAM, MATERIAL=STEEL, SECTION=CIRCULAR
+ 6.,
+ 0., 1., 0.
+**
+** ============================================================
+** STEP: static, clamped root, applied torque at free end
+** Clamping node 1 (DOF 1-6) removes all rigid-body modes
+** ============================================================
+*STEP
+*STATIC
+*BOUNDARY
+FIXED, 1, 6, 0.
+*CLOAD
+9, 4, 1500.
+**
+** Node print: U (includes UR1 = twist about X) at loaded node
+*NODE PRINT, NSET=LOADED, FREQUENCY=1
+U,
+*END STEP
+** PROBE 9

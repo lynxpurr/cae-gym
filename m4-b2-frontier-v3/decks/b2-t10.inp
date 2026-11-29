@@ -1,0 +1,78 @@
+** =====================================================================
+** TORSION SHAFT - STATIC STRUCTURAL ANALYSIS
+** Cantilever beam along X, length L = 50 mm, fixed at x = 0
+** Solid circular section, diameter d = 14 mm (radius r = 7 mm)
+** Units: mm, N, MPa (torque in N*mm, E in MPa)
+** Element type: B31 (2-node Timoshenko beam)
+** =====================================================================
+*HEADING
+ TORSION SHAFT - B31 BEAM STATIC ANALYSIS
+**
+** ---------------------------------------------------------------------
+** NODES (11 nodes, 10 elements along length, spacing 5 mm)
+** ---------------------------------------------------------------------
+*NODE
+1,  0., 0., 0.
+2,  5., 0., 0.
+3, 10., 0., 0.
+4, 15., 0., 0.
+5, 20., 0., 0.
+6, 25., 0., 0.
+7, 30., 0., 0.
+8, 35., 0., 0.
+9, 40., 0., 0.
+10, 45., 0., 0.
+11, 50., 0., 0.
+**
+** ---------------------------------------------------------------------
+** ELEMENTS - B31 BEAM
+** ---------------------------------------------------------------------
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+**
+** NODE SETS
+*NSET, NSET=BASE
+1,
+*NSET, NSET=FREEEND
+11,
+**
+** ---------------------------------------------------------------------
+** MATERIAL - LINEAR ELASTIC
+** ---------------------------------------------------------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** ---------------------------------------------------------------------
+** BEAM SECTION - SOLID CIRCULAR, RADIUS 7 MM, N1 ALONG GLOBAL Z
+** ---------------------------------------------------------------------
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=STEEL, SECTION=CIRC
+7.,
+0., 0., 1.
+**
+** ---------------------------------------------------------------------
+** STEP - STATIC LOAD CASE
+** ---------------------------------------------------------------------
+*STEP
+*STATIC
+** Fully clamped end at x = 0 (all 6 DOF fixed - removes rigid body modes)
+*BOUNDARY
+1, 1, 6
+** Concentrated torque about X axis at free end (x = 50): CMx = -800 N*mm
+** (torque vector points in -X; DOF 4 = rotation UR1)
+*CLOAD
+11, 4, -800.
+** Print displacements/rotations (incl. UR1 twist) at loaded end node
+*NODE PRINT, NSET=FREEEND
+U,
+*END STEP
+** PROBE 11

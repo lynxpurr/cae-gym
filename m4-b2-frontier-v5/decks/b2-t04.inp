@@ -1,0 +1,74 @@
+** =====================================================================
+** Torsion shaft - static analysis
+** Units: mm, N, MPa (consistent)
+** Geometry: L = 100 mm along X, solid circular section d = 6 mm
+** Material: linear elastic, E = 70000 MPa, nu = 0.33
+** BC: node at x=0 fully clamped (DOF 1-6)
+** Load: concentrated torque -300 N.mm about X (DOF 4) at free end
+** Mesh: 10 B31 beam elements along X
+** =====================================================================
+*HEADING
+ TORSION SHAFT - B31 - STATIC
+**
+** ------------------------------ NODES -------------------------------
+*NODE
+1,    0., 0., 0.
+2,   10., 0., 0.
+3,   20., 0., 0.
+4,   30., 0., 0.
+5,   40., 0., 0.
+6,   50., 0., 0.
+7,   60., 0., 0.
+8,   70., 0., 0.
+9,   80., 0., 0.
+10,  90., 0., 0.
+11, 100., 0., 0.
+**
+** ---------------------------- ELEMENTS -----------------------------
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+**
+** --------------------------- NODE SETS -----------------------------
+*NSET, NSET=NFIX
+1,
+*NSET, NSET=NLOAD
+11,
+**
+** ---------------------------- MATERIAL -----------------------------
+*MATERIAL, NAME=AL
+*ELASTIC
+70000., 0.33
+**
+** -------------------------- BEAM SECTION ---------------------------
+** SECTION=CIRCLE: first data line = radius (mm); second = n1 direction
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=AL, SECTION=CIRCLE
+3.
+0., 0., 1.
+**
+** ============================= STEP ================================
+*STEP
+*STATIC
+1., 1.
+**
+** Clamped end: all 6 DOF fixed at x = 0 (no rigid-body modes)
+*BOUNDARY
+NFIX, 1, 6, 0.
+**
+** Concentrated torque about +X axis (rotation DOF 4), signed -300 N.mm
+*CLOAD
+11, 4, -300.
+**
+** Print translations and rotations (UR1 = twist) at loaded end node
+*NODE PRINT, NSET=NLOAD, FREQUENCY=1
+U, UR
+*END STEP
+** PROBE 11

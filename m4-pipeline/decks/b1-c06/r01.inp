@@ -1,0 +1,45 @@
+*HEADING
+Cantilever beam - B31 elements - static tip load (units: mm, N, MPa)
+** ----------------------------------------------------------------
+** Geometry: L = 100 mm along X, 8x8 mm square cross-section
+** Material: E = 70000 MPa, nu = 0.33 (linear elastic)
+** BC: node 1 (x=0) fully clamped (DOF 1-6)
+** Load: P = 150 N in -Y at tip node 9 (x=100)
+** ----------------------------------------------------------------
+*NODE
+      1,    0.0,    0.0,    0.0
+      2,   12.5,    0.0,    0.0
+      3,   25.0,    0.0,    0.0
+      4,   37.5,    0.0,    0.0
+      5,   50.0,    0.0,    0.0
+      6,   62.5,    0.0,    0.0
+      7,   75.0,    0.0,    0.0
+      8,   87.5,    0.0,    0.0
+      9,  100.0,    0.0,    0.0
+*ELEMENT, TYPE=B31, ELSET=BEAMS
+      1,   1,   2
+      2,   2,   3
+      3,   3,   4
+      4,   4,   5
+      5,   5,   6
+      6,   6,   7
+      7,   7,   8
+      8,   8,   9
+*NSET, NSET=TIP
+      9,
+*MATERIAL, NAME=ALUM
+*ELASTIC
+  70000.0,    0.33
+*BEAM SECTION, ELSET=BEAMS, MATERIAL=ALUM, SECTION=RECT
+    8.0,    8.0
+    0.0,    0.0,    1.0
+*STEP
+*STATIC
+*BOUNDARY
+      1,  1,  6,  0.0
+*CLOAD
+      9,  2,  -150.0
+*NODE PRINT, NSET=TIP
+U,
+*END STEP
+** PROBE 9

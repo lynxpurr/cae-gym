@@ -1,0 +1,37 @@
+** ============================================================
+** Cantilever beam, tip transverse load
+** CORRECTED: (1) load moved node 2 -> node 4 (x = 3.0, x-extreme)
+**            (2) E: 210000000000. -> 210000.  (nu = 0.3 unchanged)
+** ============================================================
+*HEADING
+CANTILEVER BEAM - TIP LOAD AT NODE 4
+*NODE, NSET=NALL
+1,            0.0,            0.0,            0.0
+2,            1.125,          0.0,            0.0
+3,            2.25,           0.0,            0.0
+4,            3.0,            0.0,            0.0
+*ELEMENT, TYPE=B31, ELSET=EBEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+*BEAM SECTION, ELSET=EBEAM, MATERIAL=STEEL, SECTION=RECT
+0.1, 0.1
+0.0, 0.0, 1.0
+*NSET, NSET=NFIX
+1,
+*NSET, NSET=NTIP
+4,
+*BOUNDARY
+NFIX, 1, 6
+*STEP
+*STATIC
+*CLOAD
+4, 2, -1500.
+*NODE FILE
+U
+*EL FILE
+S, E
+*END STEP

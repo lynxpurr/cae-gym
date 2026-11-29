@@ -1,0 +1,40 @@
+*HEADING
+Cantilever beam (corrected): B31, E=70000, nu=0.33, CLOAD 500 at node 4, clamp DOF 1-6 at node 1
+*NODE
+1, 0.0, 0.0, 0.0
+2, 1.0, 0.0, 0.0
+3, 2.0, 0.0, 0.0
+4, 3.0, 0.0, 0.0
+5, 4.0, 0.0, 0.0
+6, 5.0, 0.0, 0.0
+7, 6.0, 0.0, 0.0
+8, 7.0, 0.0, 0.0
+9, 8.0, 0.0, 0.0
+*ELEMENT, TYPE=B31, ELSET=BEAM_ALL
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+*MATERIAL, NAME=ALU
+*ELASTIC
+70000.0, 0.33
+*BEAM SECTION, ELSET=BEAM_ALL, MATERIAL=ALU, SECTION=RECT
+1.0, 1.0
+0.0, 0.0, 1.0
+*NSET, NSET=FIXNODE
+1,
+*NSET, NSET=LOADNODE
+4,
+*BOUNDARY
+FIXNODE, 1, 6, 0.0
+*CLOAD
+4, 2, -500.0
+*STEP
+*STATIC
+*NODE PRINT, NSET=LOADNODE
+U,
+*END STEP

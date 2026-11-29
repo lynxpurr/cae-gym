@@ -1,0 +1,109 @@
+{
+ "adapters": "output/m45-sft-v11/run-lora-e5/checkpoint-27",
+ "seed": 20261006,
+ "framework": "vllm 0.31.0 (py3.13.12)",
+ "baseline_ref": "c1-sft-v11-ckpt27 (tp0, loops 11/24)",
+ "conditions": [
+  {
+   "condition": "rp1.05",
+   "params": {
+    "temperature": 0.0,
+    "repetition_penalty": 1.05
+   },
+   "wall_s": 26.6,
+   "loops_broken": "5/5",
+   "rows": [
+    {
+     "pid": "b1-c03",
+     "finish": "stop",
+     "tokens": 434,
+     "loop": false,
+     "probe_raw": true,
+     "load_nonzero": true
+    },
+    {
+     "pid": "b1-s01",
+     "finish": "stop",
+     "tokens": 554,
+     "loop": false,
+     "probe_raw": true,
+     "load_nonzero": false
+    },
+    {
+     "pid": "b1-t04",
+     "finish": "stop",
+     "tokens": 378,
+     "loop": false,
+     "probe_raw": true,
+     "load_nonzero": true
+    },
+    {
+     "pid": "b1-x01",
+     "finish": "stop",
+     "tokens": 205,
+     "loop": false,
+     "probe_raw": true,
+     "load_nonzero": true
+    },
+    {
+     "pid": "b1-x02",
+     "finish": "stop",
+     "tokens": 241,
+     "loop": false,
+     "probe_raw": true,
+     "load_nonzero": true
+    }
+   ]
+  },
+  {
+   "condition": "tp0.6",
+   "params": {
+    "temperature": 0.6
+   },
+   "wall_s": 25.8,
+   "loops_broken": "5/5",
+   "rows": [
+    {
+     "pid": "b1-c03",
+     "finish": "stop",
+     "tokens": 500,
+     "loop": false,
+     "probe_raw": true,
+     "load_nonzero": false
+    },
+    {
+     "pid": "b1-s01",
+     "finish": "stop",
+     "tokens": 288,
+     "loop": false,
+     "probe_raw": true,
+     "load_nonzero": true
+    },
+    {
+     "pid": "b1-t04",
+     "finish": "stop",
+     "tokens": 418,
+     "loop": false,
+     "probe_raw": true,
+     "load_nonzero": true
+    },
+    {
+     "pid": "b1-x01",
+     "finish": "stop",
+     "tokens": 318,
+     "loop": false,
+     "probe_raw": true,
+     "load_nonzero": false
+    },
+    {
+     "pid": "b1-x02",
+     "finish": "stop",
+     "tokens": 531,
+     "loop": false,
+     "probe_raw": true,
+     "load_nonzero": false
+    }
+   ]
+  }
+ ]
+}

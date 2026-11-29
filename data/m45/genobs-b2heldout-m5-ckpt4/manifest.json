@@ -1,0 +1,24 @@
+{
+  "run_id": "genobs-b2heldout-m5-ckpt4",
+  "arm": "C1",
+  "model": "Qwen3-4B-Instruct-2507",
+  "model_path": "Qwen3-4B-Instruct-2507",
+  "adapter": "output/m5-grpo/first-run/run/checkpoint-4",
+  "sft_dataset": {
+    "train": 268,
+    "heldout": 10,
+    "composition": "88 tutorial + 43 v11 traj(A 臂 ok 语义修正后) + 137 expansion(batch2 首轮+变体 v2-v6+纠错+dcfix10;准入=R0∧solve,R0 硬门复验)",
+    "dataset_file": "m45-corpus/sft/train-v13.jsonl",
+    "manifest": "m45-corpus/sft/DATASET-v13.json"
+  },
+  "framework": "vllm 0.31.0 (py3.13.12)",
+  "temperature": 0.0,
+  "max_new_tokens": 16384,
+  "seed": 20261006,
+  "repetition_penalty": 1.05,
+  "date": "2026-10-10",
+  "author_machine": "host-a",
+  "problems": 8,
+  "decks_extracted": 8,
+  "infer_wall_s": 25.5
+}

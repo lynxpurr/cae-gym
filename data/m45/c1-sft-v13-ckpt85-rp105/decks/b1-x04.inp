@@ -1,0 +1,39 @@
+*HEADING
+Plane-stress membrane under uniaxial tension - CPS4R elements
+Units: mm, N, MPa
+**
+** Geometry: 15 (X) x 5 (Y) mm, thickness 1 mm
+** Single CPS4R element (4-node plane stress, reduced integration)
+**
+*NODE
+1,    0.,   0.
+2,   15.,   0.
+3,   15.,   5.
+4,    0.,   5.
+*ELEMENT, TYPE=CPS4R, ELSET=MEMBRANE
+1, 1, 2, 3, 4
+*SOLID SECTION, ELSET=MEMBRANE, MATERIAL=MAT
+1.,
+*MATERIAL, NAME=MAT
+*ELASTIC
+210000., 0.3
+**
+** Consistent nodal forces on right edge (x=15):
+** total = 80 MPa * 5 mm * 1 mm = 400 N, split equally
+** between the two right-edge nodes (node 2 and 3)
+*CLOAD
+2, 1, 200.
+3, 1, 200.
+**
+** Boundary conditions:
+** Left edge (x=0): node 1 restrained in X (DOF 1);
+** node 1 also fixed in Y (DOF 2) to remove rigid-body rotation.
+*BOUNDARY
+1, 1, 1
+1, 2, 2
+**
+*STEP
+*STATIC
+*NODE PRINT, NSET=NPROBE
+U,
+*END STEP

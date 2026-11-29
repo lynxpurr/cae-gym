@@ -1,0 +1,60 @@
+*HEADING
+CANTILEVER BEAM - STATIC TIP LOAD - B31 BEAM ELEMENTS
+** UNITS: mm, N, MPa
+** L = 150 mm, SECTION 10 x 10 mm, E = 70000 MPa, NU = 0.33
+** P = 50 N IN -Y AT TIP NODE 11 (x = 150)
+**
+*NODE
+1,    0.,   0.,   0.
+2,   15.,   0.,   0.
+3,   30.,   0.,   0.
+4,   45.,   0.,   0.
+5,   60.,   0.,   0.
+6,   75.,   0.,   0.
+7,   90.,   0.,   0.
+8,  105.,   0.,   0.
+9,  120.,   0.,   0.
+10, 135.,   0.,   0.
+11, 150.,   0.,   0.
+**
+*ELEMENT, TYPE=B31, ELSET=BEAMALL
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+**
+*NSET, NSET=ROOT
+1,
+*NSET, NSET=TIP
+11,
+**
+*MATERIAL, NAME=ALUM
+*ELASTIC
+70000., 0.33
+**
+*BEAM SECTION, ELSET=BEAMALL, MATERIAL=ALUM, SECTION=RECT
+10., 10.
+0., 1., 0.
+**
+*STEP
+*STATIC
+**
+** FULLY CLAMPED ROOT (ALL 6 DOF) - REMOVES ALL RIGID BODY MODES
+*BOUNDARY
+ROOT, 1, 6, 0.
+**
+** CONCENTRATED TIP LOAD, -Y DIRECTION
+*CLOAD
+TIP, 2, -50.
+**
+** PRINT DISPLACEMENTS (INCLUDING U2 / DOF 2) AT TIP NODE
+*NODE PRINT, NSET=TIP
+U,
+*END STEP
+** PROBE 11

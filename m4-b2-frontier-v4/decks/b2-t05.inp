@@ -1,0 +1,78 @@
+** =====================================================================
+** Torsion shaft - static structural analysis (Abaqus 2024)
+** Units: mm, N, MPa  (torque in N.mm)
+** L = 120 mm along X (fixed at x=0), solid circular section d = 16 mm
+** Material: linear elastic, E = 210000 MPa, nu = 0.3
+** Load: torque Mx = +4000 N.mm (DOF 4) at free end node (x = 120)
+** =====================================================================
+*HEADING
+Torsion shaft: L=120 mm, d=16 mm, T=4000 N.mm about +X
+**
+** ---------------------------------------------------------------------
+** Nodes: 13 nodes, uniform spacing 10 mm (x = 0 to 120)
+** ---------------------------------------------------------------------
+*NODE, NSET=NALL
+1,    0., 0., 0.
+2,   10., 0., 0.
+3,   20., 0., 0.
+4,   30., 0., 0.
+5,   40., 0., 0.
+6,   50., 0., 0.
+7,   60., 0., 0.
+8,   70., 0., 0.
+9,   80., 0., 0.
+10,  90., 0., 0.
+11, 100., 0., 0.
+12, 110., 0., 0.
+13, 120., 0., 0.
+**
+** ---------------------------------------------------------------------
+** Elements: 12 B31 beam elements along the shaft axis
+** ---------------------------------------------------------------------
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+11, 11, 12
+12, 12, 13
+**
+** ---------------------------------------------------------------------
+** Material definition
+** ---------------------------------------------------------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** ---------------------------------------------------------------------
+** Beam section: solid circular, radius r = d/2 = 8 mm
+** Second data line: n1 section axis (0,1,0), perpendicular to X axis
+** ---------------------------------------------------------------------
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=STEEL, SECTION=CIRC
+8.
+0., 1., 0.
+**
+** Loaded-end node set for output
+*NSET, NSET=TIP
+13,
+**
+** =====================================================================
+** Analysis step: static, clamped at node 1 (all 6 DOF), torque at node 13
+** Clamping node 1 removes all rigid-body modes
+** =====================================================================
+*STEP
+*STATIC
+*BOUNDARY
+1, 1, 6, 0.
+*CLOAD
+13, 4, 4000.
+*NODE PRINT, NSET=TIP, FREQUENCY=1
+U
+*END STEP
+** PROBE 13

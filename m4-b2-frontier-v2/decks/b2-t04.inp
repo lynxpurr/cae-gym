@@ -1,0 +1,43 @@
+*HEADING
+TORSION SHAFT - STATIC ANALYSIS - B31 BEAM ELEMENTS
+** UNITS: mm, N, MPa
+** L = 100 mm, d = 6 mm, E = 70000 MPa, nu = 0.33
+*NODE
+      1,    0.0, 0.0, 0.0
+      2,   12.5, 0.0, 0.0
+      3,   25.0, 0.0, 0.0
+      4,   37.5, 0.0, 0.0
+      5,   50.0, 0.0, 0.0
+      6,   62.5, 0.0, 0.0
+      7,   75.0, 0.0, 0.0
+      8,   87.5, 0.0, 0.0
+      9,  100.0, 0.0, 0.0
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+ 1, 1, 2
+ 2, 2, 3
+ 3, 3, 4
+ 4, 4, 5
+ 5, 5, 6
+ 6, 6, 7
+ 7, 7, 8
+ 8, 8, 9
+*NSET, NSET=FIXED
+1,
+*NSET, NSET=TIP
+9,
+*MATERIAL, NAME=STEEL
+*ELASTIC
+70000., 0.33
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=STEEL, SECTION=CIRC, POISSON=0.33
+3.0,
+0.0, 1.0, 0.0
+*STEP
+*STATIC
+*BOUNDARY
+FIXED, 1, 6
+*CLOAD
+TIP, 4, -300.0
+*NODE PRINT, NSET=TIP
+U,
+*END STEP
+** PROBE 9

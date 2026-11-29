@@ -1,0 +1,63 @@
+** =============================================================
+** Plane-stress membrane under uniaxial tension
+** Units: mm, N, MPa (E = 210000 MPa, nu = 0.3)
+** Geometry: 20 (X) x 10 (Y), thickness 1 mm
+** Load: sigma = 100 MPa tension on right edge (x = 20)
+**       Total force = 100 * 10 * 1 = 1000 N (consistent nodal forces)
+** =============================================================
+*HEADING
+   PLANE-STRESS MEMBRANE 20 x 10 x 1 UNDER UNIAXIAL TENSION
+** -------------------------------------------------------------
+** Nodes
+*NODE
+1,            0.,            0.,            0.
+2,           10.,            0.,            0.
+3,           20.,            0.,            0.
+4,            0.,            5.,            0.
+5,           10.,            5.,            0.
+6,           20.,            5.,            0.
+7,            0.,           10.,            0.
+8,           10.,           10.,            0.
+9,           20.,           10.,            0.
+** Elements (4-node reduced-integration plane stress)
+*ELEMENT, TYPE=CPS4R, ELSET=ALLELEM
+1,  1, 2, 5, 4
+2,  2, 3, 6, 5
+3,  4, 5, 8, 7
+4,  5, 6, 9, 8
+** Node sets
+*NSET, NSET=LEFT
+1, 4, 7
+*NSET, NSET=RIGHT
+3, 6, 9
+*NSET, NSET=PROBE
+9
+** Material definition
+*MATERIAL, NAME=STEEL
+*ELASTIC
+ 210000., 0.3
+** Section assignment (thickness = 1 mm)
+*SOLID SECTION, ELSET=ALLELEM, MATERIAL=STEEL
+ 1.
+** -------------------------------------------------------------
+** Static step: BCs and loading applied within the step
+*STEP
+*STATIC
+ 1., 1.
+** Left edge (x=0) restrained in X; node 1 also fixed in Y
+** (prevents all rigid-body modes in X-Y plane)
+*BOUNDARY
+LEFT, 1, 1, 0.
+1, 2, 2, 0.
+** Consistent nodal forces for uniform traction on right edge:
+** edge length 10 mm split into two 5 mm segments, t = 1 mm,
+** q = 100 N/mm  =>  end nodes 250 N, mid node 500 N (total 1000 N)
+*CLOAD
+3, 1, 250.
+6, 1, 500.
+9, 1, 250.
+** Print displacement at measurement node on loaded right edge
+*NODE PRINT, NSET=PROBE
+U,
+*END STEP
+** PROBE 9

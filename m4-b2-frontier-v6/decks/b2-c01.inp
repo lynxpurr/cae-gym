@@ -1,0 +1,79 @@
+** ==========================================================
+** Abaqus 2024 Input File
+** Cantilever beam, static structural analysis
+** Units: mm, N, MPa (consistent)
+** L = 60 mm along X, root at x=0, 6x6 mm square section
+** E = 210000 MPa, nu = 0.3
+** Tip load P = 50 N in -Y at x = L (node 11)
+** ==========================================================
+*HEADING
+CANTILEVER BEAM - B31 MESH - TIP LOAD -Y
+**
+** ----------------------------------------------------------
+** Node definitions (11 nodes, 10 elements, spacing 6 mm)
+** ----------------------------------------------------------
+*NODE, NSET=NALL
+1,  0., 0., 0.
+2,  6., 0., 0.
+3, 12., 0., 0.
+4, 18., 0., 0.
+5, 24., 0., 0.
+6, 30., 0., 0.
+7, 36., 0., 0.
+8, 42., 0., 0.
+9, 48., 0., 0.
+10, 54., 0., 0.
+11, 60., 0., 0.
+**
+** ----------------------------------------------------------
+** Element definitions (2-node B31 beam elements)
+** ----------------------------------------------------------
+*ELEMENT, TYPE=B31, ELSET=BEAMS
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+**
+** Node sets
+*NSET, NSET=ROOT
+1,
+*NSET, NSET=TIP
+11,
+**
+** ----------------------------------------------------------
+** Material (linear elastic, units N/mm^2 = MPa)
+** ----------------------------------------------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** ----------------------------------------------------------
+** Beam section: RECT 6 mm x 6 mm, n1 = global Z
+** ----------------------------------------------------------
+*BEAM SECTION, ELSET=BEAMS, MATERIAL=STEEL, SECTION=RECT
+6., 6.
+0., 0., 1.
+**
+** ----------------------------------------------------------
+** Step: static, clamped root, tip load -Y
+** ----------------------------------------------------------
+*STEP
+*STATIC
+1., 1., 1.E-05, 1.
+** Fully clamp root node (all 6 DOF fixed -> no rigid body modes)
+*BOUNDARY
+1, 1, 6
+** Concentrated load at tip node: -50 N in global Y (DOF 2)
+*CLOAD
+11, 2, -50.
+** Print displacements (incl. DOF 2, U2) at tip node to .dat file
+*NODE PRINT, NSET=TIP, FREQUENCY=1
+U,
+*END STEP
+** PROBE 11

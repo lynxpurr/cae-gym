@@ -1,0 +1,60 @@
+** =====================================================================
+** Abaqus 2024 Input File - Static Structural Analysis
+** Torsion shaft: L = 40 mm along X, solid circular section d = 6 mm
+** Material: linear elastic, E = 210000 MPa, nu = 0.3
+** Units: mm - N - MPa (torque in N.mm)
+** BC: node at x=0 fully clamped (DOF 1-6)
+** Load: CLOAD on DOF 4 (rotation about X), +200 N.mm at x=L node
+** Measure: UR1 (twist about X) at loaded end node (PROBE node)
+** =====================================================================
+*HEADING
+TORSION SHAFT - B31 BEAM ELEMENTS - LINEAR STATIC
+**
+*NODE, NSET=NALL
+1,  0., 0., 0.
+2,  5., 0., 0.
+3, 10., 0., 0.
+4, 15., 0., 0.
+5, 20., 0., 0.
+6, 25., 0., 0.
+7, 30., 0., 0.
+8, 35., 0., 0.
+9, 40., 0., 0.
+**
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+**
+*NSET, NSET=BASE
+1,
+*NSET, NSET=TIP
+9,
+**
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** Solid circular cross-section, radius = 3.0 mm; local n1 = (0,1,0)
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=STEEL, SECTION=CIRC
+3., 0., 1., 0.
+**
+** ---------------------------------------------------------------------
+** STEP: static torsion (fully clamped base removes all rigid-body modes)
+** ---------------------------------------------------------------------
+*STEP
+*STATIC
+*BOUNDARY
+BASE, 1, 6
+*CLOAD
+9, 4, 200.
+*NODE PRINT, NSET=TIP, FREQUENCY=1
+U, ROT
+*END STEP
+**
+** PROBE 9

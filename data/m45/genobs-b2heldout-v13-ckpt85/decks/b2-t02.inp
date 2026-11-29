@@ -1,0 +1,62 @@
+*HEADING
+TORSION SHAFT - STATIC STRUCTURAL ANALYSIS
+UNITS: MM, N, MPA
+L = 60 MM ALONG X, SOLID CIRCULAR SECTION D = 8 MM
+E = 70000 MPA, NU = 0.33, TORQUE = -400 N.MM ABOUT X AT FREE END
+**
+** ------------------- NODES -------------------
+*NODE
+1,    0., 0., 0.
+2,   7.5, 0., 0.
+3,  15.0, 0., 0.
+4,  22.5, 0., 0.
+5,  30.0, 0., 0.
+6,  37.5, 0., 0.
+7,  45.0, 0., 0.
+8,  52.5, 0., 0.
+9,  60.0, 0., 0.
+**
+** ------------------- ELEMENTS -------------------
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+**
+** ------------------- SETS -------------------
+*NSET, NSET=FIXEDEND
+1,
+*NSET, NSET=LOADEND
+9,
+**
+** ------------------- MATERIAL -------------------
+*MATERIAL, NAME=ALUMINUM
+*ELASTIC
+70000., 0.33
+**
+** ------------------- BEAM SECTION -------------------
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=ALUMINUM, SECTION=CIRC
+4.,
+0., 1., 0.
+**
+** ------------------- STEP -------------------
+*STEP
+*STATIC
+**
+** FULLY CLAMPED END AT X=0 (ALL 6 DOF) - NO RIGID BODY MODES
+*BOUNDARY
+FIXEDEND, 1, 6, 0.
+**
+** CONCENTRATED TORQUE ABOUT -X AT FREE END NODE 9
+*CLOAD
+9, 4, -400.
+**
+** PRINT DISPLACEMENTS/ROTATIONS INCLUDING UR1 (TWIST ABOUT X)
+*NODE PRINT, NSET=LOADEND, FREQUENCY=1
+U,
+*END STEP
+** PROBE 9

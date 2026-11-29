@@ -1,0 +1,90 @@
+** =====================================================================
+** TORSION SHAFT - STATIC STRUCTURAL ANALYSIS (Abaqus 2024)
+** Units: mm, N, MPa
+** Geometry: L = 180 mm along X, solid circular section d = 20 mm
+** Material: linear elastic, E = 70000 MPa, nu = 0.33
+** BC: node at x=0 fully clamped (DOF 1-6)
+** Load: CLOAD DOF 4 (rotation about X), +8000 N.mm at free end node 19
+** Mesh: 18 B31 beam elements, 19 nodes (spacing 10 mm)
+** Expected result (analytical check): UR1 = T*L/(G*J) =
+**   8000*180 / (26315.79 * 15707.96) = approx. 3.483e-3 rad
+** =====================================================================
+*HEADING
+TORSION SHAFT - B31 BEAM ELEMENTS - TORQUE 8000 N.mm ABOUT +X
+**
+** ------------------------------ NODES -------------------------------
+*NODE
+1,    0., 0., 0.
+2,   10., 0., 0.
+3,   20., 0., 0.
+4,   30., 0., 0.
+5,   40., 0., 0.
+6,   50., 0., 0.
+7,   60., 0., 0.
+8,   70., 0., 0.
+9,   80., 0., 0.
+10,  90., 0., 0.
+11, 100., 0., 0.
+12, 110., 0., 0.
+13, 120., 0., 0.
+14, 130., 0., 0.
+15, 140., 0., 0.
+16, 150., 0., 0.
+17, 160., 0., 0.
+18, 170., 0., 0.
+19, 180., 0., 0.
+**
+** ------------------------- NODE SETS -------------------------------
+*NSET, NSET=TIP
+19
+**
+** --------------------------- ELEMENTS ------------------------------
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+11, 11, 12
+12, 12, 13
+13, 13, 14
+14, 14, 15
+15, 15, 16
+16, 16, 17
+17, 17, 18
+18, 18, 19
+**
+** --------------------------- MATERIAL ------------------------------
+*MATERIAL, NAME=AL7075
+*ELASTIC
+70000., 0.33
+**
+** ------------------------ BEAM SECTION -----------------------------
+** Solid circular section, radius = 10 mm; n1 direction transverse
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=AL7075, SECTION=CIRC
+10.
+0., 1., 0.
+**
+** =========================== ANALYSIS STEP ==========================
+*STEP
+*STATIC
+**
+** Clamped end at x = 0 (all 6 DOF) - no rigid body modes remain
+*BOUNDARY
+1, 1, 6, 0.
+**
+** Applied torque about +X at free end (node 19), DOF 4 = +8000 N.mm
+*CLOAD
+19, 4, 8000.
+**
+** Output request for measurement node (translations and rotations)
+*NODE PRINT, NSET=TIP, FREQUENCY=1
+U, UR
+**
+*END STEP
+** PROBE 19

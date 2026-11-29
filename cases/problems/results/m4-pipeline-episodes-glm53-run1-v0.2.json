@@ -1,0 +1,1605 @@
+{
+ "model": "glm-5.3",
+ "temperature": 0.6,
+ "max_rounds": 15,
+ "round_decay": 0.9,
+ "total": 24,
+ "solved": 20,
+ "first_round_solved": 20,
+ "solved_round_histogram": {
+  "1": 20
+ },
+ "avg_reward": 0.8875,
+ "usage_total": {
+  "prompt_tokens": 17371,
+  "completion_tokens": 581698
+ },
+ "license_calls": {
+  "dc": 34,
+  "solve": 28
+ },
+ "results": [
+  {
+   "id": "b1-c01",
+   "solved_round": 1,
+   "rounds_n": 1,
+   "rounds": [
+    {
+     "round": 1,
+     "stage": "solve",
+     "score": 1.0,
+     "layers": {
+      "r0": 1.0,
+      "r1": 1.0,
+      "r2": 1.0
+     },
+     "deck_head": "*HEADING\nCANTILEVER BEAM, L=100 MM, 10X10 MM SQUARE SECTION, B31 ELEMENTS\n** UNITS: MM, N, MPA",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Write an Abaqus 2024 input file (.inp) for this static structural problem.\n\nCantilever beam: length L = 100 mm along the X axis (root at x=0), square cross-section 10 mm x 10 mm.\nMaterial: linear elastic, E = 210000 MPa, Poisson ratio nu = 0.3.\nBoundary: root end (x=0) fully clamped (all 6 DOF fixed"
+    }
+   ],
+   "reward": 1.0,
+   "wall_s": 28.9,
+   "api_calls": 1,
+   "usage": {
+    "prompt_tokens": 315,
+    "completion_tokens": 1674
+   },
+   "license": {
+    "dc": 1,
+    "solve": 1
+   },
+   "family": "cantilever_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-c02",
+   "solved_round": 1,
+   "rounds_n": 1,
+   "rounds": [
+    {
+     "round": 1,
+     "stage": "solve",
+     "score": 1.0,
+     "layers": {
+      "r0": 1.0,
+      "r1": 1.0,
+      "r2": 1.0
+     },
+     "deck_head": "*HEADING\nCANTILEVER BEAM - STATIC TIP LOAD - B31 ELEMENTS - UNITS: MM, N, MPA\n** ---------------------------------------------------------------",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Write an Abaqus 2024 input file (.inp) for this static structural problem.\n\nCantilever beam: length L = 100 mm along the X axis (root at x=0), square cross-section 10 mm x 10 mm.\nMaterial: linear elastic, E = 210000 MPa, Poisson ratio nu = 0.3.\nBoundary: root end (x=0) fully clamped (all 6 DOF fixed"
+    }
+   ],
+   "reward": 1.0,
+   "wall_s": 38.0,
+   "api_calls": 1,
+   "usage": {
+    "prompt_tokens": 315,
+    "completion_tokens": 2363
+   },
+   "license": {
+    "dc": 1,
+    "solve": 1
+   },
+   "family": "cantilever_b31",
+   "split": "heldout"
+  },
+  {
+   "id": "b1-c03",
+   "solved_round": 1,
+   "rounds_n": 1,
+   "rounds": [
+    {
+     "round": 1,
+     "stage": "solve",
+     "score": 1.0,
+     "layers": {
+      "r0": 1.0,
+      "r1": 1.0,
+      "r2": 1.0
+     },
+     "deck_head": "*HEADING\nCantilever beam - static, B31 beam elements\n** Units: mm, N, MPa",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Write an Abaqus 2024 input file (.inp) for this static structural problem.\n\nCantilever beam: length L = 50 mm along the X axis (root at x=0), square cross-section 8 mm x 8 mm.\nMaterial: linear elastic, E = 210000 MPa, Poisson ratio nu = 0.3.\nBoundary: root end (x=0) fully clamped (all 6 DOF fixed).\n"
+    }
+   ],
+   "reward": 1.0,
+   "wall_s": 38.91,
+   "api_calls": 1,
+   "usage": {
+    "prompt_tokens": 315,
+    "completion_tokens": 2646
+   },
+   "license": {
+    "dc": 1,
+    "solve": 1
+   },
+   "family": "cantilever_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-c04",
+   "solved_round": 1,
+   "rounds_n": 1,
+   "rounds": [
+    {
+     "round": 1,
+     "stage": "solve",
+     "score": 1.0,
+     "layers": {
+      "r0": 1.0,
+      "r1": 1.0,
+      "r2": 1.0
+     },
+     "deck_head": "** ABAQUS 2024 INPUT FILE\n** CANTILEVER BEAM - STATIC STRUCTURAL ANALYSIS\n** UNITS: mm, N, MPa",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Write an Abaqus 2024 input file (.inp) for this static structural problem.\n\nCantilever beam: length L = 200 mm along the X axis (root at x=0), square cross-section 12 mm x 12 mm.\nMaterial: linear elastic, E = 210000 MPa, Poisson ratio nu = 0.3.\nBoundary: root end (x=0) fully clamped (all 6 DOF fixed"
+    }
+   ],
+   "reward": 1.0,
+   "wall_s": 28.23,
+   "api_calls": 1,
+   "usage": {
+    "prompt_tokens": 315,
+    "completion_tokens": 1805
+   },
+   "license": {
+    "dc": 1,
+    "solve": 1
+   },
+   "family": "cantilever_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-c05",
+   "solved_round": 1,
+   "rounds_n": 1,
+   "rounds": [
+    {
+     "round": 1,
+     "stage": "solve",
+     "score": 1.0,
+     "layers": {
+      "r0": 1.0,
+      "r1": 1.0,
+      "r2": 1.0
+     },
+     "deck_head": "*HEADING\nCANTILEVER BEAM - STATIC TIP LOAD - B31 BEAM ELEMENTS\n** UNITS: mm, N, MPa",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Write an Abaqus 2024 input file (.inp) for this static structural problem.\n\nCantilever beam: length L = 150 mm along the X axis (root at x=0), square cross-section 10 mm x 10 mm.\nMaterial: linear elastic, E = 70000 MPa, Poisson ratio nu = 0.33.\nBoundary: root end (x=0) fully clamped (all 6 DOF fixed"
+    }
+   ],
+   "reward": 1.0,
+   "wall_s": 29.92,
+   "api_calls": 1,
+   "usage": {
+    "prompt_tokens": 315,
+    "completion_tokens": 1733
+   },
+   "license": {
+    "dc": 1,
+    "solve": 1
+   },
+   "family": "cantilever_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-c06",
+   "solved_round": 1,
+   "rounds_n": 1,
+   "rounds": [
+    {
+     "round": 1,
+     "stage": "solve",
+     "score": 1.0,
+     "layers": {
+      "r0": 1.0,
+      "r1": 1.0,
+      "r2": 1.0
+     },
+     "deck_head": "** ==========================================================\n** CANTILEVER BEAM - STATIC TIP LOAD (UNITS: mm, N, MPa)\n** L = 100 mm, 8x8 mm square section, B31 elements",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Write an Abaqus 2024 input file (.inp) for this static structural problem.\n\nCantilever beam: length L = 100 mm along the X axis (root at x=0), square cross-section 8 mm x 8 mm.\nMaterial: linear elastic, E = 70000 MPa, Poisson ratio nu = 0.33.\nBoundary: root end (x=0) fully clamped (all 6 DOF fixed)."
+    }
+   ],
+   "reward": 1.0,
+   "wall_s": 38.51,
+   "api_calls": 1,
+   "usage": {
+    "prompt_tokens": 315,
+    "completion_tokens": 2117
+   },
+   "license": {
+    "dc": 1,
+    "solve": 1
+   },
+   "family": "cantilever_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-c07",
+   "solved_round": 1,
+   "rounds_n": 1,
+   "rounds": [
+    {
+     "round": 1,
+     "stage": "solve",
+     "score": 1.0,
+     "layers": {
+      "r0": 1.0,
+      "r1": 1.0,
+      "r2": 1.0
+     },
+     "deck_head": "*HEADING\nCantilever beam 150 mm long, 12x12 mm square section, B31 elements\n** Units: mm, N, MPa",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Write an Abaqus 2024 input file (.inp) for this static structural problem.\n\nCantilever beam: length L = 150 mm along the X axis (root at x=0), square cross-section 12 mm x 12 mm.\nMaterial: linear elastic, E = 210000 MPa, Poisson ratio nu = 0.3.\nBoundary: root end (x=0) fully clamped (all 6 DOF fixed"
+    }
+   ],
+   "reward": 1.0,
+   "wall_s": 32.52,
+   "api_calls": 1,
+   "usage": {
+    "prompt_tokens": 311,
+    "completion_tokens": 1833
+   },
+   "license": {
+    "dc": 1,
+    "solve": 1
+   },
+   "family": "cantilever_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-c08",
+   "solved_round": 1,
+   "rounds_n": 1,
+   "rounds": [
+    {
+     "round": 1,
+     "stage": "solve",
+     "score": 1.0,
+     "layers": {
+      "r0": 1.0,
+      "r1": 1.0,
+      "r2": 1.0
+     },
+     "deck_head": "** =====================================================\n** Cantilever beam - static bending (Abaqus/Standard 2024)\n** Units: mm, N, MPa (stress in MPa, force in N)",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Write an Abaqus 2024 input file (.inp) for this static structural problem.\n\nCantilever beam: length L = 100 mm along the X axis (root at x=0), square cross-section 10 mm x 10 mm.\nMaterial: linear elastic, E = 210000 MPa, Poisson ratio nu = 0.3.\nBoundary: root end (x=0) fully clamped (all 6 DOF fixed"
+    }
+   ],
+   "reward": 1.0,
+   "wall_s": 38.51,
+   "api_calls": 1,
+   "usage": {
+    "prompt_tokens": 315,
+    "completion_tokens": 2318
+   },
+   "license": {
+    "dc": 1,
+    "solve": 1
+   },
+   "family": "cantilever_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-s01",
+   "solved_round": 1,
+   "rounds_n": 1,
+   "rounds": [
+    {
+     "round": 1,
+     "stage": "solve",
+     "score": 1.0,
+     "layers": {
+      "r0": 1.0,
+      "r1": 1.0,
+      "r2": 1.0
+     },
+     "deck_head": "*HEADING\nSimply supported beam - static analysis - B31 beam elements\nUnits: mm, N, MPa (E in MPa)",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Write an Abaqus 2024 input file (.inp) for this static structural problem.\n\nSimply supported beam: length L = 100 mm along the X axis, square cross-section 10 mm x 10 mm.\nMaterial: linear elastic, E = 210000 MPa, Poisson ratio nu = 0.3.\nSupports: pin at x=0 (translations fixed), roller at x=L (verti"
+    }
+   ],
+   "reward": 1.0,
+   "wall_s": 97.98,
+   "api_calls": 1,
+   "usage": {
+    "prompt_tokens": 296,
+    "completion_tokens": 5968
+   },
+   "license": {
+    "dc": 1,
+    "solve": 1
+   },
+   "family": "ssbeam_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-s02",
+   "solved_round": 1,
+   "rounds_n": 1,
+   "rounds": [
+    {
+     "round": 1,
+     "stage": "solve",
+     "score": 1.0,
+     "layers": {
+      "r0": 1.0,
+      "r1": 1.0,
+      "r2": 1.0
+     },
+     "deck_head": "*HEADING\nSimply supported beam L=150 mm, 10x10 mm square section, B31 elements\n** Units: mm, N, MPa",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Write an Abaqus 2024 input file (.inp) for this static structural problem.\n\nSimply supported beam: length L = 150 mm along the X axis, square cross-section 10 mm x 10 mm.\nMaterial: linear elastic, E = 210000 MPa, Poisson ratio nu = 0.3.\nSupports: pin at x=0 (translations fixed), roller at x=L (verti"
+    }
+   ],
+   "reward": 1.0,
+   "wall_s": 58.85,
+   "api_calls": 1,
+   "usage": {
+    "prompt_tokens": 296,
+    "completion_tokens": 3561
+   },
+   "license": {
+    "dc": 1,
+    "solve": 1
+   },
+   "family": "ssbeam_b31",
+   "split": "heldout"
+  },
+  {
+   "id": "b1-s03",
+   "solved_round": 1,
+   "rounds_n": 1,
+   "rounds": [
+    {
+     "round": 1,
+     "stage": "solve",
+     "score": 1.0,
+     "layers": {
+      "r0": 1.0,
+      "r1": 1.0,
+      "r2": 1.0
+     },
+     "deck_head": "** =====================================================================\n** Simply supported beam under midspan point load\n** Units: mm, N, MPa",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Write an Abaqus 2024 input file (.inp) for this static structural problem.\n\nSimply supported beam: length L = 100 mm along the X axis, square cross-section 12 mm x 12 mm.\nMaterial: linear elastic, E = 70000 MPa, Poisson ratio nu = 0.33.\nSupports: pin at x=0 (translations fixed), roller at x=L (verti"
+    }
+   ],
+   "reward": 1.0,
+   "wall_s": 115.09,
+   "api_calls": 1,
+   "usage": {
+    "prompt_tokens": 296,
+    "completion_tokens": 7084
+   },
+   "license": {
+    "dc": 1,
+    "solve": 1
+   },
+   "family": "ssbeam_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-s04",
+   "solved_round": 1,
+   "rounds_n": 1,
+   "rounds": [
+    {
+     "round": 1,
+     "stage": "solve",
+     "score": 1.0,
+     "layers": {
+      "r0": 1.0,
+      "r1": 1.0,
+      "r2": 1.0
+     },
+     "deck_head": "*HEADING\nSimply supported beam - L=120 mm, 10x10 mm square section\n** Units: mm, N, MPa",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Write an Abaqus 2024 input file (.inp) for this static structural problem.\n\nSimply supported beam: length L = 120 mm along the X axis, square cross-section 10 mm x 10 mm.\nMaterial: linear elastic, E = 210000 MPa, Poisson ratio nu = 0.3.\nSupports: pin at x=0 (translations fixed), roller at x=L (verti"
+    }
+   ],
+   "reward": 1.0,
+   "wall_s": 66.35,
+   "api_calls": 1,
+   "usage": {
+    "prompt_tokens": 296,
+    "completion_tokens": 3809
+   },
+   "license": {
+    "dc": 1,
+    "solve": 1
+   },
+   "family": "ssbeam_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-s05",
+   "solved_round": 1,
+   "rounds_n": 1,
+   "rounds": [
+    {
+     "round": 1,
+     "stage": "solve",
+     "score": 1.0,
+     "layers": {
+      "r0": 1.0,
+      "r1": 1.0,
+      "r2": 1.0
+     },
+     "deck_head": "** =====================================================================\n** Simply supported beam - static point load at mid-span\n** Units: mm, N, MPa (consistent)",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Write an Abaqus 2024 input file (.inp) for this static structural problem.\n\nSimply supported beam: length L = 200 mm along the X axis, square cross-section 12 mm x 12 mm.\nMaterial: linear elastic, E = 210000 MPa, Poisson ratio nu = 0.3.\nSupports: pin at x=0 (translations fixed), roller at x=L (verti"
+    }
+   ],
+   "reward": 1.0,
+   "wall_s": 74.41,
+   "api_calls": 1,
+   "usage": {
+    "prompt_tokens": 296,
+    "completion_tokens": 4490
+   },
+   "license": {
+    "dc": 1,
+    "solve": 1
+   },
+   "family": "ssbeam_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-s06",
+   "solved_round": 1,
+   "rounds_n": 1,
+   "rounds": [
+    {
+     "round": 1,
+     "stage": "solve",
+     "score": 1.0,
+     "layers": {
+      "r0": 1.0,
+      "r1": 1.0,
+      "r2": 1.0
+     },
+     "deck_head": "*HEADING\nSimply supported beam L=180 mm, 10x10 mm cross-section, B31 elements\n** Units: mm, N, MPa (E in MPa)",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Write an Abaqus 2024 input file (.inp) for this static structural problem.\n\nSimply supported beam: length L = 180 mm along the X axis, square cross-section 10 mm x 10 mm.\nMaterial: linear elastic, E = 70000 MPa, Poisson ratio nu = 0.33.\nSupports: pin at x=0 (translations fixed), roller at x=L (verti"
+    }
+   ],
+   "reward": 1.0,
+   "wall_s": 92.73,
+   "api_calls": 1,
+   "usage": {
+    "prompt_tokens": 296,
+    "completion_tokens": 5509
+   },
+   "license": {
+    "dc": 1,
+    "solve": 1
+   },
+   "family": "ssbeam_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-t01",
+   "solved_round": 1,
+   "rounds_n": 1,
+   "rounds": [
+    {
+     "round": 1,
+     "stage": "solve",
+     "score": 1.0,
+     "layers": {
+      "r0": 1.0,
+      "r1": 1.0,
+      "r2": 1.0
+     },
+     "deck_head": "** ------------------------------------------------------------------\n** TORSION SHAFT - STATIC STRUCTURAL ANALYSIS\n** Units: mm, N, MPa (torque in N.mm)",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Write an Abaqus 2024 input file (.inp) for this static structural problem.\n\nTorsion shaft: length L = 100 mm along the X axis (fixed end at x=0), solid circular cross-section diameter d = 10 mm.\nMaterial: linear elastic, E = 210000 MPa, Poisson ratio nu = 0.3.\nBoundary: end at x=0 fully clamped (all"
+    }
+   ],
+   "reward": 1.0,
+   "wall_s": 45.82,
+   "api_calls": 1,
+   "usage": {
+    "prompt_tokens": 344,
+    "completion_tokens": 2647
+   },
+   "license": {
+    "dc": 1,
+    "solve": 1
+   },
+   "family": "torsion_shaft_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-t02",
+   "solved_round": 1,
+   "rounds_n": 1,
+   "rounds": [
+    {
+     "round": 1,
+     "stage": "solve",
+     "score": 1.0,
+     "layers": {
+      "r0": 1.0,
+      "r1": 1.0,
+      "r2": 1.0
+     },
+     "deck_head": "** ============================================================\n** Abaqus 2024 Static Input File\n** Torsion of a solid circular shaft modeled with B31 beam elements",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Write an Abaqus 2024 input file (.inp) for this static structural problem.\n\nTorsion shaft: length L = 100 mm along the X axis (fixed end at x=0), solid circular cross-section diameter d = 10 mm.\nMaterial: linear elastic, E = 210000 MPa, Poisson ratio nu = 0.3.\nBoundary: end at x=0 fully clamped (all"
+    }
+   ],
+   "reward": 1.0,
+   "wall_s": 47.65,
+   "api_calls": 1,
+   "usage": {
+    "prompt_tokens": 344,
+    "completion_tokens": 3135
+   },
+   "license": {
+    "dc": 1,
+    "solve": 1
+   },
+   "family": "torsion_shaft_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-t03",
+   "solved_round": 1,
+   "rounds_n": 1,
+   "rounds": [
+    {
+     "round": 1,
+     "stage": "solve",
+     "score": 1.0,
+     "layers": {
+      "r0": 1.0,
+      "r1": 1.0,
+      "r2": 1.0
+     },
+     "deck_head": "*HEADING\nTORSION SHAFT - CANTILEVER, B31 BEAM ELEMENTS, STATIC ANALYSIS\n** UNITS: mm, N, MPa (torque in N.mm)",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Write an Abaqus 2024 input file (.inp) for this static structural problem.\n\nTorsion shaft: length L = 150 mm along the X axis (fixed end at x=0), solid circular cross-section diameter d = 16 mm.\nMaterial: linear elastic, E = 210000 MPa, Poisson ratio nu = 0.3.\nBoundary: end at x=0 fully clamped (all"
+    }
+   ],
+   "reward": 1.0,
+   "wall_s": 46.38,
+   "api_calls": 1,
+   "usage": {
+    "prompt_tokens": 344,
+    "completion_tokens": 2894
+   },
+   "license": {
+    "dc": 1,
+    "solve": 1
+   },
+   "family": "torsion_shaft_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-t04",
+   "solved_round": 1,
+   "rounds_n": 1,
+   "rounds": [
+    {
+     "round": 1,
+     "stage": "solve",
+     "score": 1.0,
+     "layers": {
+      "r0": 1.0,
+      "r1": 1.0,
+      "r2": 1.0
+     },
+     "deck_head": "*HEADING\nTorsion shaft - static, B31 beam elements, units mm-N-MPa\n** Shaft: L=80 mm along X, fixed at x=0, d=8 mm solid circular",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Write an Abaqus 2024 input file (.inp) for this static structural problem.\n\nTorsion shaft: length L = 80 mm along the X axis (fixed end at x=0), solid circular cross-section diameter d = 8 mm.\nMaterial: linear elastic, E = 70000 MPa, Poisson ratio nu = 0.33.\nBoundary: end at x=0 fully clamped (all 6"
+    }
+   ],
+   "reward": 1.0,
+   "wall_s": 44.58,
+   "api_calls": 1,
+   "usage": {
+    "prompt_tokens": 342,
+    "completion_tokens": 2572
+   },
+   "license": {
+    "dc": 1,
+    "solve": 1
+   },
+   "family": "torsion_shaft_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-t05",
+   "solved_round": 1,
+   "rounds_n": 1,
+   "rounds": [
+    {
+     "round": 1,
+     "stage": "solve",
+     "score": 1.0,
+     "layers": {
+      "r0": 1.0,
+      "r1": 1.0,
+      "r2": 1.0
+     },
+     "deck_head": "** ------------------------------------------------------------------\n** Torsion shaft - static structural analysis (Abaqus 2024)\n** Units: mm, N, MPa",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Write an Abaqus 2024 input file (.inp) for this static structural problem.\n\nTorsion shaft: length L = 120 mm along the X axis (fixed end at x=0), solid circular cross-section diameter d = 10 mm.\nMaterial: linear elastic, E = 210000 MPa, Poisson ratio nu = 0.3.\nBoundary: end at x=0 fully clamped (all"
+    }
+   ],
+   "reward": 1.0,
+   "wall_s": 57.38,
+   "api_calls": 1,
+   "usage": {
+    "prompt_tokens": 342,
+    "completion_tokens": 3382
+   },
+   "license": {
+    "dc": 1,
+    "solve": 1
+   },
+   "family": "torsion_shaft_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-t06",
+   "solved_round": null,
+   "rounds_n": 15,
+   "rounds": [
+    {
+     "round": 1,
+     "stage": "solve",
+     "score": 0.65,
+     "layers": {
+      "r0": 1.0,
+      "r1": 1.0,
+      "r2": 0.3
+     },
+     "deck_head": "*HEADING\nTorsion shaft - static structural analysis - B31 beam elements\n** Units: mm, N, MPa (consistent)",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Write an Abaqus 2024 input file (.inp) for this static structural problem.\n\nTorsion shaft: length L = 200 mm along the X axis (fixed end at x=0), solid circular cross-section diameter d = 20 mm.\nMaterial: linear elastic, E = 210000 MPa, Poisson ratio nu = 0.3.\nBoundary: end at x=0 fully clamped (all"
+    },
+    {
+     "round": 2,
+     "stage": "r0",
+     "score": 0.16666666666666669,
+     "layers": {
+      "r0": 0.8333333333333334,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\nCANTILEVER BEAM - TIP TRANSVERSE LOAD - PROBE: UR1 @ NODE 9\n** ===============================================================",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0): passed.\n- Solve/accuracy check FAILED:\n  - UR1@N9: rel_err=-93.750% > tol=3.0%\nCheck load position/magnitude, constraint"
+    },
+    {
+     "round": 3,
+     "stage": "r0",
+     "score": 0.13333333333333333,
+     "layers": {
+      "r0": 0.6666666666666666,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\nCANTILEVER BEAM - 4 CORNER POINT LOADS (4 x 10000.0)\n*NODE, NSET=NALL",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [loads_multiset_mismatch] spec=[(4, 10000.0)] deck=[(3, -100.0)]\nThe deck was NOT solved: fix the listed phys"
+    },
+    {
+     "round": 4,
+     "stage": "r0",
+     "score": 0.1,
+     "layers": {
+      "r0": 0.5,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "** ==========================================================\n** Cantilever beam -- corrected deck\n** Element type : B31  (2-node Timoshenko beam)",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [loads_multiset_mismatch] spec=[(4, 10000.0)] deck=[(2, 10000.0), (2, 10000.0), (2, 10000.0), (2, 10000.0)]\n "
+    },
+    {
+     "round": 5,
+     "stage": "generation",
+     "score": 0.0,
+     "layers": {},
+     "deck_head": "",
+     "feedback_head": "generation error: ValueError('响应中未提取到 deck（无合规围栏块）')",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [loads_multiset_mismatch] spec=[(4, 10000.0)] deck=[(2, 10000.0), (2, 10000.0), (2, 10000.0), (2, 10000.0)]\n "
+    },
+    {
+     "round": 6,
+     "stage": "r0",
+     "score": 0.13333333333333333,
+     "layers": {
+      "r0": 0.6666666666666666,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\nCANTILEVER BEAM UNDER TIP LOAD - LINEAR STATIC ANALYSIS\n** UNITS: mm, N, MPa",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your reply contained no extractable .inp. Output ONLY the complete .inp file inside a single ``` fenced code block."
+    },
+    {
+     "round": 7,
+     "stage": "r0",
+     "score": 0.13333333333333333,
+     "layers": {
+      "r0": 0.6666666666666666,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\nCorrected cantilever beam model - B31 elements, encastre root, 4x 10000.0 point loads\n**",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [loads_multiset_mismatch] spec=[(4, 10000.0)] deck=[(2, -25.0)]\n  - [element_type_mismatch] spec=B31 deck=['C"
+    },
+    {
+     "round": 8,
+     "stage": "datacheck",
+     "score": 0.2,
+     "layers": {
+      "r0": 1.0,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\nCorrected 1D beam model - 8 elements, load at x = 1000\n*NODE",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [loads_multiset_mismatch] spec=[(4, 10000.0)] deck=[(2, 10000.0), (2, 10000.0), (2, 10000.0), (2, 10000.0)]\n "
+    },
+    {
+     "round": 9,
+     "stage": "r0",
+     "score": 0.13333333333333333,
+     "layers": {
+      "r0": 0.6666666666666666,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\n3-D SOLID BLOCK UNDER END PRESSURE (UNITS: mm, N, MPa)\nCORRECTED: UR REMOVED FROM OUTPUT REQUESTS - NOT VALID FOR CONTINUUM (SOLID) ELEMENTS",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0): passed.\n- Abaqus datacheck FAILED with errors:\n  - Abaqus Error: Analysis Input File Processor exited with an error - Pl"
+    },
+    {
+     "round": 10,
+     "stage": "r0",
+     "score": 0.13333333333333333,
+     "layers": {
+      "r0": 0.6666666666666666,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\nCANTILEVER BEAM - B31 ELEMENTS - TIP LOAD AT NODE 4\n** =========================================================",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [loads_multiset_mismatch] spec=[(4, 10000.0)] deck=[]\n  - [element_type_mismatch] spec=B31 deck=['C3D8']\n  - "
+    },
+    {
+     "round": 11,
+     "stage": "r0",
+     "score": 0.13333333333333333,
+     "layers": {
+      "r0": 0.6666666666666666,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*Heading\nCorrected model: 8 C3D8 elements and four 10000.0 nodal loads\n*Node",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [loads_multiset_mismatch] spec=[(4, 10000.0)] deck=[(2, 10000.0)]\n  - [element_count_out_of_bounds] 3 不在 [8,1"
+    },
+    {
+     "round": 12,
+     "stage": "r0",
+     "score": 0.13333333333333333,
+     "layers": {
+      "r0": 0.6666666666666666,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\nCantilever beam - B31 beam elements, fixed at node 1 (dof 1-6),\nsingle concentrated load 10000.0 at node 4 (tip)",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [loads_multiset_mismatch] spec=[(4, 10000.0)] deck=[(3, 10000.0), (3, 10000.0), (3, 10000.0), (3, 10000.0)]\n "
+    },
+    {
+     "round": 13,
+     "stage": "r0",
+     "score": 0.1,
+     "layers": {
+      "r0": 0.5,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*Heading\nCorrected model: 8 C3D8 elements, fixed end, four 10000 N nodal loads\n",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [loads_multiset_mismatch] spec=[(4, 10000.0)] deck=[(2, 10000.0)]\n  - [element_count_out_of_bounds] 3 不在 [8,1"
+    },
+    {
+     "round": 14,
+     "stage": "r0",
+     "score": 0.13333333333333333,
+     "layers": {
+      "r0": 0.6666666666666666,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\nCANTILEVER BEAM - B31 IDEALIZATION\n*NODE, NSET=NALL",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [loads_multiset_mismatch] spec=[(4, 10000.0)] deck=[(3, 10000.0), (3, 10000.0), (3, 10000.0), (3, 10000.0)]\n "
+    },
+    {
+     "round": 15,
+     "stage": "r0",
+     "score": 0.1,
+     "layers": {
+      "r0": 0.5,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\nCorrected model: 8 C3D8 elements with four 10000.0 nodal loads\n*NODE",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [loads_multiset_mismatch] spec=[(4, 10000.0)] deck=[(2, 10000.0)]\n  - [element_count_out_of_bounds] 3 不在 [8,1"
+    }
+   ],
+   "reward": 0.325,
+   "wall_s": 3373.4,
+   "api_calls": 15,
+   "usage": {
+    "prompt_tokens": 2907,
+    "completion_tokens": 121783
+   },
+   "license": {
+    "dc": 2,
+    "solve": 1
+   },
+   "family": "torsion_shaft_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-x01",
+   "solved_round": 1,
+   "rounds_n": 1,
+   "rounds": [
+    {
+     "round": 1,
+     "stage": "solve",
+     "score": 1.0,
+     "layers": {
+      "r0": 1.0,
+      "r1": 1.0,
+      "r2": 1.0
+     },
+     "deck_head": "** ABAQUS 2024 INPUT FILE\n** Plane-stress rectangular membrane under uniaxial tension\n** Units: mm - N - MPa (E in MPa, forces in N)",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Write an Abaqus 2024 input file (.inp) for this static structural problem.\n\nPlane-stress rectangular membrane: in-plane dimensions 10 mm (X) x 10 mm (Y), thickness 1 mm.\nMaterial: linear elastic, E = 210000 MPa, Poisson ratio nu = 0.3.\nBoundary: left edge (x=0) restrained in X; one left-edge node al"
+    }
+   ],
+   "reward": 1.0,
+   "wall_s": 28.05,
+   "api_calls": 1,
+   "usage": {
+    "prompt_tokens": 334,
+    "completion_tokens": 1401
+   },
+   "license": {
+    "dc": 1,
+    "solve": 1
+   },
+   "family": "tension_cps4r",
+   "split": "train"
+  },
+  {
+   "id": "b1-x02",
+   "solved_round": null,
+   "rounds_n": 15,
+   "rounds": [
+    {
+     "round": 1,
+     "stage": "r0",
+     "score": 0.16666666666666669,
+     "layers": {
+      "r0": 0.8333333333333334,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\nPlane-stress membrane 20 x 10 x 1 mm, uniaxial tension (units: mm, N, MPa)\n**---------------------------------------------------------------- nodes",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Write an Abaqus 2024 input file (.inp) for this static structural problem.\n\nPlane-stress rectangular membrane: in-plane dimensions 20 mm (X) x 10 mm (Y), thickness 1 mm.\nMaterial: linear elastic, E = 210000 MPa, Poisson ratio nu = 0.3.\nBoundary: left edge (x=0) restrained in X; one left-edge node al"
+    },
+    {
+     "round": 2,
+     "stage": "generation",
+     "score": 0.0,
+     "layers": {},
+     "deck_head": "",
+     "feedback_head": "generation error: ValueError('响应中未提取到 deck（无合规围栏块）')",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [loads_multiset_mismatch] spec=[(1, 500.0), (1, 500.0)] deck=[(1, 250.0), (1, 250.0), (1, 500.0)]\n  - note: 约"
+    },
+    {
+     "round": 3,
+     "stage": "r0",
+     "score": 0.1,
+     "layers": {
+      "r0": 0.5,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\nCANTILEVER BEAM - STATIC TIP LOAD\n** UNITS: mm, N, MPa",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your reply contained no extractable .inp. Output ONLY the complete .inp file inside a single ``` fenced code block."
+    },
+    {
+     "round": 4,
+     "stage": "datacheck",
+     "score": 0.2,
+     "layers": {
+      "r0": 1.0,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\n2-D plane stress plate under axial point loads (CPS4R) — corrected deck\n** --------------------------------------------------------------",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [loads_multiset_mismatch] spec=[(1, 500.0), (1, 500.0)] deck=[(2, -250.0), (2, -250.0), (2, -125.0), (2, -125"
+    },
+    {
+     "round": 5,
+     "stage": "r0",
+     "score": 0.1,
+     "layers": {
+      "r0": 0.5,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\nCantilever beam (100 x 10 x 10 mm) under static tip point load\n*NODE, NSET=NALL",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0): passed.\n- Abaqus datacheck FAILED with errors:\n  - Abaqus Error: Analysis Input File Processor exited with an error - Pl"
+    },
+    {
+     "round": 6,
+     "stage": "solve",
+     "score": 0.65,
+     "layers": {
+      "r0": 1.0,
+      "r1": 1.0,
+      "r2": 0.3
+     },
+     "deck_head": "** ============================================================\n** Corrected deck: 2D plane-stress uniaxial tension strip\n** Fixes vs. rejected deck:",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [loads_multiset_mismatch] spec=[(1, 500.0), (1, 500.0)] deck=[(3, -500.0)]\n  - [boundary_overconstraint] deck"
+    },
+    {
+     "round": 7,
+     "stage": "r0",
+     "score": 0.1,
+     "layers": {
+      "r0": 0.5,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\nCorrected verification model -- consistent units: mm, N, MPa (stress = N/mm^2)\n** ---------------------------------------------------------------",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0): passed.\n- Solve/accuracy check FAILED:\n  - U1@N11: rel_err=6117.827% > tol=1.5%\nCheck load position/magnitude, constrain"
+    },
+    {
+     "round": 8,
+     "stage": "generation",
+     "score": 0.0,
+     "layers": {},
+     "deck_head": "",
+     "feedback_head": "generation error: ValueError('响应中未提取到 deck（无合规围栏块）')",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [loads_multiset_mismatch] spec=[(1, 500.0), (1, 500.0)] deck=[(1, 1000.0)]\n  - [boundary_overconstraint] deck"
+    },
+    {
+     "round": 9,
+     "stage": "r0",
+     "score": 0.1,
+     "layers": {
+      "r0": 0.5,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\nCANTILEVER BEAM - LINEAR STATIC ANALYSIS (ORPHAN MESH)\nUNITS: mm, N, MPa",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your reply contained no extractable .inp. Output ONLY the complete .inp file inside a single ``` fenced code block."
+    },
+    {
+     "round": 10,
+     "stage": "datacheck",
+     "score": 0.2,
+     "layers": {
+      "r0": 1.0,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\nPlane-stress tension strip — CPS4R, two 500 N axial loads, minimal constraints\n*NODE, NSET=NALL",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [loads_multiset_mismatch] spec=[(1, 500.0), (1, 500.0)] deck=[(3, -250.0)]\n  - [boundary_overconstraint] deck"
+    },
+    {
+     "round": 11,
+     "stage": "r0",
+     "score": 0.1,
+     "layers": {
+      "r0": 0.5,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\nCantilever beam under tip load - corrected deck\n*NODE",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0): passed.\n- Abaqus datacheck FAILED with errors:\n  - Abaqus Error: Analysis Input File Processor exited with an error - Pl"
+    },
+    {
+     "round": 12,
+     "stage": "datacheck",
+     "score": 0.2,
+     "layers": {
+      "r0": 1.0,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\nPlane-stress plate under axial tension - corrected deck (CPS4R, minimal BCs)\n*NODE, NSET=NALL",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [loads_multiset_mismatch] spec=[(1, 500.0), (1, 500.0)] deck=[(2, -250.0)]\n  - [boundary_overconstraint] deck"
+    },
+    {
+     "round": 13,
+     "stage": "generation",
+     "score": 0.0,
+     "layers": {},
+     "deck_head": "",
+     "feedback_head": "generation error: ValueError('响应中未提取到 deck（无合规围栏块）')",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0): passed.\n- Abaqus datacheck FAILED with errors:\n  - Abaqus Error: Analysis Input File Processor exited with an error - Pl"
+    },
+    {
+     "round": 14,
+     "stage": "generation",
+     "score": 0.0,
+     "layers": {},
+     "deck_head": "",
+     "feedback_head": "generation error: ValueError('响应中未提取到 deck（无合规围栏块）')",
+     "obs_head": "Your reply contained no extractable .inp. Output ONLY the complete .inp file inside a single ``` fenced code block."
+    },
+    {
+     "round": 15,
+     "stage": "r0",
+     "score": 0.1,
+     "layers": {
+      "r0": 0.5,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\nCANTILEVER BEAM - LINEAR STATIC ANALYSIS\nUNITS: mm, N, MPa",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your reply contained no extractable .inp. Output ONLY the complete .inp file inside a single ``` fenced code block."
+    }
+   ],
+   "reward": 0.325,
+   "wall_s": 2252.42,
+   "api_calls": 15,
+   "usage": {
+    "prompt_tokens": 2495,
+    "completion_tokens": 139682
+   },
+   "license": {
+    "dc": 4,
+    "solve": 1
+   },
+   "family": "tension_cps4r",
+   "split": "heldout"
+  },
+  {
+   "id": "b1-x03",
+   "solved_round": null,
+   "rounds_n": 15,
+   "rounds": [
+    {
+     "round": 1,
+     "stage": "r0",
+     "score": 0.16666666666666669,
+     "layers": {
+      "r0": 0.8333333333333334,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "** =====================================================================\n** Plane-stress rectangular membrane under uniaxial tension\n** Units: mm, N, MPa (E in MPa, forces in N, displacements in mm)",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Write an Abaqus 2024 input file (.inp) for this static structural problem.\n\nPlane-stress rectangular membrane: in-plane dimensions 10 mm (X) x 10 mm (Y), thickness 2 mm.\nMaterial: linear elastic, E = 70000 MPa, Poisson ratio nu = 0.33.\nBoundary: left edge (x=0) restrained in X; one left-edge node al"
+    },
+    {
+     "round": 2,
+     "stage": "r0",
+     "score": 0.13333333333333333,
+     "layers": {
+      "r0": 0.6666666666666666,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*Heading\nCorrected model - two 1500 N point loads in DOF 1, pin + single-DOF support per spec\n*Node, nset=NALL",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [loads_multiset_mismatch] spec=[(1, 1500.0), (1, 1500.0)] deck=[(1, 300.0), (1, 300.0), (1, 600.0), (1, 600.0"
+    },
+    {
+     "round": 3,
+     "stage": "r0",
+     "score": 0.13333333333333333,
+     "layers": {
+      "r0": 0.6666666666666666,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\nCANTILEVER PLATE - TIP LOAD AT X-EXTREME (CORRECTED DECK)\nUNITS: MM, N, MPA",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [material_value_mismatch] spec E=70000 nu=0.33; deck 材料=[('STEEL', (200000000000.0, 0.3))]\n  - [element_type_"
+    },
+    {
+     "round": 4,
+     "stage": "r0",
+     "score": 0.13333333333333333,
+     "layers": {
+      "r0": 0.6666666666666666,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\n2-D PLANE STRESS BAR UNDER UNIAXIAL TENSION (CORRECTED DECK)\nUNITS: mm, N, MPa",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [loads_multiset_mismatch] spec=[(1, 1500.0), (1, 1500.0)] deck=[(2, -1.0)]\n  - [boundary_overconstraint] deck"
+    },
+    {
+     "round": 5,
+     "stage": "r0",
+     "score": 0.16666666666666669,
+     "layers": {
+      "r0": 0.8333333333333334,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\n2D PLANE STRESS PLATE UNDER UNIAXIAL TENSION - CORRECTED DECK\n** Material: E = 70000, nu = 0.33 (per spec) ; Elements: CPS4R (per spec)",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [material_value_mismatch] spec E=70000 nu=0.33; deck 材料=[('STEEL', (210000.0, 0.3))]\n  - [element_type_mismat"
+    },
+    {
+     "round": 6,
+     "stage": "r0",
+     "score": 0.13333333333333333,
+     "layers": {
+      "r0": 0.6666666666666666,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\nCorrected 10-element axial truss model\n*NODE, NSET=NALL",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [loads_multiset_mismatch] spec=[(1, 1500.0), (1, 1500.0)] deck=[(1, 25.0), (1, 25.0), (1, 50.0), (1, 50.0), ("
+    },
+    {
+     "round": 7,
+     "stage": "generation",
+     "score": 0.0,
+     "layers": {},
+     "deck_head": "",
+     "feedback_head": "generation error: RuntimeError('API 3 连败: 空 content (finish=length)')",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [material_value_mismatch] spec E=70000 nu=0.33; deck 材料=[('STEEL', (210000000000.0, 0.3))]\n  - [element_type_"
+    },
+    {
+     "round": 8,
+     "stage": "r0",
+     "score": 0.1,
+     "layers": {
+      "r0": 0.5,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\nCantilever beam under transverse tip load - linear static analysis\n** Units: mm, N, MPa",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your reply contained no extractable .inp. Output ONLY the complete .inp file inside a single ``` fenced code block."
+    },
+    {
+     "round": 9,
+     "stage": "solve",
+     "score": 0.5,
+     "layers": {
+      "r0": 1.0,
+      "r1": 1.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\nPlane-stress plate under uniaxial tension -- corrected deck\nE=70000, nu=0.33, CPS4R, 2 x 1500 N point loads in DOF 1",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [loads_multiset_mismatch] spec=[(1, 1500.0), (1, 1500.0)] deck=[(2, -50.0), (2, -25.0), (2, -25.0)]\n  - [mate"
+    },
+    {
+     "round": 10,
+     "stage": "r0",
+     "score": 0.06666666666666667,
+     "layers": {
+      "r0": 0.3333333333333333,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\nCorrected model - units mm-N-MPa, probe U1 at node 9\n**",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0): passed.\n- Solve/accuracy check FAILED:\n  - 输出缺失: U1@N9\nCheck load position/magnitude, constraints, units (mm-N-MPa) and "
+    },
+    {
+     "round": 11,
+     "stage": "solve",
+     "score": 0.65,
+     "layers": {
+      "r0": 1.0,
+      "r1": 1.0,
+      "r2": 0.3
+     },
+     "deck_head": "** Corrected CPS4R plane-stress model\n*HEADING\nCPS4R PLANE STRESS TENSION",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [loads_multiset_mismatch] spec=[(1, 1500.0), (1, 1500.0)] deck=[(1, 10000.0)]\n  - [boundary_overconstraint] d"
+    },
+    {
+     "round": 12,
+     "stage": "r0",
+     "score": 0.06666666666666667,
+     "layers": {
+      "r0": 0.3333333333333333,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\nCorrected three-node axial bar model (units: mm, N, MPa)\n** Load applied at node 3 in global X; probe node is also node 3.",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0): passed.\n- Solve/accuracy check FAILED:\n  - U1@N3: rel_err=100.000% > tol=1.5%\nCheck load position/magnitude, constraints"
+    },
+    {
+     "round": 13,
+     "stage": "datacheck",
+     "score": 0.2,
+     "layers": {
+      "r0": 1.0,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*Heading\nCorrected plane-stress CPS4R model\n*Preprint, echo=NO, model=NO, history=NO, contact=NO",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [loads_multiset_mismatch] spec=[(1, 1500.0), (1, 1500.0)] deck=[(1, 10000.0)]\n  - [boundary_overconstraint] d"
+    },
+    {
+     "round": 14,
+     "stage": "r0",
+     "score": 0.06666666666666667,
+     "layers": {
+      "r0": 0.3333333333333333,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\nUNIAXIAL TENSION BAR - CORRECTED INPUT (mm, N, MPa)\n**",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0): passed.\n- Abaqus datacheck FAILED with errors:\n  - Abaqus Error: Analysis Input File Processor exited with an error - Pl"
+    },
+    {
+     "round": 15,
+     "stage": "solve",
+     "score": 0.65,
+     "layers": {
+      "r0": 1.0,
+      "r1": 1.0,
+      "r2": 0.3
+     },
+     "deck_head": "*HEADING\n2-D PLANE STRESS PLATE UNDER AXIAL TENSION - CPS4R, ALUMINUM\n*NODE, NSET=NALL",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [loads_multiset_mismatch] spec=[(1, 1500.0), (1, 1500.0)] deck=[(1, 25.0)]\n  - [boundary_overconstraint] deck"
+    }
+   ],
+   "reward": 0.325,
+   "wall_s": 4182.14,
+   "api_calls": 14,
+   "usage": {
+    "prompt_tokens": 2978,
+    "completion_tokens": 134929
+   },
+   "license": {
+    "dc": 4,
+    "solve": 3
+   },
+   "family": "tension_cps4r",
+   "split": "train"
+  },
+  {
+   "id": "b1-x04",
+   "solved_round": null,
+   "rounds_n": 15,
+   "rounds": [
+    {
+     "round": 1,
+     "stage": "r0",
+     "score": 0.16666666666666669,
+     "layers": {
+      "r0": 0.8333333333333334,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "** ============================================================\n** Plane-stress rectangular membrane under uniaxial tension\n** In-plane 15 mm (X) x 5 mm (Y), thickness 1 mm",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Write an Abaqus 2024 input file (.inp) for this static structural problem.\n\nPlane-stress rectangular membrane: in-plane dimensions 15 mm (X) x 5 mm (Y), thickness 1 mm.\nMaterial: linear elastic, E = 210000 MPa, Poisson ratio nu = 0.3.\nBoundary: left edge (x=0) restrained in X; one left-edge node als"
+    },
+    {
+     "round": 2,
+     "stage": "generation",
+     "score": 0.0,
+     "layers": {},
+     "deck_head": "",
+     "feedback_head": "generation error: ValueError('响应中未提取到 deck（无合规围栏块）')",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [loads_multiset_mismatch] spec=[(1, 200.0), (1, 200.0)] deck=[(1, 100.0), (1, 100.0), (1, 200.0)]\n  - note: 约"
+    },
+    {
+     "round": 3,
+     "stage": "r0",
+     "score": 0.1,
+     "layers": {
+      "r0": 0.5,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\n3D cantilever beam (100 x 10 x 10 mm) under transverse tip load\nLinear static analysis - units: mm, N, MPa, tonne",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your reply contained no extractable .inp. Output ONLY the complete .inp file inside a single ``` fenced code block."
+    },
+    {
+     "round": 4,
+     "stage": "generation",
+     "score": 0.0,
+     "layers": {},
+     "deck_head": "",
+     "feedback_head": "generation error: ValueError('响应中未提取到 deck（无合规围栏块）')",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [loads_multiset_mismatch] spec=[(1, 200.0), (1, 200.0)] deck=[(3, -111.111), (3, -111.111), (3, -111.111), (3"
+    },
+    {
+     "round": 5,
+     "stage": "r0",
+     "score": 0.1,
+     "layers": {
+      "r0": 0.5,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\nCANTILEVER BEAM UNDER GRAVITY-FREE UNIFORM TOP PRESSURE\nUNITS: MM, N, MPA",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your reply contained no extractable .inp. Output ONLY the complete .inp file inside a single ``` fenced code block."
+    },
+    {
+     "round": 6,
+     "stage": "solve",
+     "score": 0.5,
+     "layers": {
+      "r0": 1.0,
+      "r1": 1.0,
+      "r2": 0.0
+     },
+     "deck_head": "** ===================================================================\n** CPS4R plane-stress, uniaxial tension patch test\n** Units: mm, N, MPa",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [loads_multiset_mismatch] spec=[(1, 200.0), (1, 200.0)] deck=[]\n  - [boundary_overconstraint] deck 约束了规格外自由度 "
+    },
+    {
+     "round": 7,
+     "stage": "r0",
+     "score": 0.1,
+     "layers": {
+      "r0": 0.5,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\nCorrected Abaqus input -- includes explicit U output at probe node N2\nUnits: mm, N, MPa",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0): passed.\n- Solve/accuracy check FAILED:\n  - 输出缺失: U1@N2\nCheck load position/magnitude, constraints, units (mm-N-MPa) and "
+    },
+    {
+     "round": 8,
+     "stage": "generation",
+     "score": 0.0,
+     "layers": {},
+     "deck_head": "",
+     "feedback_head": "generation error: ValueError('响应中未提取到 deck（无合规围栏块）')",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [loads_multiset_mismatch] spec=[(1, 200.0), (1, 200.0)] deck=[(1, 1000.0)]\n  - [boundary_overconstraint] deck"
+    },
+    {
+     "round": 9,
+     "stage": "r0",
+     "score": 0.1,
+     "layers": {
+      "r0": 0.5,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "** =====================================================================\n** CANTILEVER BEAM - STATIC ANALYSIS (Abaqus/Standard)\n** Units: mm, N, MPa",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your reply contained no extractable .inp. Output ONLY the complete .inp file inside a single ``` fenced code block."
+    },
+    {
+     "round": 10,
+     "stage": "datacheck",
+     "score": 0.2,
+     "layers": {
+      "r0": 1.0,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "** ==================================================================\n** Corrected deck — R0 fixes:\n**   element_type_mismatch : C3D8I  -> CPS4R (plane stress)",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [loads_multiset_mismatch] spec=[(1, 200.0), (1, 200.0)] deck=[(2, -250.0)]\n  - [boundary_overconstraint] deck"
+    },
+    {
+     "round": 11,
+     "stage": "r0",
+     "score": 0.13333333333333333,
+     "layers": {
+      "r0": 0.6666666666666666,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\nCANTILEVER BEAM (PLANE STRESS) - CORRECTED ELEMENT CONNECTIVITY\nUNITS: MM, N, MPA",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0): passed.\n- Abaqus datacheck FAILED with errors:\n  - Abaqus Error: Analysis Input File Processor exited with an error - Pl"
+    },
+    {
+     "round": 12,
+     "stage": "solve",
+     "score": 0.65,
+     "layers": {
+      "r0": 1.0,
+      "r1": 1.0,
+      "r2": 0.3
+     },
+     "deck_head": "*HEADING\nPlane-stress rectangular plate under uniaxial tension (corrected deck)\n** ------------------------------------------------------------------",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [loads_multiset_mismatch] spec=[(1, 200.0), (1, 200.0)] deck=[(2, -500.0), (2, -250.0), (2, -250.0)]\n  - [ele"
+    },
+    {
+     "round": 13,
+     "stage": "r0",
+     "score": 0.1,
+     "layers": {
+      "r0": 0.5,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\nUNIAXIAL BAR VERIFICATION - CORRECTED (rev.2)\n** ============================================================",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0): passed.\n- Solve/accuracy check FAILED:\n  - U1@N11: rel_err=233.333% > tol=1.5%\nCheck load position/magnitude, constraint"
+    },
+    {
+     "round": 14,
+     "stage": "solve",
+     "score": 0.5,
+     "layers": {
+      "r0": 1.0,
+      "r1": 1.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\nCorrected plane-stress model: CPS4R, E=210000, nu=0.3, loads=200\n*NODE",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0) FAILED:\n  - [loads_multiset_mismatch] spec=[(1, 200.0), (1, 200.0)] deck=[(1, 5000.0), (1, 5000.0)]\n  - [material_value_m"
+    },
+    {
+     "round": 15,
+     "stage": "r0",
+     "score": 0.06666666666666667,
+     "layers": {
+      "r0": 0.3333333333333333,
+      "r1": 0.0,
+      "r2": 0.0
+     },
+     "deck_head": "*HEADING\nCorrected axial-bar model — units: mm, N, MPa\n** Node 2 is both the required PROBE node and N2.",
+     "feedback_head": "Diagnosis:",
+     "obs_head": "Your previous .inp was rejected by the verification pipeline. Fix it and output the complete corrected .inp again (single ``` fenced block).\nDiagnosis:\n- Physical spec check (R0): passed.\n- Solve/accuracy check FAILED:\n  - 输出缺失: U1@N2\nCheck load position/magnitude, constraints, units (mm-N-MPa) and "
+    }
+   ],
+   "reward": 0.325,
+   "wall_s": 2296.58,
+   "api_calls": 15,
+   "usage": {
+    "prompt_tokens": 2649,
+    "completion_tokens": 122363
+   },
+   "license": {
+    "dc": 4,
+    "solve": 3
+   },
+   "family": "tension_cps4r",
+   "split": "heldout"
+  }
+ ],
+ "vs_arm_a": {
+  "b1-c01": {
+   "a_ok": true,
+   "b_solved_round": 1
+  },
+  "b1-c02": {
+   "a_ok": true,
+   "b_solved_round": 1
+  },
+  "b1-c03": {
+   "a_ok": true,
+   "b_solved_round": 1
+  },
+  "b1-c04": {
+   "a_ok": true,
+   "b_solved_round": 1
+  },
+  "b1-c05": {
+   "a_ok": true,
+   "b_solved_round": 1
+  },
+  "b1-c06": {
+   "a_ok": true,
+   "b_solved_round": 1
+  },
+  "b1-c07": {
+   "a_ok": true,
+   "b_solved_round": 1
+  },
+  "b1-c08": {
+   "a_ok": true,
+   "b_solved_round": 1
+  },
+  "b1-s01": {
+   "a_ok": true,
+   "b_solved_round": 1
+  },
+  "b1-s02": {
+   "a_ok": true,
+   "b_solved_round": 1
+  },
+  "b1-s03": {
+   "a_ok": true,
+   "b_solved_round": 1
+  },
+  "b1-s04": {
+   "a_ok": true,
+   "b_solved_round": 1
+  },
+  "b1-s05": {
+   "a_ok": true,
+   "b_solved_round": 1
+  },
+  "b1-s06": {
+   "a_ok": true,
+   "b_solved_round": 1
+  },
+  "b1-t01": {
+   "a_ok": true,
+   "b_solved_round": 1
+  },
+  "b1-t02": {
+   "a_ok": true,
+   "b_solved_round": 1
+  },
+  "b1-t03": {
+   "a_ok": true,
+   "b_solved_round": 1
+  },
+  "b1-t04": {
+   "a_ok": true,
+   "b_solved_round": 1
+  },
+  "b1-t05": {
+   "a_ok": true,
+   "b_solved_round": 1
+  },
+  "b1-t06": {
+   "a_ok": true,
+   "b_solved_round": null
+  },
+  "b1-x01": {
+   "a_ok": true,
+   "b_solved_round": 1
+  },
+  "b1-x02": {
+   "a_ok": false,
+   "b_solved_round": null
+  },
+  "b1-x03": {
+   "a_ok": true,
+   "b_solved_round": null
+  },
+  "b1-x04": {
+   "a_ok": true,
+   "b_solved_round": null
+  }
+ }
+}

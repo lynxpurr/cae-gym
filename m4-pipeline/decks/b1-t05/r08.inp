@@ -1,0 +1,43 @@
+*Heading
+Cantilever beam with transverse point load (corrected deck)  units: m, N, Pa
+*Node
+1,  0.000, 0.0, 0.0
+2,  0.375, 0.0, 0.0
+3,  0.750, 0.0, 0.0
+4,  1.125, 0.0, 0.0
+5,  1.500, 0.0, 0.0
+6,  1.875, 0.0, 0.0
+7,  2.250, 0.0, 0.0
+8,  2.625, 0.0, 0.0
+9,  3.000, 0.0, 0.0
+*Element, type=B31, elset=EALL
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+*Nset, nset=FIX
+1,
+*Nset, nset=LOAD
+4,
+*Material, name=STEEL
+*Elastic
+210.E9, 0.3
+*Beam Section, elset=EALL, material=STEEL, section=RECT
+0.1, 0.1
+0., 1., 0.
+*Boundary
+FIX, 1, 6
+*Step
+*Static
+*Cload
+LOAD, 2, -1500.0
+*Output, field
+*Node Output
+U,
+*Element Output
+S,
+*End Step

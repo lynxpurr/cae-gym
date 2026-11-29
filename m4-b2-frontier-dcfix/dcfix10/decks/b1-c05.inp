@@ -1,0 +1,51 @@
+** Units: mm, N, MPa (consistent unit system; *UNIT SYSTEM block removed)
+*HEADING
+Cantilever beam - B31 elements - static tip load (P = 50 N, -Y)
+** ----------------------------------------------
+** Nodes along X axis, x = 0 to 150 mm (9 nodes / 8 elements)
+*NODE
+1,    0.000, 0., 0.
+2,   18.750, 0., 0.
+3,   37.500, 0., 0.
+4,   56.250, 0., 0.
+5,   75.000, 0., 0.
+6,   93.750, 0., 0.
+7,  112.500, 0., 0.
+8,  131.250, 0., 0.
+9,  150.000, 0., 0.
+** Beam elements
+*ELEMENT, TYPE=B31, ELSET=BEAMALL
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+** Node sets
+*NSET, NSET=ROOTNODE
+1,
+*NSET, NSET=TIPNODE
+9,
+** Material (linear elastic, MPa units)
+*MATERIAL, NAME=ALUM
+*ELASTIC
+70000., 0.33
+** Beam section: 10 mm x 10 mm rectangle, n1 = global Z
+*BEAM SECTION, ELSET=BEAMALL, MATERIAL=ALUM, SECTION=RECT
+10., 10., 0., 0., 1.
+** Fully clamped root (DOF 1-6) - removes all rigid-body modes
+*BOUNDARY
+ROOTNODE, 1, 6
+** ----------------------------------------------
+*STEP
+*STATIC
+** Tip load: 50 N in negative Y at x = 150 mm
+*CLOAD
+9, 2, -50.
+** Print tip displacement (U) to .dat file
+*NODE PRINT, NSET=TIPNODE
+U,
+*END STEP
+** PROBE 9

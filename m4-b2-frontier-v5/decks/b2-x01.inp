@@ -1,0 +1,66 @@
+** ==========================================================
+** Plane-stress rectangular membrane under uniaxial tension
+** Units: mm, N, MPa  (E in MPa, forces in N)
+** Dimensions: 50 (X) x 25 (Y), thickness 2 mm
+** Single CPS4R element (reduced integration, plane stress)
+** Analytical check: u_x = sigma/E * L = 50/210000*50 = 0.0119 mm
+** ==========================================================
+*HEADING
+   Plane stress membrane - uniform tension on right edge
+**
+** ----------------------------------------------------------
+** Nodes (x, y) in mm
+** ----------------------------------------------------------
+*NODE, NSET=NALL
+1,    0.,    0.
+2,   50.,    0.
+3,   50.,   25.
+4,    0.,   25.
+**
+** ----------------------------------------------------------
+** Element: CPS4R (4-node plane stress, reduced integration)
+** ----------------------------------------------------------
+*ELEMENT, TYPE=CPS4R, ELSET=PLATE
+1, 1, 2, 3, 4
+**
+** Measurement node set (loaded right-edge node)
+*NSET, NSET=MEAS
+2
+**
+** ----------------------------------------------------------
+** Material: linear elastic steel
+** ----------------------------------------------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** Section: plane stress thickness = 2 mm
+*SOLID SECTION, ELSET=PLATE, MATERIAL=STEEL
+2.
+**
+** ==========================================================
+** STEP: static tension
+** ==========================================================
+*STEP
+*STATIC
+1., 1.
+**
+** Left edge (x=0) restrained in X (nodes 1 and 4);
+** node 1 also fixed in Y -> no rigid-body modes
+*BOUNDARY
+1, 1, 1
+1, 2, 2
+4, 1, 1
+**
+** Consistent nodal forces on right edge (x=50):
+** total = sigma * h * t = 50 * 25 * 2 = 2500 N
+** uniform edge traction on linear edge -> 1250 N per node
+*CLOAD
+2, 1, 1250.
+3, 1, 1250.
+**
+** Print displacements at measurement node
+*NODE PRINT, NSET=MEAS, FREQUENCY=1
+U
+*END STEP
+** PROBE 2

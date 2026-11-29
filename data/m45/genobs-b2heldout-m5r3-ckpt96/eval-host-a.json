@@ -1,0 +1,162 @@
+{
+ "run_id": "genobs-b2heldout-m5r3-ckpt96",
+ "model": "Qwen3-4B+m5r2-ckpt96+grpo-r3-ckpt96-rp1.05",
+ "machine": "host-a",
+ "evidence_dir": "data/m45/genobs-b2heldout-m5r3-ckpt96/evidence",
+ "total": 8,
+ "r0_passed": 6,
+ "dc_passed": 6,
+ "solve_passed": 4,
+ "by_split": {
+  "train": {
+   "pass": 0,
+   "total": 0
+  },
+  "heldout": {
+   "pass": 4,
+   "total": 8
+  }
+ },
+ "results": [
+  {
+   "id": "b2-c02",
+   "family": "cantilever_b31",
+   "split": "heldout",
+   "stage": "r0",
+   "r0_passed": true,
+   "r0_violations": [],
+   "advisory": [],
+   "ok": true,
+   "probe_node": 9,
+   "probe_source": "comment",
+   "dc_ok": true,
+   "solve_ok": true,
+   "r2_failures": [],
+   "judge_wall_s": 7.6,
+   "rel_err_pct": 0.104
+  },
+  {
+   "id": "b2-s01",
+   "family": "ssbeam_b31",
+   "split": "heldout",
+   "stage": "r0",
+   "r0_passed": true,
+   "r0_violations": [],
+   "advisory": [
+    "受载/探针节点不在 x 极值（x=20, 域=[0,80]）——若载荷位置错误，R2 精度将失败"
+   ],
+   "ok": true,
+   "probe_node": 3,
+   "probe_source": "comment",
+   "dc_ok": true,
+   "solve_ok": true,
+   "r2_failures": [],
+   "judge_wall_s": 7.6,
+   "rel_err_pct": 0.549
+  },
+  {
+   "id": "b2-s02",
+   "family": "ssbeam_b31",
+   "split": "heldout",
+   "stage": "r0",
+   "r0_passed": true,
+   "r0_violations": [],
+   "advisory": [
+    "约束模式与参考不同（deck=[[1, 2, 3, 4], [2, 3]] spec=[[1, 2, 3, 4, 5], [2, 3]]）——等价性由 R2 精度仲裁",
+    "受载/探针节点不在 x 极值（x=45, 域=[0,120]）——若载荷位置错误，R2 精度将失败"
+   ],
+   "ok": false,
+   "probe_node": 4,
+   "probe_source": "comment",
+   "dc_ok": true,
+   "solve_ok": false,
+   "r2_failures": [
+    "U2@N4: rel_err=-10.652% > tol=2.5%"
+   ],
+   "judge_wall_s": 7.6,
+   "rel_err_pct": -10.652
+  },
+  {
+   "id": "b2-s06",
+   "family": "ssbeam_b31",
+   "split": "heldout",
+   "stage": "r0",
+   "r0_passed": true,
+   "r0_violations": [],
+   "advisory": [
+    "受载/探针节点不在 x 极值（x=120, 域=[0,200]）——若载荷位置错误，R2 精度将失败"
+   ],
+   "ok": false,
+   "probe_node": 7,
+   "probe_source": "comment",
+   "dc_ok": true,
+   "solve_ok": false,
+   "r2_failures": [
+    "U2@N7: rel_err=-16.300% > tol=2.5%"
+   ],
+   "judge_wall_s": 7.7,
+   "rel_err_pct": -16.3
+  },
+  {
+   "id": "b2-s08",
+   "family": "ssbeam_b31",
+   "split": "heldout",
+   "stage": "r0",
+   "r0_passed": false,
+   "r0_violations": [
+    "[probe_node_not_loaded] PROBE=5 受载节点=[4]"
+   ],
+   "advisory": [
+    "约束模式与参考不同（deck=[[1, 2, 3, 4], [2, 3]] spec=[[1, 2, 3, 4, 5], [2, 3]]）——等价性由 R2 精度仲裁",
+    "受载/探针节点不在 x 极值（x=54, 域=[0,180]）——若载荷位置错误，R2 精度将失败"
+   ],
+   "ok": false
+  },
+  {
+   "id": "b2-t02",
+   "family": "torsion_shaft_b31",
+   "split": "heldout",
+   "stage": "r0",
+   "r0_passed": false,
+   "r0_violations": [
+    "[element_count_out_of_bounds] 6 不在 [8,100000]"
+   ],
+   "advisory": [],
+   "ok": false
+  },
+  {
+   "id": "b2-t06",
+   "family": "torsion_shaft_b31",
+   "split": "heldout",
+   "stage": "r0",
+   "r0_passed": true,
+   "r0_violations": [],
+   "advisory": [],
+   "ok": true,
+   "probe_node": 9,
+   "probe_source": "comment",
+   "dc_ok": true,
+   "solve_ok": true,
+   "r2_failures": [],
+   "judge_wall_s": 7.5,
+   "rel_err_pct": -0.0
+  },
+  {
+   "id": "b2-x05",
+   "family": "tension_cps4r",
+   "split": "heldout",
+   "stage": "r0",
+   "r0_passed": true,
+   "r0_violations": [],
+   "advisory": [],
+   "ok": true,
+   "probe_node": 2,
+   "probe_source": "comment",
+   "dc_ok": true,
+   "solve_ok": true,
+   "r2_failures": [],
+   "judge_wall_s": 7.7,
+   "rel_err_pct": 0.0
+  }
+ ]
+}

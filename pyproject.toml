@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]   # 许可字段用 PEP 639 的 SPDX 表达式，需要 77 及以上
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cae-gym"
+version = "0.1.0"
+description = "CAE Gym：求解器在环的 RLVR 环境——规格核对 / datacheck / 求解 / 精度的分层奖励真值链，含零 license 复刻后端"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = []   # 刻意 stdlib-only：测试环境零依赖，许可卫生面最小
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["cae_reward", "problem_gen", "cae_gym"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "real_solver: 需要真 Abaqus，烧 license token；须 CAE_REWARD_REAL_SOLVER=1 显式开启",
+]

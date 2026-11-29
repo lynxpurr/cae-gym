@@ -1,0 +1,76 @@
+*HEADING
+Simply supported beam, L=150 mm, 10x10 mm square section, midspan point load P=150 N (-Y)
+Units: mm, N, MPa
+**
+** ------------------- NODES -------------------
+*NODE
+1,    0., 0., 0.
+2,   10., 0., 0.
+3,   20., 0., 0.
+4,   30., 0., 0.
+5,   40., 0., 0.
+6,   50., 0., 0.
+7,   60., 0., 0.
+8,   70., 0., 0.
+9,   80., 0., 0.
+10,  90., 0., 0.
+11, 100., 0., 0.
+12, 110., 0., 0.
+13, 120., 0., 0.
+14, 130., 0., 0.
+15, 140., 0., 0.
+16, 150., 0., 0.
+**
+** ------------------- ELEMENTS -------------------
+*ELEMENT, TYPE=B31, ELSET=EBEAM
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+11, 11, 12
+12, 12, 13
+13, 13, 14
+14, 14, 15
+15, 15, 16
+**
+** ------------------- SETS -------------------
+*NSET, NSET=NLOAD
+8,
+**
+** ------------------- MATERIAL -------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** ------------------- BEAM SECTION -------------------
+*BEAM SECTION, ELSET=EBEAM, MATERIAL=STEEL, SECTION=RECT
+10., 10.
+0., 0., -1.
+**
+** ------------------- STEP: STATIC -------------------
+*STEP
+*STATIC
+**
+** Pin at x=0: all translations fixed (DOF 1-3)
+** DOF 4 fixed to remove torsional rigid-body mode
+*BOUNDARY
+1, 1, 4
+** Roller at x=L: vertical translation fixed (DOF 2)
+** DOF 3 fixed to remove out-of-plane rigid-body mode
+16, 2, 3
+**
+** Concentrated load P = 150 N in -Y at x = 75 mm (node 8)
+*CLOAD
+8, 2, -150.
+**
+** Print displacements at loaded node (U includes DOF 2 = vertical)
+*NODE PRINT, NSET=NLOAD, FREQUENCY=1
+U,
+*END STEP
+** PROBE 8

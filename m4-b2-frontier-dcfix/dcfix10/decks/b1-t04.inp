@@ -1,0 +1,63 @@
+** ------------------------------------------------------------
+** Torsion shaft -- static structural analysis
+** Units: mm, N, MPa (torque in N.mm)
+** L = 80 mm, d = 8 mm (r = 4 mm), E = 70000 MPa, nu = 0.33
+** ------------------------------------------------------------
+*HEADING
+Torsion shaft, B31 elements, clamped at x=0, torque +500 N.mm about X at x=80
+**
+** --- nodes ---
+*NODE
+1, 0., 0., 0.
+2, 10., 0., 0.
+3, 20., 0., 0.
+4, 30., 0., 0.
+5, 40., 0., 0.
+6, 50., 0., 0.
+7, 60., 0., 0.
+8, 70., 0., 0.
+9, 80., 0., 0.
+**
+** --- elements ---
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+**
+** --- material ---
+*MATERIAL, NAME=STEEL
+*ELASTIC
+70000., 0.33
+**
+** --- beam section (circular, radius 4 mm) ---
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=STEEL, SECTION=CIRC
+4.,
+0., 1., 0.
+**
+** --- node sets ---
+*NSET, NSET=NFIX
+1,
+*NSET, NSET=NTIP
+9,
+**
+** --- step ---
+*STEP
+*STATIC
+**
+** fully clamp the end at x = 0 (all 6 DOF)
+*BOUNDARY
+NFIX, 1, 6
+**
+** concentrated torque about +X at free end (rotation DOF 4)
+*CLOAD
+9, 4, 500.
+**
+*NODE PRINT, NSET=NTIP, FREQUENCY=1
+U,
+*END STEP
+** PROBE 9

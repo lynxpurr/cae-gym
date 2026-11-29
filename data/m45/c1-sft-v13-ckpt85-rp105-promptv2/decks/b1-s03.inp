@@ -1,0 +1,63 @@
+*HEADING
+Simply supported beam, L=100 mm, 12x12 mm square section, midspan point load P=100 N (-Y)
+Units: mm, N, MPa
+**
+** ------------------- NODES -------------------
+*NODE
+1,    0., 0., 0.
+2,   12.5, 0., 0.
+3,   25.0, 0., 0.
+4,   37.5, 0., 0.
+5,   50.0, 0., 0.
+6,   62.5, 0., 0.
+7,   75.0, 0., 0.
+8,   87.5, 0., 0.
+9,  100.0, 0., 0.
+**
+** ------------------- ELEMENTS -------------------
+*ELEMENT, TYPE=B31, ELSET=EBEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+**
+** ------------------- SETS -------------------
+*NSET, NSET=NLOAD
+5,
+**
+** ------------------- MATERIAL -------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+70000., 0.33
+**
+** ------------------- BEAM SECTION -------------------
+*BEAM SECTION, ELSET=EBEAM, MATERIAL=STEEL, SECTION=RECT
+12., 12.
+0., 0., -1.
+**
+** ------------------- STEP: STATIC ANALYSIS -------------------
+*STEP
+*STATIC
+**
+** Pin at x=0: fix translations 1-3; fix torsion DOF 4 to remove out-of-plane
+** rigid-body mode (DOF 6 remains free as required); DOF 5 (in-plane twist)
+** is not fixed to avoid over-constraining the beam.
+*BOUNDARY
+1, 1, 3
+1, 4, 4
+*BOUNDARY
+9, 2, 2
+*AMPLITUDE, NAME=CONST
+1., 1.
+*CLOAD
+5, 2, -100.
+**
+** Print displacements at loaded node
+*NODE PRINT, NSET=NLOAD, FREQUENCY=1
+U,
+*END STEP
+** PROBE 5

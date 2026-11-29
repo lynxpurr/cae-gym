@@ -1,0 +1,71 @@
+** ==================================================================
+** Torsion shaft : L = 100 mm along X, solid circular section d = 6 mm
+** Material     : linear elastic, E = 70000 MPa, nu = 0.33
+** Units        : mm - N - MPa
+** Elements     : B31 (2-node Timoshenko beam), 10 elements
+** BC           : node at x=0 fully clamped (DOF 1-6)
+** Load         : CLOAD, node at x=100, DOF 4 (UR1) = -300 N.mm
+** Measure      : UR1 at loaded end node 11
+** ==================================================================
+*HEADING
+Static torsion of cantilever circular shaft (B31 beams)
+**
+*NODE, NSET=NALL
+1,    0.0, 0.0, 0.0
+2,   10.0, 0.0, 0.0
+3,   20.0, 0.0, 0.0
+4,   30.0, 0.0, 0.0
+5,   40.0, 0.0, 0.0
+6,   50.0, 0.0, 0.0
+7,   60.0, 0.0, 0.0
+8,   70.0, 0.0, 0.0
+9,   80.0, 0.0, 0.0
+10,  90.0, 0.0, 0.0
+11, 100.0, 0.0, 0.0
+**
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+**
+*NSET, NSET=NFIX
+1,
+*NSET, NSET=NLOAD
+11,
+**
+*MATERIAL, NAME=SHAFTMAT
+*ELASTIC
+70000., 0.33
+**
+** Solid circular section: radius = 3.0 mm, n1 orientation = global Y
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=SHAFTMAT, SECTION=CIRC
+3.0,
+0., 1., 0.
+**
+** ----------------------------------------------------------------
+** STEP: static torsion
+** ----------------------------------------------------------------
+*STEP
+*STATIC
+**
+** Fully clamp the root node (all 6 DOF) - no rigid body modes
+*BOUNDARY
+1, 1, 6
+**
+** Concentrated torque about X at free end: Mx = -300 N.mm
+*CLOAD
+11, 4, -300.
+**
+** Print displacements and rotations at the loaded end node
+*NODE PRINT, NSET=NLOAD, FREQUENCY=1
+U, UR
+**
+*END STEP
+** PROBE 11

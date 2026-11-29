@@ -1,0 +1,53 @@
+** =====================================================================
+** Abaqus 2024 Input File
+** Plane-stress rectangular membrane under uniaxial tension
+** Geometry : 120 mm (X) x 60 mm (Y), thickness 5 mm
+** Units    : mm, N, MPa (consistent)
+** Material : linear elastic, E = 210000 MPa, nu = 0.3
+** BC       : left edge (x=0) restrained in X; node 1 also fixed in Y
+** Load     : uniform traction sigma = 100 MPa on right edge (x=120)
+**            total force = 100 * 60 * 5 = 30000 N (consistent nodal
+**            forces on right-edge nodes 3, 6, 9)
+** Mesh     : 4 x CPS4R plane-stress elements (2 x 2 grid)
+** =====================================================================
+*HEADING
+Plane-stress membrane, uniform tension on right edge
+*NODE
+1,    0.,   0.
+2,   60.,   0.
+3,  120.,   0.
+4,    0.,  30.
+5,   60.,  30.
+6,  120.,  30.
+7,    0.,  60.
+8,   60.,  60.
+9,  120.,  60.
+*ELEMENT, TYPE=CPS4R, ELSET=MEMBRANE
+1, 1, 2, 5, 4
+2, 2, 3, 6, 5
+3, 4, 5, 8, 7
+4, 5, 6, 9, 8
+*SOLID SECTION, ELSET=MEMBRANE, MATERIAL=STEEL
+5.,
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+*NSET, NSET=NLEFT
+1, 4, 7
+*NSET, NSET=NLOAD
+3, 6, 9
+*NSET, NSET=NPROBE
+6
+*STEP
+*STATIC
+*BOUNDARY
+NLEFT, 1, 1, 0.
+1, 2, 2, 0.
+*CLOAD
+3, 1, 7500.
+6, 1, 15000.
+9, 1, 7500.
+*NODE PRINT, NSET=NPROBE, FREQUENCY=1
+U,
+*END STEP
+** PROBE 6

@@ -1,0 +1,66 @@
+*HEADING
+Plane-stress membrane under uniaxial tension
+Units: mm, N, MPa (stress in MPa, force in N, displacement in mm)
+**
+** ------------------------------------------------------------------
+** Geometry: 10 x 10 mm square, thickness 1 mm
+** Mesh: 2 x 2 grid of CPS4R elements (9 nodes, 4 elements)
+** ------------------------------------------------------------------
+**
+*NODE, NSET=NALL
+1,  0.,  0.
+2,  5.,  0.
+3, 10.,  0.
+4,  0.,  5.
+5,  5.,  5.
+6, 10.,  5.
+7,  0., 10.
+8,  5., 10.
+9, 10., 10.
+**
+*ELEMENT, TYPE=CPS4R, ELSET=PLATE
+1, 1, 2, 5, 4
+2, 2, 3, 6, 5
+3, 4, 5, 8, 7
+4, 5, 6, 9, 8
+**
+*SOLID SECTION, ELSET=PLATE, MATERIAL=STEEL
+1.0,
+**
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** Node sets
+*NSET, NSET=NLEFT
+1, 4, 7
+*NSET, NSET=NRIGHT
+3, 6, 9
+*NSET, NSET=NPROBE
+6
+**
+** ------------------------------------------------------------------
+** Step: static tension, total load = 100 MPa * 10 mm * 1 mm = 1000 N
+** Consistent nodal forces on right-edge nodes (tributary split):
+**   corner nodes (3,9): 100*2.5*1 = 250 N ; mid node (6): 100*5*1 = 500 N
+** ------------------------------------------------------------------
+*STEP
+*STATIC
+1., 1.
+**
+** Left edge restrained in X; node 1 also fixed in Y (removes rigid-body motion)
+*BOUNDARY
+NLEFT, 1, 1, 0.
+1, 2, 2, 0.
+**
+** Uniform tensile traction applied as consistent nodal forces (+X)
+*CLOAD
+3, 1, 250.
+6, 1, 500.
+9, 1, 250.
+**
+** Displacement output at measurement node (mid right-edge node)
+*NODE PRINT, NSET=NPROBE
+U,
+*END STEP
+** PROBE 6

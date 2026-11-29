@@ -1,0 +1,86 @@
+*HEADING
+Plane-stress rectangular plate under uniaxial tension (corrected deck)
+** ------------------------------------------------------------------
+** NODES
+** Bottom edge: nodes 1-11 (y = 0.0)
+*NODE
+1,    0.0,   0.0
+2,   10.0,   0.0
+3,   20.0,   0.0
+4,   30.0,   0.0
+5,   40.0,   0.0
+6,   50.0,   0.0
+7,   60.0,   0.0
+8,   70.0,   0.0
+9,   80.0,   0.0
+10,  90.0,   0.0
+11, 100.0,   0.0
+** Top edge: nodes 12-22 (y = 10.0)
+12,   0.0,  10.0
+13,  10.0,  10.0
+14,  20.0,  10.0
+15,  30.0,  10.0
+16,  40.0,  10.0
+17,  50.0,  10.0
+18,  60.0,  10.0
+19,  70.0,  10.0
+20,  80.0,  10.0
+21,  90.0,  10.0
+22, 100.0,  10.0
+**
+** ELEMENTS (CPS4R per spec)
+*ELEMENT, TYPE=CPS4R, ELSET=PLATE
+1,  1,  2, 13, 12
+2,  2,  3, 14, 13
+3,  3,  4, 15, 14
+4,  4,  5, 16, 15
+5,  5,  6, 17, 16
+6,  6,  7, 18, 17
+7,  7,  8, 19, 18
+8,  8,  9, 20, 19
+9,  9, 10, 21, 20
+10, 10, 11, 22, 21
+**
+** SETS
+*NSET, NSET=LOADEDGE
+11, 22
+*NSET, NSET=FIXPIN
+1
+*NSET, NSET=FIXROLLER
+12
+*NSET, NSET=NALL
+1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
+12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22
+**
+** MATERIAL (linear elastic, steel)
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000.0, 0.3
+**
+** SECTION (unit thickness)
+*SOLID SECTION, ELSET=PLATE, MATERIAL=STEEL
+1.0
+**
+** BOUNDARY CONDITIONS: pin (DOF 1-2) + x-roller (DOF 1) -> [[1],[1,2]]
+*BOUNDARY
+FIXPIN,    1, 2
+FIXROLLER, 1, 1
+**
+*STEP
+*STATIC
+**
+** LOADS: two single-DOF point loads, +200.0 each -> [(1,200.0),(1,200.0)]
+*CLOAD
+11, 1, 200.0
+22, 1, 200.0
+**
+** OUTPUT
+*NODE PRINT, NSET=NALL
+U, RF
+*EL PRINT, ELSET=PLATE
+S
+*NODE FILE
+U, RF
+*EL FILE
+S
+*END STEP

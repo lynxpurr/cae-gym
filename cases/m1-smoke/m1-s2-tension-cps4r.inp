@@ -1,0 +1,29 @@
+*HEADING
+M1-S2 single CPS4R uniaxial tension: 10x10x1mm steel, sigma=100MPa
+Analytic: U1_right = 4.7619e-3 mm; U2_top = -1.4286e-3 mm
+*NODE
+1, 0., 0.
+2, 10., 0.
+3, 10., 10.
+4, 0., 10.
+*ELEMENT, TYPE=CPS4R, ELSET=EALL
+1, 1, 2, 3, 4
+*SOLID SECTION, ELSET=EALL, MATERIAL=STEEL
+1.0
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+*NSET, NSET=RIGHT
+2, 3,
+*BOUNDARY
+1, 1, 1
+1, 2, 2
+4, 1, 1
+*STEP
+*STATIC
+*CLOAD
+2, 1, 500.
+3, 1, 500.
+*NODE PRINT, NSET=RIGHT
+U,
+*END STEP

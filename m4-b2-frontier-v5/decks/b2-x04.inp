@@ -1,0 +1,54 @@
+** Abaqus 2024 Input File
+** Plane-stress rectangular membrane under uniaxial tension
+** Units: mm, N, MPa (E in MPa, forces in N, dimensions in mm)
+*HEADING
+Plane stress membrane 120 x 60 mm, thickness 5 mm, tension 100 MPa
+**
+** Nodes (single CPS4R element)
+*NODE
+1,    0.0,   0.0
+2,  120.0,   0.0
+3,  120.0,  60.0
+4,    0.0,  60.0
+**
+** Element: CPS4R plane stress, reduced integration
+*ELEMENT, TYPE=CPS4R, ELSET=MEMBRANE
+1, 1, 2, 3, 4
+**
+** Material: linear elastic steel
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** Section: thickness 5 mm
+*SOLID SECTION, ELSET=MEMBRANE, MATERIAL=STEEL
+5.
+**
+** Node sets
+*NSET, NSET=LOADED_EDGE
+2, 3
+*NSET, NSET=MEASNODE
+2
+**
+*STEP
+*STATIC
+**
+** Left edge (x=0) restrained in X; node 1 also fixed in Y
+** to remove rigid-body motion
+*BOUNDARY
+1, 1, 1
+4, 1, 1
+1, 2, 2
+**
+** Uniform tensile traction sigma = 100 MPa on right edge (x=120)
+** Total force = sigma * height * thickness = 100 * 60 * 5 = 30000 N
+** Consistent nodal forces: 30000 / 2 = 15000 N per edge node (+X)
+*CLOAD
+2, 1, 15000.
+3, 1, 15000.
+**
+** Print X displacement (U, DOF 1) at measurement node
+*NODE PRINT, NSET=MEASNODE
+U,
+*END STEP
+** PROBE 2

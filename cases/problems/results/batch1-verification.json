@@ -1,0 +1,449 @@
+{
+ "total": 24,
+ "pass": 24,
+ "fail": 0,
+ "by_split": {
+  "train": {
+   "pass": 20,
+   "total": 20
+  },
+  "heldout": {
+   "pass": 4,
+   "total": 4
+  }
+ },
+ "results": [
+  {
+   "id": "b1-c01",
+   "pass": true,
+   "wall_s": 6.6,
+   "sta_completed": true,
+   "values": {
+    "U2@N11": {
+     "value": -0.19182073,
+     "expect": -0.19196190476190475,
+     "rel_err_pct": 0.07354311371303493,
+     "within_tol": true
+    }
+   },
+   "failures": [],
+   "family": "cantilever_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-c02",
+   "pass": true,
+   "wall_s": 6.48,
+   "sta_completed": true,
+   "values": {
+    "U2@N11": {
+     "value": -0.38364146,
+     "expect": -0.3839238095238095,
+     "rel_err_pct": 0.07354311371303493,
+     "within_tol": true
+    }
+   },
+   "failures": [],
+   "family": "cantilever_b31",
+   "split": "heldout"
+  },
+  {
+   "id": "b1-c03",
+   "pass": true,
+   "wall_s": 6.7,
+   "sta_completed": true,
+   "values": {
+    "U2@N9": {
+     "value": -0.059213248,
+     "expect": -0.059289434523809526,
+     "rel_err_pct": 0.1284993260965027,
+     "within_tol": true
+    }
+   },
+   "failures": [],
+   "family": "cantilever_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-c04",
+   "pass": true,
+   "wall_s": 6.58,
+   "sta_completed": true,
+   "values": {
+    "U2@N21": {
+     "value": -1.4735536,
+     "expect": -1.4738506760728984,
+     "rel_err_pct": 0.02015645666967981,
+     "within_tol": true
+    }
+   },
+   "failures": [],
+   "family": "cantilever_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-c05",
+   "pass": true,
+   "wall_s": 6.47,
+   "sta_completed": true,
+   "values": {
+    "U2@N16": {
+     "value": -0.96740546,
+     "expect": -0.9677057142857143,
+     "rel_err_pct": 0.03102743750313125,
+     "within_tol": true
+    }
+   },
+   "failures": [],
+   "family": "cantilever_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-c06",
+   "pass": true,
+   "wall_s": 6.6,
+   "sta_completed": true,
+   "values": {
+    "U2@N11": {
+     "value": -2.1019732,
+     "expect": -2.1033214285714283,
+     "rel_err_pct": 0.06409997792604852,
+     "within_tol": true
+    }
+   },
+   "failures": [],
+   "family": "cantilever_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-c07",
+   "pass": true,
+   "wall_s": 6.42,
+   "sta_completed": true,
+   "values": {
+    "U3@N16": {
+     "value": 0.31145606,
+     "expect": 0.3115674603174603,
+     "rel_err_pct": -0.035754798446157456,
+     "within_tol": true
+    }
+   },
+   "failures": [],
+   "family": "cantilever_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-c08",
+   "pass": true,
+   "wall_s": 6.64,
+   "sta_completed": true,
+   "values": {
+    "U2@N21": {
+     "value": -0.19190476,
+     "expect": -0.19196190476190475,
+     "rel_err_pct": 0.029768803333984847,
+     "within_tol": true
+    }
+   },
+   "failures": [],
+   "family": "cantilever_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-s01",
+   "pass": true,
+   "wall_s": 6.46,
+   "sta_completed": true,
+   "values": {
+    "U2@N7": {
+     "value": -0.012249455,
+     "expect": -0.012276190476190475,
+     "rel_err_pct": 0.21778316524437308,
+     "within_tol": true
+    }
+   },
+   "failures": [],
+   "family": "ssbeam_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-s02",
+   "pass": true,
+   "wall_s": 6.58,
+   "sta_completed": true,
+   "values": {
+    "U2@N13": {
+     "value": -0.061062566,
+     "expect": -0.06110357142857143,
+     "rel_err_pct": 0.06710807177509477,
+     "within_tol": true
+    }
+   },
+   "failures": [],
+   "family": "ssbeam_b31",
+   "split": "heldout"
+  },
+  {
+   "id": "b1-s03",
+   "pass": true,
+   "wall_s": 6.54,
+   "sta_completed": true,
+   "values": {
+    "U2@N7": {
+     "value": -0.017973436,
+     "expect": -0.01801499118165785,
+     "rel_err_pct": 0.23067000832151652,
+     "within_tol": true
+    }
+   },
+   "failures": [],
+   "family": "ssbeam_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-s04",
+   "pass": true,
+   "wall_s": 6.52,
+   "sta_completed": true,
+   "values": {
+    "U2@N5": {
+     "value": -0.016612512,
+     "expect": -0.01665015873015873,
+     "rel_err_pct": 0.22610433190970552,
+     "within_tol": true
+    }
+   },
+   "failures": [],
+   "family": "ssbeam_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-s05",
+   "pass": true,
+   "wall_s": 6.63,
+   "sta_completed": true,
+   "values": {
+    "U2@N13": {
+     "value": -0.092831723,
+     "expect": -0.09288947677836568,
+     "rel_err_pct": 0.06217472674915775,
+     "within_tol": true
+    }
+   },
+   "failures": [],
+   "family": "ssbeam_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-s06",
+   "pass": true,
+   "wall_s": 6.44,
+   "sta_completed": true,
+   "values": {
+    "U2@N9": {
+     "value": -0.13303176,
+     "expect": -0.13311634285714286,
+     "rel_err_pct": 0.06354055056457539,
+     "within_tol": true
+    }
+   },
+   "failures": [],
+   "family": "ssbeam_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-t01",
+   "pass": true,
+   "wall_s": 6.67,
+   "sta_completed": true,
+   "values": {
+    "UR1@N11": {
+     "value": 0.0012611135,
+     "expect": 0.0012611134538329232,
+     "rel_err_pct": 3.660818679599346e-06,
+     "within_tol": true
+    }
+   },
+   "failures": [],
+   "family": "torsion_shaft_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-t02",
+   "pass": true,
+   "wall_s": 6.55,
+   "sta_completed": true,
+   "values": {
+    "UR1@N11": {
+     "value": 0.0025222269,
+     "expect": 0.0025222269076658464,
+     "rel_err_pct": -3.039316658263139e-07,
+     "within_tol": true
+    }
+   },
+   "failures": [],
+   "family": "torsion_shaft_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-t03",
+   "pass": true,
+   "wall_s": 6.6,
+   "sta_completed": true,
+   "values": {
+    "UR1@N16": {
+     "value": 0.0014432298,
+     "expect": 0.0014432298131938056,
+     "rel_err_pct": -9.141860512732998e-07,
+     "within_tol": true
+    }
+   },
+   "failures": [],
+   "family": "torsion_shaft_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-t04",
+   "pass": true,
+   "wall_s": 6.45,
+   "sta_completed": true,
+   "values": {
+    "UR1@N9": {
+     "value": 0.0037799299,
+     "expect": 0.0037799298984325146,
+     "rel_err_pct": 4.146863388976956e-08,
+     "within_tol": true
+    }
+   },
+   "failures": [],
+   "family": "torsion_shaft_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-t05",
+   "pass": true,
+   "wall_s": 6.53,
+   "sta_completed": true,
+   "values": {
+    "UR1@N13": {
+     "value": -0.0022700042,
+     "expect": -0.0022700042168992615,
+     "rel_err_pct": 7.444594762532661e-07,
+     "within_tol": true
+    }
+   },
+   "failures": [],
+   "family": "torsion_shaft_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-t06",
+   "pass": true,
+   "wall_s": 6.47,
+   "sta_completed": true,
+   "values": {
+    "UR1@N21": {
+     "value": 0.0015763918,
+     "expect": 0.001576391817291154,
+     "rel_err_pct": -1.0968817383503187e-06,
+     "within_tol": true
+    }
+   },
+   "failures": [],
+   "family": "torsion_shaft_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-x01",
+   "pass": true,
+   "wall_s": 6.65,
+   "sta_completed": true,
+   "values": {
+    "U1@N2": {
+     "value": 0.0047619048,
+     "expect": 0.004761904761904762,
+     "rel_err_pct": 7.99999995935996e-07,
+     "within_tol": true
+    },
+    "U2@N3": {
+     "value": -0.0014285714,
+     "expect": -0.0014285714285714286,
+     "rel_err_pct": 2.0000000050188205e-06,
+     "within_tol": true
+    }
+   },
+   "failures": [],
+   "family": "tension_cps4r",
+   "split": "train"
+  },
+  {
+   "id": "b1-x02",
+   "pass": true,
+   "wall_s": 6.35,
+   "sta_completed": true,
+   "values": {
+    "U1@N2": {
+     "value": 0.0095238095,
+     "expect": 0.009523809523809525,
+     "rel_err_pct": -2.500000180830075e-07,
+     "within_tol": true
+    },
+    "U2@N3": {
+     "value": -0.0014285714,
+     "expect": -0.0014285714285714286,
+     "rel_err_pct": 2.0000000050188205e-06,
+     "within_tol": true
+    }
+   },
+   "failures": [],
+   "family": "tension_cps4r",
+   "split": "heldout"
+  },
+  {
+   "id": "b1-x03",
+   "pass": true,
+   "wall_s": 6.49,
+   "sta_completed": true,
+   "values": {
+    "U1@N2": {
+     "value": 0.021428571,
+     "expect": 0.02142857142857143,
+     "rel_err_pct": -1.9999999989472883e-06,
+     "within_tol": true
+    },
+    "U2@N3": {
+     "value": -0.0070714286,
+     "expect": -0.007071428571428571,
+     "rel_err_pct": -4.040403989214464e-07,
+     "within_tol": true
+    }
+   },
+   "failures": [],
+   "family": "tension_cps4r",
+   "split": "train"
+  },
+  {
+   "id": "b1-x04",
+   "pass": true,
+   "wall_s": 6.55,
+   "sta_completed": true,
+   "values": {
+    "U1@N2": {
+     "value": 0.0057142857,
+     "expect": 0.005714285714285714,
+     "rel_err_pct": -2.4999999683264496e-07,
+     "within_tol": true
+    },
+    "U2@N3": {
+     "value": -0.00057142857,
+     "expect": -0.0005714285714285715,
+     "rel_err_pct": 2.5000000442206016e-07,
+     "within_tol": true
+    }
+   },
+   "failures": [],
+   "family": "tension_cps4r",
+   "split": "heldout"
+  }
+ ]
+}

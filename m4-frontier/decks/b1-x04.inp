@@ -1,0 +1,67 @@
+** ABAQUS 2024 INPUT FILE
+** UNITS: mm, N, MPa
+** PLANE-STRESS RECTANGULAR MEMBRANE: 15 mm (X) x 5 mm (Y), THICKNESS 1 mm
+** UNIFORM TENSILE TRACTION sigma = 80 MPa ON RIGHT EDGE (x = 15)
+** ANALYTICAL CHECK: total force = 80*5*1 = 400 N, u_x(15) = 400*15/(5*210000) = 5.714E-03 mm
+**
+*HEADING
+   PLANE-STRESS MEMBRANE UNDER UNIFORM TENSION (mm-N-MPa)
+**
+** ------------------------------------------------------------------
+** NODES
+** ------------------------------------------------------------------
+*NODE
+1,  0.0, 0.0
+2, 15.0, 0.0
+3, 15.0, 5.0
+4,  0.0, 5.0
+**
+** ------------------------------------------------------------------
+** ELEMENTS (CPS4R = 4-NODE PLANE-STRESS, REDUCED INTEGRATION)
+** ------------------------------------------------------------------
+*ELEMENT, TYPE=CPS4R, ELSET=MEMBRANE
+1, 1, 2, 3, 4
+**
+** ------------------------------------------------------------------
+** NODE SETS
+** ------------------------------------------------------------------
+*NSET, NSET=LEFT
+1, 4
+*NSET, NSET=RIGHT
+2, 3
+*NSET, NSET=NPROBE
+2
+**
+** ------------------------------------------------------------------
+** MATERIAL (LINEAR ELASTIC, E = 210000 MPa, nu = 0.3)
+** ------------------------------------------------------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+ 210000., 0.3
+**
+** ------------------------------------------------------------------
+** SECTION (PLANE-STRESS THICKNESS = 1 mm)
+** ------------------------------------------------------------------
+*SOLID SECTION, ELSET=MEMBRANE, MATERIAL=STEEL
+ 1.0
+**
+** ------------------------------------------------------------------
+** ANALYSIS STEP
+** ------------------------------------------------------------------
+*STEP
+*STATIC
+** LEFT EDGE (x=0) RESTRAINED IN X; NODE 1 ALSO FIXED IN Y
+** (PREVENTS X- AND Y-TRANSLATION AND Z-ROTATION RIGID-BODY MODES)
+*BOUNDARY
+LEFT, 1, 1
+1, 2, 2
+** CONSISTENT NODAL FORCES ON RIGHT EDGE (x=15), +X DIRECTION
+** TOTAL = sigma * L * t = 80 * 5 * 1 = 400 N, SPLIT EQUALLY (200 N/NODE)
+*CLOAD
+2, 1, 200.
+3, 1, 200.
+** OUTPUT REQUEST: X-DISPLACEMENT (DOF 1) AT MEASUREMENT NODE 2
+*NODE PRINT, NSET=NPROBE, FREQUENCY=1
+U,
+*END STEP
+** PROBE 2

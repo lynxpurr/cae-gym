@@ -1,0 +1,50 @@
+** ------------------------------------------------------------
+** TORSION SHAFT - STATIC STRUCTURAL ANALYSIS (units: mm, N, MPa)
+** L = 150 mm along X, d = 16 mm solid circular section
+** E = 210000 MPa, nu = 0.3, Torque = +5000 N.mm about X at x=L
+** ------------------------------------------------------------
+*HEADING
+TORSION SHAFT - B31 BEAM ELEMENTS
+** ----- NODES -----
+*NODE, NSET=NALL
+1,    0.0, 0.0, 0.0
+2,   18.75, 0.0, 0.0
+3,   37.50, 0.0, 0.0
+4,   56.25, 0.0, 0.0
+5,   75.00, 0.0, 0.0
+6,   93.75, 0.0, 0.0
+7,  112.50, 0.0, 0.0
+8,  131.25, 0.0, 0.0
+9,  150.00, 0.0, 0.0
+** ----- ELEMENTS -----
+*ELEMENT, TYPE=B31, ELSET=EALL
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+** ----- MATERIAL -----
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+** ----- BEAM SECTION (FIXED: proper CIRC section on ELSET=EALL) -----
+*BEAM SECTION, ELSET=EALL, MATERIAL=STEEL, SECTION=CIRC
+8.
+0., 1., 0.
+** ----- NODE SET FOR LOADED END -----
+*NSET, NSET=NLOAD
+9,
+** ----- STEP -----
+*STEP
+*STATIC
+*BOUNDARY
+1, 1, 6
+*CLOAD
+9, 4, 5000.
+*NODE PRINT, NSET=NLOAD, FREQUENCY=1
+U,
+*END STEP
+** PROBE 9

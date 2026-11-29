@@ -1,0 +1,71 @@
+** =====================================================================
+** TORSION SHAFT - STATIC STRUCTURAL ANALYSIS
+** Units: mm, N, MPa (consistent)
+** Geometry: L = 90 mm along X, solid circular section d = 18 mm (r = 9 mm)
+** Material: linear elastic, E = 70000 MPa, nu = 0.33
+** BC: node at x=0 fully clamped (DOF 1-6)
+** Load: concentrated torque Mx = +3000 N.mm (DOF 4) at free end x=90
+** Measure: twist rotation UR1 at loaded end node (node 10)
+** =====================================================================
+*HEADING
+TORSION SHAFT - B31 BEAM ELEMENTS - TWIST AT LOADED END
+**
+** --- Nodes: 10 nodes, 10 mm spacing along X axis ----------------------
+*NODE
+1,   0., 0., 0.
+2,  10., 0., 0.
+3,  20., 0., 0.
+4,  30., 0., 0.
+5,  40., 0., 0.
+6,  50., 0., 0.
+7,  60., 0., 0.
+8,  70., 0., 0.
+9,  80., 0., 0.
+10, 90., 0., 0.
+**
+** --- Elements: 9 B31 beam elements (>= 8 required) --------------------
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+**
+** --- Node sets ---------------------------------------------------------
+*NSET, NSET=FIXED
+1,
+*NSET, NSET=TIP
+10,
+**
+** --- Material ----------------------------------------------------------
+*MATERIAL, NAME=ALU
+*ELASTIC
+70000., 0.33
+**
+** --- Beam section: solid circular, radius = 9 mm ----------------------
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=ALU, SECTION=CIRC
+9.,
+0., 1., 0.
+**
+** --- Analysis step ------------------------------------------------------
+*STEP
+*STATIC
+1., 1.
+**
+** Fully clamp root node (all 6 DOF) - prevents all rigid body modes
+*BOUNDARY
+1, 1, 6
+**
+** Concentrated torque about +X at free end node 10 (DOF 4 = UR1)
+*CLOAD
+10, 4, 3000.
+**
+** Print displacements/rotations at measurement (loaded end) node
+*NODE PRINT, NSET=TIP
+U, UR
+*END STEP
+** PROBE 10

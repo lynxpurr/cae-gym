@@ -1,0 +1,56 @@
+*HEADING
+Corrected cantilever beam model - B31 elements, encastre root, 4x 10000.0 point loads
+**
+** --------------------------------------------------------------- NODES
+** Cantilever, length = 1000 (beam axis along global X)
+*NODE
+1,      0.,    0.,    0.
+2,    250.,    0.,    0.
+3,    500.,    0.,    0.
+4,    750.,    0.,    0.
+5,   1000.,    0.,    0.
+**
+** ------------------------------------------------------------ ELEMENTS
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+**
+** ---------------------------------------------------------------- SETS
+*NSET, NSET=ROOT
+1,
+*NSET, NSET=TIP
+5,
+**
+** ------------------------------------------------------------ MATERIAL
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** ------------------------------------------------------------- SECTION
+** RECT section: b = 50 (along n1 = Z), h = 100 (along Y)
+*BEAM SECTION, ELSET=BEAM, MATERIAL=STEEL, SECTION=RECT
+50., 100.
+0., 0., 1.
+**
+** ---------------------------------------------------------------- STEP
+*STEP, NAME=LOADING
+*STATIC
+** Boundary: root node fully fixed, DOF 1-6 (encastre)
+*BOUNDARY
+1, 1, 6
+** Loads: four point loads of magnitude 10000.0 (global Y, DOF 2)
+*CLOAD
+2, 2, 10000.0
+3, 2, 10000.0
+4, 2, 10000.0
+5, 2, 10000.0
+** Probe: tip displacement
+*NODE PRINT, NSET=TIP, FREQUENCY=1
+U,
+*NODE FILE, FREQUENCY=1
+U,
+*EL FILE, FREQUENCY=1
+S, E
+*END STEP

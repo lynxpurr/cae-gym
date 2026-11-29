@@ -1,0 +1,83 @@
+** =====================================================================
+** ABAQUS 2024 INPUT FILE
+** TORSION SHAFT - STATIC STRUCTURAL ANALYSIS
+** UNITS: mm, N, MPa (E in MPa, torque in N*mm)
+** GEOMETRY: L = 60 mm ALONG X, FIXED AT x=0, FREE END AT x=60
+**           SOLID CIRCULAR SECTION d = 8 mm (radius r = 4 mm)
+** LOAD: CONCENTRATED TORQUE 400 N*mm ON DOF 4 (UR1) = -400
+**       (TORQUE VECTOR IN -X, CLOCKWISE VIEWED FROM +X)
+** =====================================================================
+*HEADING
+ TORSION OF A SOLID CIRCULAR SHAFT (B31 BEAM ELEMENTS)
+**
+** ---------------------------------------------------------------------
+** NODE DEFINITIONS (9 NODES ALONG X, SPACING 7.5 mm)
+** ---------------------------------------------------------------------
+*NODE, NSET=NALL
+1,  0.0, 0.0, 0.0
+2,  7.5, 0.0, 0.0
+3, 15.0, 0.0, 0.0
+4, 22.5, 0.0, 0.0
+5, 30.0, 0.0, 0.0
+6, 37.5, 0.0, 0.0
+7, 45.0, 0.0, 0.0
+8, 52.5, 0.0, 0.0
+9, 60.0, 0.0, 0.0
+**
+** ---------------------------------------------------------------------
+** ELEMENT DEFINITIONS (8 B31 BEAM ELEMENTS ALONG THE LENGTH)
+** ---------------------------------------------------------------------
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+**
+** ---------------------------------------------------------------------
+** NODE SETS
+** ---------------------------------------------------------------------
+*NSET, NSET=BASE
+1,
+*NSET, NSET=TIP
+9,
+**
+** ---------------------------------------------------------------------
+** MATERIAL (LINEAR ELASTIC, mm-N-MPa)
+** ---------------------------------------------------------------------
+*MATERIAL, NAME=ALUM6061
+*ELASTIC
+70000., 0.33
+**
+** ---------------------------------------------------------------------
+** BEAM SECTION (SOLID CIRCULAR, RADIUS r = 4.0 mm)
+** SECOND DATA LINE: APPROXIMATE N1 DIRECTION (INSENSITIVE FOR CIRCULAR)
+** ---------------------------------------------------------------------
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=ALUM6061, SECTION=CIRCULAR
+4.0
+0., 1., 0.
+**
+** ---------------------------------------------------------------------
+** STEP 1: LINEAR STATIC
+** ---------------------------------------------------------------------
+*STEP
+*STATIC
+**
+** FULLY CLAMP END AT x = 0 (ALL 6 DOF) -> NO RIGID BODY MODES
+*BOUNDARY
+1, 1, 6
+**
+** CONCENTRATED TORQUE AT FREE END (x = L), DOF 4 = ROTATION ABOUT X
+** SIGNED VALUE -400 -> TORQUE VECTOR POINTING IN -X
+*CLOAD
+9, 4, -400.
+**
+** PRINT DISPLACEMENTS (U) AND ROTATIONS (UR1 = TWIST) AT TIP NODE
+*NODE PRINT, NSET=TIP, FREQUENCY=1
+U, UR
+**
+*END STEP
+** PROBE 9

@@ -1,0 +1,83 @@
+** ============================================================
+** Plane-stress rectangular membrane under uniaxial tension
+** Units: mm, N, MPa (consistent)
+** Geometry: 100 mm (X) x 50 mm (Y), thickness 3 mm
+** Material: linear elastic, E = 70000 MPa, nu = 0.33
+** BC: left edge (x=0) restrained in X (UX); node 1 also UY
+**     to remove rigid-body motion
+** Load: uniform traction sigma = 40 MPa on right edge (x=100)
+**       applied as consistent nodal forces in +X
+**       total force = 40 * 50 * 3 = 6000 N
+** ============================================================
+*HEADING
+   Plane-stress membrane, uniform tension, CPS4R elements
+**
+** --- Nodes (2x2 mesh patches: 4 elements in X, 2 in Y) ---
+*NODE, NSET=NALL
+1,    0.,    0.
+2,   25.,    0.
+3,   50.,    0.
+4,   75.,    0.
+5,  100.,    0.
+6,    0.,   25.
+7,   25.,   25.
+8,   50.,   25.
+9,   75.,   25.
+10, 100.,   25.
+11,   0.,   50.
+12,  25.,   50.
+13,  50.,   50.
+14,  75.,   50.
+15, 100.,   50.
+**
+** --- Elements: CPS4R plane stress, reduced integration ---
+*ELEMENT, TYPE=CPS4R, ELSET=MEMBRANE
+1,  1,  2,  7,  6
+2,  2,  3,  8,  7
+3,  3,  4,  9,  8
+4,  4,  5, 10,  9
+5,  6,  7, 12, 11
+6,  7,  8, 13, 12
+7,  8,  9, 14, 13
+8,  9, 10, 15, 14
+**
+** --- Measurement node: right-edge node at (100, 0) ---
+*NSET, NSET=PROBE
+5,
+**
+** --- Material definition ---
+*MATERIAL, NAME=AL7075
+*ELASTIC
+70000., 0.33
+**
+** --- Section: plane-stress solids, thickness 3 mm ---
+*SOLID SECTION, ELSET=MEMBRANE, MATERIAL=AL7075
+3.,
+**
+** ============================================================
+*STEP
+*STATIC
+**
+** Left edge (x=0) restrained in X; node 1 also fixed in Y
+** (prevents X translation, Y translation, and Z rotation)
+*BOUNDARY
+1,  1,  1
+6,  1,  1
+11, 1,  1
+1,  2,  2
+**
+** Consistent nodal forces for uniform traction on right edge
+** Edge length 50 mm in two 25 mm segments, thickness 3 mm:
+**   end nodes    : sigma*t*(h/2) = 40*3*12.5 = 1500 N
+**   middle node  : sigma*t*h     = 40*3*25.0 = 3000 N
+**   total = 1500 + 3000 + 1500 = 6000 N
+*CLOAD
+5,  1, 1500.
+10, 1, 3000.
+15, 1, 1500.
+**
+** Print displacements at measurement node
+*NODE PRINT, NSET=PROBE, FREQUENCY=1
+U,
+*END STEP
+** PROBE 5

@@ -1,0 +1,79 @@
+** ABAQUS 2024 INPUT FILE - STATIC STRUCTURAL
+** CANTILEVER BEAM, L=100 MM ALONG X, SQUARE SECTION 16 x 16 MM
+** UNITS: MM, N, MPA
+** MESH: 10 B31 BEAM ELEMENTS ALONG LENGTH (11 NODES)
+*HEADING
+CANTILEVER BEAM - TIP LOAD -Y
+**
+** -----------------------------------------------
+** NODES
+** -----------------------------------------------
+*NODE, NSET=NALL
+1,    0.0, 0.0, 0.0
+2,   10.0, 0.0, 0.0
+3,   20.0, 0.0, 0.0
+4,   30.0, 0.0, 0.0
+5,   40.0, 0.0, 0.0
+6,   50.0, 0.0, 0.0
+7,   60.0, 0.0, 0.0
+8,   70.0, 0.0, 0.0
+9,   80.0, 0.0, 0.0
+10,  90.0, 0.0, 0.0
+11, 100.0, 0.0, 0.0
+**
+** -----------------------------------------------
+** ELEMENTS (B31 BEAM ELEMENTS)
+** -----------------------------------------------
+*ELEMENT, TYPE=B31, ELSET=BEAMALL
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+**
+** -----------------------------------------------
+** NODE SETS
+** -----------------------------------------------
+*NSET, NSET=TIP
+11,
+*NSET, NSET=ROOT
+1,
+**
+** -----------------------------------------------
+** MATERIAL (LINEAR ELASTIC, E=70000 MPA, NU=0.33)
+** -----------------------------------------------
+*MATERIAL, NAME=ALU
+*ELASTIC
+70000., 0.33
+**
+** -----------------------------------------------
+** BEAM SECTION (RECTANGULAR 16 x 16 MM, N1 = Z)
+** -----------------------------------------------
+*BEAM SECTION, ELSET=BEAMALL, MATERIAL=ALU, SECTION=RECT
+16., 16.
+0., 0., 1.
+**
+** -----------------------------------------------
+** STEP: STATIC ANALYSIS
+** -----------------------------------------------
+*STEP
+*STATIC
+**
+** FULLY CLAMP ROOT NODE (ALL 6 DOF) - NO RIGID BODY MODES
+*BOUNDARY
+1, ENCASTRE
+**
+** TIP LOAD: P = 220 N IN NEGATIVE Y (DOF 2) AT FREE END (X=L)
+*CLOAD
+11, 2, -220.
+**
+** PRINT TIP DISPLACEMENT (U, DOF 2) TO .DAT FILE
+*NODE PRINT, NSET=TIP, FREQUENCY=1
+U,
+*END STEP
+** PROBE 11

@@ -1,0 +1,45 @@
+** ==========================================================
+** Cantilever beam -- corrected deck
+** Element type : B31  (2-node Timoshenko beam)
+** Loads        : ONE *CLOAD block, 4 nodes @ 1.0E+04
+** Boundary     : ONE encastre entry (dof 1-6), single node
+** ==========================================================
+*HEADING
+CANTILEVER BEAM -- B31 BEAM ELEMENTS
+*NODE
+1, 0.000E+00, 0.000E+00, 0.000E+00
+2, 2.500E-01, 0.000E+00, 0.000E+00
+3, 5.000E-01, 0.000E+00, 0.000E+00
+4, 7.500E-01, 0.000E+00, 0.000E+00
+5, 1.000E+00, 0.000E+00, 0.000E+00
+*ELEMENT, TYPE=B31, ELSET=EBEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+*NSET, NSET=FIXNODE
+1,
+*NSET, NSET=TIPNODE
+5,
+*MATERIAL, NAME=STEEL
+*ELASTIC
+2.100E+11, 0.300
+*BEAM SECTION, ELSET=EBEAM, MATERIAL=STEEL, SECTION=RECT
+5.000E-02, 5.000E-02
+0.000E+00, 0.000E+00, 1.000E+00
+*BOUNDARY
+FIXNODE, 1, 6
+*STEP
+*STATIC
+*CLOAD
+2, 2, 1.000E+04
+3, 2, 1.000E+04
+4, 2, 1.000E+04
+5, 2, 1.000E+04
+*NODE PRINT, NSET=TIPNODE
+U,
+*NODE FILE
+U,
+*EL FILE
+S,
+*END STEP

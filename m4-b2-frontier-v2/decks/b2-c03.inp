@@ -1,0 +1,51 @@
+*HEADING
+Cantilever beam, static analysis, B31 elements, units mm-N-MPa
+** ----------------------------------------------------------------
+** Geometry: L = 120 mm along X, square section 14 x 14 mm
+** Mesh: 8 B31 elements, 9 nodes, spacing 15 mm
+** ----------------------------------------------------------------
+*NODE
+1,    0., 0., 0.
+2,   15., 0., 0.
+3,   30., 0., 0.
+4,   45., 0., 0.
+5,   60., 0., 0.
+6,   75., 0., 0.
+7,   90., 0., 0.
+8,  105., 0., 0.
+9,  120., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAMALL
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+** Node sets
+*NSET, NSET=ROOT
+1,
+*NSET, NSET=TIP
+9,
+** Material: linear elastic steel (MPa units)
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+** Beam section: rectangular 14 mm x 14 mm, n1 along global Z
+*BEAM SECTION, ELSET=BEAMALL, MATERIAL=STEEL, SECTION=RECT
+14., 14.
+0., 0., 1.
+** ----------------------------------------------------------------
+** Static step: clamp root, apply tip load P = 250 N in -Y
+** ----------------------------------------------------------------
+*STEP
+*STATIC
+*BOUNDARY
+1, 1, 6, 0.
+*CLOAD
+9, 2, -250.
+*NODE PRINT, NSET=TIP
+U,
+*END STEP
+** PROBE 9

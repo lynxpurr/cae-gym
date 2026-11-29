@@ -1,0 +1,87 @@
+** ============================================================
+** Simply supported beam, L = 100 mm along X
+** Square cross-section 10 mm x 10 mm
+** Material: linear elastic, E = 210000 MPa, nu = 0.3
+** Units: mm - N - MPa
+** Pin at x=0 (translations fixed), roller at x=100 (UY fixed)
+** Point load P = 100 N in -Y at midspan (x = 50 mm, node 7)
+** Expected analytic tip/mid deflection: PL^3/(48EI) = 0.0119 mm
+** ============================================================
+*HEADING
+Simply supported B31 beam - midspan point load (mm-N-MPa)
+**
+** --- Nodes (13 nodes, 12 elements, spacing = 100/12 mm) ---
+*NODE
+      1,     0.000000,    0.,    0.
+      2,     8.333333,    0.,    0.
+      3,    16.666667,    0.,    0.
+      4,    25.000000,    0.,    0.
+      5,    33.333333,    0.,    0.
+      6,    41.666667,    0.,    0.
+      7,    50.000000,    0.,    0.
+      8,    58.333333,    0.,    0.
+      9,    66.666667,    0.,    0.
+     10,    75.000000,    0.,    0.
+     11,    83.333333,    0.,    0.
+     12,    91.666667,    0.,    0.
+     13,   100.000000,    0.,    0.
+**
+** --- Elements: B31 Timoshenko beams ---
+*ELEMENT, TYPE=B31, ELSET=BEAMS
+ 1,  1,  2
+ 2,  2,  3
+ 3,  3,  4
+ 4,  4,  5
+ 5,  5,  6
+ 6,  6,  7
+ 7,  7,  8
+ 8,  8,  9
+ 9,  9, 10
+10, 10, 11
+11, 11, 12
+12, 12, 13
+**
+** --- Node sets ---
+*NSET, NSET=NPIN
+1,
+*NSET, NSET=NROLLER
+13,
+*NSET, NSET=NMID
+7,
+**
+** --- Material ---
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** --- Beam section: RECT 10 x 10, local n1-direction = global Z ---
+*BEAM SECTION, ELSET=BEAMS, MATERIAL=STEEL, SECTION=RECT
+10., 10.
+0., 0., 1.
+**
+** --- Analysis step ---
+*STEP
+*STATIC
+1., 1.
+**
+** Boundary conditions:
+** Pin at x=0: fix translations (DOF 1-3); DOF 4 fixed to suppress
+** rigid-body torsion about the beam axis.
+** Roller at x=100: fix vertical (DOF 2); DOF 3 fixed to suppress
+** rigid-body out-of-plane rotation (no effect on in-plane solution).
+** In-plane rotations (DOF 6) left free = simple supports.
+*BOUNDARY
+NPIN,    1, 3, 0.
+NPIN,    4, 4, 0.
+NROLLER, 2, 2, 0.
+NROLLER, 3, 3, 0.
+**
+** Concentrated load: 100 N downward (-Y) at midspan node 7
+*CLOAD
+NMID, 2, -100.
+**
+** Printed output: displacement at the loaded/measurement node
+*NODE PRINT, NSET=NMID
+U,
+*END STEP
+** PROBE 7

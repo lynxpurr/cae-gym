@@ -1,0 +1,178 @@
+{
+ "batch": "batch2",
+ "generated_utc": "2026-10-07T15:36:28+00:00",
+ "split_rule": "int(sha256(id).hexdigest()[:2],16) % 100 < 20 -> heldout",
+ "counts": {
+  "total": 32,
+  "train": 24,
+  "heldout": 8,
+  "by_family": {
+   "cantilever_b31": 8,
+   "ssbeam_b31": 8,
+   "tension_cps4r": 6,
+   "torsion_shaft_b31": 10
+  }
+ },
+ "problems": [
+  {
+   "id": "b2-c01",
+   "family": "cantilever_b31",
+   "split": "train"
+  },
+  {
+   "id": "b2-c02",
+   "family": "cantilever_b31",
+   "split": "heldout"
+  },
+  {
+   "id": "b2-c03",
+   "family": "cantilever_b31",
+   "split": "train"
+  },
+  {
+   "id": "b2-c04",
+   "family": "cantilever_b31",
+   "split": "train"
+  },
+  {
+   "id": "b2-c05",
+   "family": "cantilever_b31",
+   "split": "train"
+  },
+  {
+   "id": "b2-c06",
+   "family": "cantilever_b31",
+   "split": "train"
+  },
+  {
+   "id": "b2-c07",
+   "family": "cantilever_b31",
+   "split": "train"
+  },
+  {
+   "id": "b2-c08",
+   "family": "cantilever_b31",
+   "split": "train"
+  },
+  {
+   "id": "b2-s01",
+   "family": "ssbeam_b31",
+   "split": "heldout"
+  },
+  {
+   "id": "b2-s02",
+   "family": "ssbeam_b31",
+   "split": "heldout"
+  },
+  {
+   "id": "b2-s03",
+   "family": "ssbeam_b31",
+   "split": "train"
+  },
+  {
+   "id": "b2-s04",
+   "family": "ssbeam_b31",
+   "split": "train"
+  },
+  {
+   "id": "b2-s05",
+   "family": "ssbeam_b31",
+   "split": "train"
+  },
+  {
+   "id": "b2-s06",
+   "family": "ssbeam_b31",
+   "split": "heldout"
+  },
+  {
+   "id": "b2-s07",
+   "family": "ssbeam_b31",
+   "split": "train"
+  },
+  {
+   "id": "b2-s08",
+   "family": "ssbeam_b31",
+   "split": "heldout"
+  },
+  {
+   "id": "b2-t01",
+   "family": "torsion_shaft_b31",
+   "split": "train"
+  },
+  {
+   "id": "b2-t02",
+   "family": "torsion_shaft_b31",
+   "split": "heldout"
+  },
+  {
+   "id": "b2-t03",
+   "family": "torsion_shaft_b31",
+   "split": "train"
+  },
+  {
+   "id": "b2-t04",
+   "family": "torsion_shaft_b31",
+   "split": "train"
+  },
+  {
+   "id": "b2-t05",
+   "family": "torsion_shaft_b31",
+   "split": "train"
+  },
+  {
+   "id": "b2-t06",
+   "family": "torsion_shaft_b31",
+   "split": "heldout"
+  },
+  {
+   "id": "b2-t07",
+   "family": "torsion_shaft_b31",
+   "split": "train"
+  },
+  {
+   "id": "b2-t08",
+   "family": "torsion_shaft_b31",
+   "split": "train"
+  },
+  {
+   "id": "b2-t09",
+   "family": "torsion_shaft_b31",
+   "split": "train"
+  },
+  {
+   "id": "b2-t10",
+   "family": "torsion_shaft_b31",
+   "split": "train"
+  },
+  {
+   "id": "b2-x01",
+   "family": "tension_cps4r",
+   "split": "train"
+  },
+  {
+   "id": "b2-x02",
+   "family": "tension_cps4r",
+   "split": "train"
+  },
+  {
+   "id": "b2-x03",
+   "family": "tension_cps4r",
+   "split": "train"
+  },
+  {
+   "id": "b2-x04",
+   "family": "tension_cps4r",
+   "split": "train"
+  },
+  {
+   "id": "b2-x05",
+   "family": "tension_cps4r",
+   "split": "heldout"
+  },
+  {
+   "id": "b2-x06",
+   "family": "tension_cps4r",
+   "split": "train"
+  }
+ ]
+}

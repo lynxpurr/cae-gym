@@ -1,0 +1,64 @@
+** =====================================================
+** Cantilever beam, L = 70 mm along X, root at x = 0
+** Cross-section 8 x 8 mm, B31 beam elements (10 elems)
+** Units: mm, N, MPa (E in MPa, forces in N)
+** =====================================================
+*HEADING
+CANTILEVER BEAM - STATIC TIP LOAD +Z - B31 MESH
+**
+** --- Nodes (11 nodes, spacing 7 mm) ---
+*NODE
+1,    0.,    0.,    0.
+2,    7.,    0.,    0.
+3,   14.,    0.,    0.
+4,   21.,    0.,    0.
+5,   28.,    0.,    0.
+6,   35.,    0.,    0.
+7,   42.,    0.,    0.
+8,   49.,    0.,    0.
+9,   56.,    0.,    0.
+10,  63.,    0.,    0.
+11,  70.,    0.,    0.
+**
+** --- Elements (B31) ---
+*ELEMENT, TYPE=B31, ELSET=BEAMALL
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+**
+** --- Node sets ---
+*NSET, NSET=TIP
+11,
+*NSET, NSET=ROOT
+1,
+**
+** --- Material (linear elastic, MPa) ---
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** --- Beam section (square 8 x 8, n1 along global Z) ---
+*BEAM SECTION, ELSET=BEAMALL, MATERIAL=STEEL, SECTION=RECT
+8., 8., 0., 0., 1.
+**
+** --- Analysis step ---
+*STEP
+*STATIC
+** Fully clamp root node (all 6 DOF -> no rigid-body modes)
+*BOUNDARY
+1, 1, 6
+** Concentrated tip load P = 60 N in +Z at node 11
+*CLOAD
+11, 3, 60.
+** Print displacements (incl. DOF 3) at loaded tip node
+*NODE PRINT, NSET=TIP
+U,
+*END STEP
+** PROBE 11

@@ -1,0 +1,58 @@
+** =====================================================================
+** Abaqus 2024 - Static Structural - Torsion Shaft (B31 beams)
+** L = 80 mm along X, solid circular section d = 12 mm (r = 6 mm)
+** Units: mm, N, MPa  (torque in N.mm)
+** Fixed (encastre) at x=0; CMOM/UR1 load +1500 at free end x=80
+** Analytical check: UR1 = T*L/(G*J), G = 210000/(2*(1+0.3)) = 80769.23
+**                  J = pi*d^4/32 = 2035.75 mm^4 -> UR1 ~ 7.30e-4 rad
+** =====================================================================
+*HEADING
+Torsion shaft - B31 beam elements, static analysis
+**
+*NODE
+1,    0., 0., 0.
+2,   10., 0., 0.
+3,   20., 0., 0.
+4,   30., 0., 0.
+5,   40., 0., 0.
+6,   50., 0., 0.
+7,   60., 0., 0.
+8,   70., 0., 0.
+9,   80., 0., 0.
+**
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+**
+*NSET, NSET=FIXED_END
+1,
+*NSET, NSET=FREE_END
+9,
+**
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=STEEL, SECTION=CIRCULAR
+6.,
+0., 1., 0.
+**
+** ---------------------------------------------------------------------
+** STEP: static, BCs and load applied inside the step
+** ---------------------------------------------------------------------
+*STEP
+*STATIC
+*BOUNDARY
+1, 1, 6, 0.
+*CLOAD
+9, 4, 1500.
+*NODE PRINT, NSET=FREE_END, FREQUENCY=1
+U
+*END STEP
+** PROBE 9

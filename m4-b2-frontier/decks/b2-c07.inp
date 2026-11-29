@@ -1,0 +1,79 @@
+** =====================================================
+** CANTILEVER BEAM - STATIC STRUCTURAL ANALYSIS
+** UNITS: mm, N, MPa (consistent)
+** L = 200 mm, SECTION 9 mm x 9 mm
+** E = 210000 MPa, NU = 0.3
+** TIP LOAD P = 150 N IN +Z AT x = L
+** =====================================================
+*HEADING
+CANTILEVER BEAM - B31 ELEMENTS - TIP FORCE +Z
+**
+** -----------------------------------------------------
+** NODE DEFINITIONS (9 NODES, 8 B31 ELEMENTS)
+** -----------------------------------------------------
+*NODE, NSET=NALL
+1,    0.,   0.,   0.
+2,   25.,   0.,   0.
+3,   50.,   0.,   0.
+4,   75.,   0.,   0.
+5,  100.,   0.,   0.
+6,  125.,   0.,   0.
+7,  150.,   0.,   0.
+8,  175.,   0.,   0.
+9,  200.,   0.,   0.
+**
+** -----------------------------------------------------
+** ELEMENT DEFINITIONS
+** -----------------------------------------------------
+*ELEMENT, TYPE=B31, ELSET=BEAMALL
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+**
+** -----------------------------------------------------
+** NODE SETS
+** -----------------------------------------------------
+*NSET, NSET=ROOT
+1,
+*NSET, NSET=TIP
+9,
+**
+** -----------------------------------------------------
+** MATERIAL (LINEAR ELASTIC)
+** -----------------------------------------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** -----------------------------------------------------
+** BEAM SECTION (SQUARE 9 mm x 9 mm)
+** n1 ORIENTATION ALONG GLOBAL Y
+** -----------------------------------------------------
+*BEAM SECTION, ELSET=BEAMALL, MATERIAL=STEEL, SECTION=RECT
+9., 9.
+0., 1., 0.
+**
+** -----------------------------------------------------
+** STEP: STATIC ANALYSIS
+** -----------------------------------------------------
+*STEP
+*STATIC
+**
+** FULLY CLAMPED ROOT (ALL 6 DOF FIXED - NO RIGID BODY MODES)
+*BOUNDARY
+1, 1, 6, 0.
+**
+** CONCENTRATED TIP FORCE +Z
+*CLOAD
+9, 3, 150.
+**
+** REQUEST NODE OUTPUT (DISPLACEMENT) AT MEASUREMENT NODE
+*NODE PRINT, NSET=TIP, FREQUENCY=1
+U,
+*END STEP
+** PROBE 9

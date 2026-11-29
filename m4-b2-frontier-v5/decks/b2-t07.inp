@@ -1,0 +1,78 @@
+** =====================================================================
+** Abaqus 2024 Input File - Static Structural
+** Torsion shaft: L = 180 mm along X, solid circular section d = 20 mm
+** Fixed at x=0, torque Tx = +8000 N.mm (DOF 4) at x=180
+** Units: mm, N, MPa
+** =====================================================================
+*HEADING
+TORSION SHAFT - STATIC ANALYSIS - B31 BEAM ELEMENTS
+**
+** ---------------------------------------------------------------
+** NODE DEFINITIONS (9 nodes, 8 elements along X)
+** ---------------------------------------------------------------
+*NODE
+1,    0.0, 0.0, 0.0
+2,   22.5, 0.0, 0.0
+3,   45.0, 0.0, 0.0
+4,   67.5, 0.0, 0.0
+5,   90.0, 0.0, 0.0
+6,  112.5, 0.0, 0.0
+7,  135.0, 0.0, 0.0
+8,  157.5, 0.0, 0.0
+9,  180.0, 0.0, 0.0
+**
+** ---------------------------------------------------------------
+** ELEMENT DEFINITIONS - B31 (2-node Timoshenko beam)
+** ---------------------------------------------------------------
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+**
+** ---------------------------------------------------------------
+** NODE SETS
+** ---------------------------------------------------------------
+*NSET, NSET=FIXED_END
+1,
+*NSET, NSET=FREE_END
+9,
+**
+** ---------------------------------------------------------------
+** MATERIAL - LINEAR ELASTIC
+** ---------------------------------------------------------------
+*MATERIAL, NAME=ALUMINUM
+*ELASTIC
+70000., 0.33
+**
+** ---------------------------------------------------------------
+** BEAM SECTION - SOLID CIRCLE, RADIUS = 10 mm
+** (n1 direction = global Y for cross-section orientation)
+** ---------------------------------------------------------------
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=ALUMINUM, SECTION=CIRC
+10.
+0., 1., 0.
+**
+** ---------------------------------------------------------------
+** STEP 1 - STATIC ANALYSIS
+** ---------------------------------------------------------------
+*STEP
+*STATIC
+**
+** Fully clamp root node at x = 0 (all 6 DOF, no rigid-body modes)
+*BOUNDARY
+FIXED_END, 1, 6, 0.
+**
+** Concentrated torque about +X applied to free-end node (DOF 4)
+*CLOAD
+FREE_END, 4, 8000.
+**
+** Print displacements/rotations (U1-U3, UR1-UR3) at loaded end
+*NODE PRINT, NSET=FREE_END, FREQUENCY=1
+U,
+*END STEP
+** PROBE 9

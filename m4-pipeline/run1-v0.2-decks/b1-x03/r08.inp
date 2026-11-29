@@ -1,0 +1,74 @@
+*HEADING
+Cantilever beam under transverse tip load - linear static analysis
+** Units: mm, N, MPa
+** Beam: L=100 mm, h=10 mm, plane stress, thickness=10 mm
+** Mesh: 40 CPS4 elements (20 x 2)
+**
+** -----------------------------------------------
+** NODE DEFINITIONS
+** -----------------------------------------------
+*NODE
+1, 0., 0., 0.
+21, 100., 0., 0.
+*NGEN, NSET=BOTTOM
+1, 21, 1
+*NODE
+101, 0., 5., 0.
+121, 100., 5., 0.
+*NGEN, NSET=MIDDLE
+101, 121, 1
+*NODE
+201, 0., 10., 0.
+221, 100., 10., 0.
+*NGEN, NSET=TOP
+201, 221, 1
+**
+** -----------------------------------------------
+** SETS
+** -----------------------------------------------
+*NSET, NSET=FIXEND
+1, 101, 201
+**
+** -----------------------------------------------
+** ELEMENTS (mesh generated with ELGEN)
+** -----------------------------------------------
+*ELEMENT, TYPE=CPS4, ELSET=BEAM
+1, 1, 2, 102, 101
+*ELGEN, ELSET=BEAM
+1, 20, 1, 1, 2, 100, 100
+**
+** -----------------------------------------------
+** MATERIAL AND SECTION
+** -----------------------------------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+*SOLID SECTION, ELSET=BEAM, MATERIAL=STEEL
+10.,
+**
+** -----------------------------------------------
+** BOUNDARY CONDITIONS (cantilever, fixed at x=0)
+** -----------------------------------------------
+*BOUNDARY
+FIXEND, 1, 2, 0.
+**
+** -----------------------------------------------
+** STEP: STATIC ANALYSIS
+** -----------------------------------------------
+*STEP
+*STATIC
+1., 1.
+** Total tip load = 100 N downward, distributed on edge nodes (x=100)
+*CLOAD
+21, 2, -25.
+121, 2, -50.
+221, 2, -25.
+*OUTPUT, FIELD
+*NODE OUTPUT
+U, RF
+*ELEMENT OUTPUT
+S, E
+*OUTPUT, HISTORY
+*NODE OUTPUT, NSET=FIXEND
+RF2, U2
+*END STEP

@@ -1,0 +1,17 @@
+{
+  "id": "m1-s3-ssbeam",
+  "units": "mm-N-MPa",
+  "analysis": "static",
+  "material": {"name": "STEEL", "elastic_modulus": 210000.0, "poisson_ratio": 0.3},
+  "loads": [
+    {"type": "cload", "target": {"node": 11}, "dof": 2, "magnitude": -100.0}
+  ],
+  "boundaries": [
+    {"target": {"node": 1}, "dofs": [1, 2]},
+    {"target": {"node": 21}, "dofs": [2]}
+  ],
+  "mesh": {"element_type": "B31", "min_elements": 1, "max_elements": 100000},
+  "outputs": [
+    {"field": "U2", "node": 11, "expect": -0.011905, "tolerance_pct": 5.0}
+  ]
+}

@@ -1,0 +1,47 @@
+*TITLE
+Cantilever Beam - Static Analysis with B31 Elements
+
+*NODE
+0.0, 0.0, 0.0
+10.0, 0.0, 0.0
+20.0, 0.0, 0.0
+30.0, 0.0, 0.0
+40.0, 0.0, 0.0
+50.0, 0.0, 0.0
+60.0, 0.0, 0.0
+70.0, 0.0, 0.0
+80.0, 0.0, 0.0
+90.0, 0.0, 0.0
+100.0, 0.0, 0.0
+
+*ELEMENT, TYPE=B31
+1, 2, 3
+2, 3, 4
+3, 4, 5
+4, 5, 6
+5, 6, 7
+6, 7, 8
+7, 8, 9
+8, 9, 10
+
+*MATERIAL, NAME=Steel
+*ELASTIC
+70000.0, 0.33
+
+*STEP, NAME=Static, NLOAD=1
+*STATIC
+*BOUNDARY
+0, 1, 1, 1
+0, 1, 2, 1
+0, 1, 3, 1
+0, 1, 4, 1
+0, 1, 5, 1
+0, 1, 6, 1
+
+*LOAD, NAME=Force
+10, 1, -150.0
+
+*NODAL OUTPUT, NAME=U
+10, U
+
+** PROBE 10

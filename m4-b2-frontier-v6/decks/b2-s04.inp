@@ -1,0 +1,59 @@
+** ==========================================================
+** Abaqus 2024 Input File - Static Structural Analysis
+** Simply supported beam: L = 90 mm (X axis), 6 x 6 mm square section
+** Units: mm, N, MPa
+** Pin at x=0 (translations fixed, torsion pinned to remove rigid-body mode)
+** Roller at x=90 (UY fixed), P = 40 N in -Y at x=60 mm (node 9)
+** ==========================================================
+*HEADING
+Simply supported B31 beam with concentrated load at x = 60 mm
+*NODE
+1, 0., 0., 0.
+2, 7.5, 0., 0.
+3, 15., 0., 0.
+4, 22.5, 0., 0.
+5, 30., 0., 0.
+6, 37.5, 0., 0.
+7, 45., 0., 0.
+8, 52.5, 0., 0.
+9, 60., 0., 0.
+10, 67.5, 0., 0.
+11, 75., 0., 0.
+12, 82.5, 0., 0.
+13, 90., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=EBEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+11, 11, 12
+12, 12, 13
+*NSET, NSET=NPIN
+1,
+*NSET, NSET=NROLLER
+13,
+*NSET, NSET=NLOAD
+9,
+*MATERIAL, NAME=ALUM
+*ELASTIC
+70000., 0.33
+*BEAM SECTION, ELSET=EBEAM, MATERIAL=ALUM, SECTION=RECT
+6., 6.
+0., 0., 1.
+*STEP
+*STATIC
+*BOUNDARY
+NPIN, 1, 4
+NROLLER, 2, 2
+*CLOAD
+9, 2, -40.
+*NODE PRINT, NSET=NLOAD
+U,
+*END STEP
+** PROBE 9

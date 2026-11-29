@@ -1,0 +1,41 @@
+# solver artifacts
+*.odb
+*.sta
+*.dat
+*.msg
+*.com
+*.prt
+*.lck
+*.sim
+*.mdl
+*.023
+*.rpy
+# python
+__pycache__/
+.venv*/
+*.egg-info/
+.pytest_cache/
+
+# 测试夹具例外：策展的小文件，非求解产物
+!tests/fixtures/*.sta
+!tests/fixtures/*.dat
+!tests/fixtures/*.log
+
+# 前沿臂原始 API 响应（可由 API 复现，不入仓）
+m4-frontier/raw/
+m4-b2-frontier*/raw/
+
+# datacheck 工作目录 / 训练输出（大件不入仓）
+m45-corpus/dc-work/
+output/
+
+# 评测 run 产物：raw 不入仓（可复现），decks/manifest/eval 入仓为证据链
+data/m45/*/raw/
+
+# 上游教程语料是 Abaqus 基准问题手册的转写，不随本仓分发：
+# 使用者自行获取原文后重建出来的东西（原文、deck、索引、质控证据、SFT 数据）一律不入库
+m45-corpus/source/
+m45-corpus/decks/
+m45-corpus/cases.jsonl
+m45-corpus/qc-r*.json
+m45-corpus/sft/

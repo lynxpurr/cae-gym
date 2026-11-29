@@ -1,0 +1,85 @@
+*HEADING
+UNIAXIAL BAR VERIFICATION - CORRECTED (rev.2)
+** ============================================================
+** UNITS: mm - N - MPa  (fully consistent set)
+**
+** GEOMETRY: L = 100 mm (x-dir), height = 10 mm (y-dir)
+**           plane stress, thickness = 10 mm  ->  A = 100 mm^2
+** MATERIAL: steel, E = 200000 MPa, nu = 0.30
+** LOAD:     total P = 10000 N in +X applied on the FREE edge
+**           nodes N11 and N22 (5000 N each)
+**           FIX: previous run had the load on the wrong node and
+**           the loaded end constrained -> U1@N11 wrong by 233.3%
+** BCs:      U1 = 0 on fixed edge x = 0 (nodes 1, 12)
+**           U2 = 0 at node 1 (single lateral tie, allows Poisson
+**           contraction elsewhere)   FIX: constraint moved off N11
+** PROBE:    node N11 = (100, 0) - free-end node of loaded edge
+** REFERENCE (exact): U1@N11 = P*L/(A*E)
+**                    = 10000*100/(100*200000) = 5.0000E-02 mm
+** ============================================================
+*NODE, NSET=NALL
+1,    0.,   0.
+2,   10.,   0.
+3,   20.,   0.
+4,   30.,   0.
+5,   40.,   0.
+6,   50.,   0.
+7,   60.,   0.
+8,   70.,   0.
+9,   80.,   0.
+10,  90.,   0.
+11, 100.,   0.
+12,   0.,  10.
+13,  10.,  10.
+14,  20.,  10.
+15,  30.,  10.
+16,  40.,  10.
+17,  50.,  10.
+18,  60.,  10.
+19,  70.,  10.
+20,  80.,  10.
+21,  90.,  10.
+22, 100.,  10.
+*NSET, NSET=FIXEDGE
+1, 12
+*NSET, NSET=LOADEDGE
+11, 22
+*NSET, NSET=PROBE
+11
+*ELEMENT, TYPE=CPS4, ELSET=BAR
+1,  1,  2, 13, 12
+2,  2,  3, 14, 13
+3,  3,  4, 15, 14
+4,  4,  5, 16, 15
+5,  5,  6, 17, 16
+6,  6,  7, 18, 17
+7,  7,  8, 19, 18
+8,  8,  9, 20, 19
+9,  9, 10, 21, 20
+10, 10, 11, 22, 21
+*SOLID SECTION, ELSET=BAR, MATERIAL=STEEL
+10.
+*MATERIAL, NAME=STEEL
+*ELASTIC
+200000., 0.30
+**
+** Corrected boundary conditions: restrain x = 0 face only
+**
+*BOUNDARY
+FIXEDGE, 1, 1
+1, 2, 2
+*STEP
+*STATIC
+**
+** Corrected load: free-edge nodes only, total = 10000 N (+X)
+**
+*CLOAD
+11, 1, 5000.
+22, 1, 5000.
+*NODE PRINT, NSET=PROBE
+U,
+*NODE FILE
+U,
+*EL FILE
+S,
+*END STEP

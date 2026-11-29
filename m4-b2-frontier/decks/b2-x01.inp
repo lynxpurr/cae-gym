@@ -1,0 +1,46 @@
+** ============================================================
+** Plane-stress membrane under uniaxial tension
+** Units: mm, N, MPa (E in MPa, forces in N)
+** Geometry: 50 mm (X) x 25 mm (Y), thickness 2 mm
+** Material: linear elastic, E = 210000 MPa, nu = 0.3
+** Total load on right edge = sigma * 25 * 2 = 50 * 50 = 2500 N
+** Consistent nodal forces (2-node edge): 2500/2 = 1250 N per node
+** ============================================================
+*HEADING
+Plane stress CPS4R membrane, uniform tension on right edge
+**
+*NODE
+1,            0.,            0.
+2,           50.,            0.
+3,           50.,           25.
+4,            0.,           25.
+*ELEMENT, TYPE=CPS4R, ELSET=MEMBRANE
+1, 1, 2, 3, 4
+*SOLID SECTION, ELSET=MEMBRANE, MATERIAL=STEEL
+2.0,
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+*NSET, NSET=LEFT
+1, 4
+*NSET, NSET=RIGHT
+2, 3
+*NSET, NSET=PROBE
+2
+**
+*STEP
+*STATIC
+** Left edge (x=0) restrained in X; node 1 also fixed in Y
+** (prevents all rigid-body modes: X-translation, Y-translation, RZ)
+*BOUNDARY
+LEFT, 1, 1, 0.
+1, 2, 2, 0.
+** Uniform tensile traction 50 MPa on right edge (x=50):
+** total force = 50 * 25 * 2 = 2500 N, consistent split -> 1250 N per node
+*CLOAD
+2, 1, 1250.
+3, 1, 1250.
+*NODE PRINT, NSET=PROBE, FREQUENCY=1
+U,
+*END STEP
+** PROBE 2

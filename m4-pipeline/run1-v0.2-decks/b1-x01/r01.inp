@@ -1,0 +1,48 @@
+** ABAQUS 2024 INPUT FILE
+** Plane-stress rectangular membrane under uniaxial tension
+** Units: mm - N - MPa (E in MPa, forces in N)
+*HEADING
+ PLANE STRESS MEMBRANE 10x10x1 MM, UNIAXIAL TENSION 100 MPA
+** -----------------------------------------------
+** NODES (X, Y) - Z IS THE THICKNESS DIRECTION
+*NODE
+1,  0.0,  0.0
+2, 10.0,  0.0
+3, 10.0, 10.0
+4,  0.0, 10.0
+** -----------------------------------------------
+** ELEMENT: SINGLE CPS4R PLANE-STRESS ELEMENT
+*ELEMENT, TYPE=CPS4R, ELSET=MEMBRANE
+1, 1, 2, 3, 4
+** MEASUREMENT NODE SET (LOADED RIGHT-EDGE NODE)
+*NSET, NSET=PROBE
+2
+** -----------------------------------------------
+** MATERIAL: LINEAR ELASTIC
+*MATERIAL, NAME=STEEL
+*ELASTIC
+ 210000.0, 0.3
+** -----------------------------------------------
+** SECTION: PLANE STRESS, THICKNESS = 1 MM
+*SOLID SECTION, ELSET=MEMBRANE, MATERIAL=STEEL
+ 1.0
+** -----------------------------------------------
+** STEP: STATIC STRUCTURAL
+*STEP
+*STATIC
+** LEFT EDGE (X=0) RESTRAINED IN X; NODE 1 ALSO FIXED IN Y
+** (PREVENTS X-TRANSLATION, Y-TRANSLATION, AND Z-ROTATION RIGID MODES)
+*BOUNDARY
+1, 1, 1
+4, 1, 1
+1, 2, 2
+** TENSILE TRACTION ON RIGHT EDGE: TOTAL = 100 MPa * 10 mm * 1 mm = 1000 N
+** CONSISTENT NODAL FORCES: 500 N PER CORNER NODE IN +X
+*CLOAD
+2, 1, 500.0
+3, 1, 500.0
+** DISPLACEMENT OUTPUT AT MEASUREMENT NODE
+*NODE PRINT, NSET=PROBE, TOTALS=NO
+U,
+*END STEP
+** PROBE 2

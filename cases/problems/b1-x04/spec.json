@@ -1,0 +1,66 @@
+{
+ "id": "b1-x04",
+ "units": "mm-N-MPa",
+ "analysis": "static",
+ "material": {
+  "name": "MAT",
+  "elastic_modulus": 210000.0,
+  "poisson_ratio": 0.3
+ },
+ "loads": [
+  {
+   "type": "cload",
+   "target": {
+    "node": 2
+   },
+   "dof": 1,
+   "magnitude": 200.0
+  },
+  {
+   "type": "cload",
+   "target": {
+    "node": 3
+   },
+   "dof": 1,
+   "magnitude": 200.0
+  }
+ ],
+ "boundaries": [
+  {
+   "target": {
+    "node": 1
+   },
+   "dofs": [
+    1,
+    2
+   ]
+  },
+  {
+   "target": {
+    "node": 4
+   },
+   "dofs": [
+    1
+   ]
+  }
+ ],
+ "mesh": {
+  "element_type": "CPS4R",
+  "min_elements": 1,
+  "max_elements": 100000
+ },
+ "outputs": [
+  {
+   "field": "U1",
+   "node": 2,
+   "expect": 0.005714285714285714,
+   "tolerance_pct": 1.5
+  },
+  {
+   "field": "U2",
+   "node": 3,
+   "expect": -0.0005714285714285715,
+   "tolerance_pct": 1.5
+  }
+ ]
+}

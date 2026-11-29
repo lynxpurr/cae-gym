@@ -1,0 +1,62 @@
+*HEADING
+CANTILEVER BEAM - STATIC TIP LOAD - UNITS: MM, N, MPA
+** L = 80 MM ALONG X, ROOT AT X=0, TIP AT X=80
+** SQUARE SECTION 9 X 9 MM, 16 B31 ELEMENTS (17 NODES)
+*NODE
+      1,   0.,   0.,   0.
+      2,   5.,   0.,   0.
+      3,  10.,   0.,   0.
+      4,  15.,   0.,   0.
+      5,  20.,   0.,   0.
+      6,  25.,   0.,   0.
+      7,  30.,   0.,   0.
+      8,  35.,   0.,   0.
+      9,  40.,   0.,   0.
+     10,  45.,   0.,   0.
+     11,  50.,   0.,   0.
+     12,  55.,   0.,   0.
+     13,  60.,   0.,   0.
+     14,  65.,   0.,   0.
+     15,  70.,   0.,   0.
+     16,  75.,   0.,   0.
+     17,  80.,   0.,   0.
+*ELEMENT, TYPE=B31, ELSET=EBEAM
+      1,   1,   2
+      2,   2,   3
+      3,   3,   4
+      4,   4,   5
+      5,   5,   6
+      6,   6,   7
+      7,   7,   8
+      8,   8,   9
+      9,   9,  10
+     10,  10,  11
+     11,  11,  12
+     12,  12,  13
+     13,  13,  14
+     14,  14,  15
+     15,  15,  16
+     16,  16,  17
+*NSET, NSET=NROOT
+      1,
+*NSET, NSET=NTIP
+     17,
+*MATERIAL, NAME=AL
+*ELASTIC
+  70000.,    0.33
+*BEAM SECTION, ELSET=EBEAM, MATERIAL=AL, SECTION=RECT
+    9.,    9.
+    0.,    1.,    0.
+** ---------------- STATIC STEP ----------------
+*STEP
+*STATIC
+** FULLY CLAMPED ROOT (ALL 6 DOF) - NO RIGID BODY MODES
+*BOUNDARY
+NROOT, 1, 6, 0.
+** TIP LOAD: P = 120 N IN NEGATIVE Y AT NODE 17
+*CLOAD
+     17, 2, -120.
+*NODE PRINT, NSET=NTIP, FREQUENCY=1
+U,
+*END STEP
+** PROBE 17

@@ -1,0 +1,79 @@
+** =====================================================================
+** CANTILEVER BEAM - STATIC ANALYSIS
+** UNITS: mm, N, MPa
+** L = 250 mm along X, 16x16 mm square section, B31 elements (10)
+** Root (node 1) fully clamped, tip (node 11) loaded with -80 N in Y
+** =====================================================================
+*HEADING
+CANTILEVER BEAM - B31 ELEMENTS - TIP LOAD STATIC ANALYSIS
+**
+** ---------------------------------------------------------------
+** NODE DEFINITIONS (11 nodes, spacing 25 mm, x = 0 to 250)
+** ---------------------------------------------------------------
+*NODE
+1,    0.,   0.,   0.
+2,   25.,   0.,   0.
+3,   50.,   0.,   0.
+4,   75.,   0.,   0.
+5,  100.,   0.,   0.
+6,  125.,   0.,   0.
+7,  150.,   0.,   0.
+8,  175.,   0.,   0.
+9,  200.,   0.,   0.
+10, 225.,   0.,   0.
+11, 250.,   0.,   0.
+**
+** ---------------------------------------------------------------
+** ELEMENT DEFINITIONS (10 B31 beam elements)
+** ---------------------------------------------------------------
+*ELEMENT, TYPE=B31, ELSET=EBEAM
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+**
+** ---------------------------------------------------------------
+** NODE SET FOR MEASUREMENT (loaded tip node)
+** ---------------------------------------------------------------
+*NSET, NSET=NTIP
+11,
+**
+** ---------------------------------------------------------------
+** MATERIAL (linear elastic)
+** ---------------------------------------------------------------
+*MATERIAL, NAME=MAT1
+*ELASTIC
+70000., 0.33
+**
+** ---------------------------------------------------------------
+** BEAM SECTION (square 16 x 16 mm, n1 along +Y)
+** ---------------------------------------------------------------
+*BEAM SECTION, ELSET=EBEAM, MATERIAL=MAT1, SECTION=RECT
+16., 16.
+0., 1., 0.
+**
+** ---------------------------------------------------------------
+** STEP: STATIC, CLAMP ROOT, APPLY TIP LOAD, PRINT TIP DISPLACEMENT
+** ---------------------------------------------------------------
+*STEP
+*STATIC
+**
+** FULLY CLAMP ROOT NODE (ALL 6 DOF) - REMOVES RIGID BODY MODES
+*BOUNDARY
+1, 1, 6, 0.
+**
+** CONCENTRATED TIP LOAD: -80 N IN GLOBAL Y (DOF 2)
+*CLOAD
+11, 2, -80.
+**
+** PRINT TRANSLATIONAL DISPLACEMENT AT TIP NODE
+*NODE PRINT, NSET=NTIP, FREQUENCY=1
+U,
+*END STEP
+** PROBE 11

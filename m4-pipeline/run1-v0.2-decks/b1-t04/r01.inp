@@ -1,0 +1,72 @@
+*HEADING
+Torsion shaft - static, B31 beam elements, units mm-N-MPa
+** Shaft: L=80 mm along X, fixed at x=0, d=8 mm solid circular
+**
+** ---------------------------------------------------------------
+** NODE DEFINITIONS (9 nodes, 8 B31 elements, spacing 10 mm)
+** ---------------------------------------------------------------
+*NODE
+1,  0., 0., 0.
+2, 10., 0., 0.
+3, 20., 0., 0.
+4, 30., 0., 0.
+5, 40., 0., 0.
+6, 50., 0., 0.
+7, 60., 0., 0.
+8, 70., 0., 0.
+9, 80., 0., 0.
+**
+** ---------------------------------------------------------------
+** ELEMENT DEFINITIONS (2-node linear beam, B31)
+** ---------------------------------------------------------------
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+**
+** ---------------------------------------------------------------
+** NODE SETS
+** ---------------------------------------------------------------
+*NSET, NSET=FIXED
+1,
+*NSET, NSET=LOADED
+9,
+**
+** ---------------------------------------------------------------
+** MATERIAL (linear elastic, units MPa)
+** ---------------------------------------------------------------
+*MATERIAL, NAME=AL
+*ELASTIC
+70000., 0.33
+**
+** ---------------------------------------------------------------
+** BEAM SECTION (solid circular, radius = 4.0 mm)
+** ---------------------------------------------------------------
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=AL, SECTION=CIRC
+4.
+0., 1., 0.
+**
+** ---------------------------------------------------------------
+** STEP: STATIC STRUCTURAL
+** ---------------------------------------------------------------
+*STEP
+*STATIC
+**
+** Fully clamp root node (all 6 DOF) - removes all rigid body modes
+*BOUNDARY
+FIXED, 1, 6
+**
+** Concentrated torque about +X (DOF 4) at free end node 9: +500 N-mm
+*CLOAD
+9, 4, 500.
+**
+** Print displacements/rotations (U1-U6; U4 = UR1 twist) at loaded end
+*NODE PRINT, NSET=LOADED
+U,
+*END STEP
+** PROBE 9

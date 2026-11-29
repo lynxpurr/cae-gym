@@ -1,0 +1,67 @@
+** ABAQUS 2024 INPUT FILE
+** Plane-stress rectangular membrane under uniaxial tension
+** Units: mm, N, MPa (consistent)
+**
+*HEADING
+Plane-stress membrane 10 x 10 mm, thickness 2 mm, tension 150 MPa
+**
+** ---------------------------------------------------------------
+** NODE DEFINITIONS (top level, no part/assembly)
+** ---------------------------------------------------------------
+*NODE
+1,    0.0,    0.0, 0.0
+2,   10.0,    0.0, 0.0
+3,   10.0,   10.0, 0.0
+4,    0.0,   10.0, 0.0
+**
+** ---------------------------------------------------------------
+** ELEMENT DEFINITION (CPS4R: 4-node plane stress, reduced integration)
+** ---------------------------------------------------------------
+*ELEMENT, TYPE=CPS4R, ELSET=MEMBRANE
+1, 1, 2, 3, 4
+**
+** ---------------------------------------------------------------
+** NODE SETS
+** ---------------------------------------------------------------
+*NSET, NSET=LEFT
+1, 4
+*NSET, NSET=RIGHT
+2, 3
+*NSET, NSET=PROBE
+2
+**
+** ---------------------------------------------------------------
+** MATERIAL AND SECTION (thickness = 2 mm)
+** ---------------------------------------------------------------
+*MATERIAL, NAME=ALUMINUM
+*ELASTIC
+70000., 0.33
+*SOLID SECTION, ELSET=MEMBRANE, MATERIAL=ALUMINUM
+2.0,
+**
+** ---------------------------------------------------------------
+** STEP: STATIC TENSION
+** ---------------------------------------------------------------
+*STEP
+*STATIC
+**
+** Boundary conditions (inside step):
+** Left edge (x=0) restrained in X (prevents X-translation and Z-rotation);
+** node 1 additionally fixed in Y (prevents Y-translation).
+** -> No unconstrained rigid-body modes remain.
+*BOUNDARY
+LEFT, 1, 1, 0.0
+1, 2, 2, 0.0
+**
+** Consistent nodal forces on right edge (x=10):
+** Total = sigma * (10 mm) * (2 mm) = 150 * 20 = 3000 N in +X,
+** split equally between the two right-edge nodes (linear edge): 1500 N each.
+*CLOAD
+2, 1, 1500.0
+3, 1, 1500.0
+**
+** Output: displacement (U) at measurement node (right edge, node 2)
+*NODE PRINT, NSET=PROBE
+U,
+*END STEP
+** PROBE 2

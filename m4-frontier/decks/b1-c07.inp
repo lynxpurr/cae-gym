@@ -1,0 +1,52 @@
+** =====================================================
+** Cantilever beam - static bending
+** Units: mm, N, MPa
+** L = 150 mm along X (root at x=0), section 12 x 12 mm
+** E = 210000 MPa, nu = 0.3, tip load P = 100 N (+Z)
+** 10 B31 beam elements (11 nodes)
+** =====================================================
+*HEADING
+Cantilever beam, B31 elements, tip load +Z
+*NODE
+      1,     0.,    0.,    0.
+      2,    15.,    0.,    0.
+      3,    30.,    0.,    0.
+      4,    45.,    0.,    0.
+      5,    60.,    0.,    0.
+      6,    75.,    0.,    0.
+      7,    90.,    0.,    0.
+      8,   105.,    0.,    0.
+      9,   120.,    0.,    0.
+     10,   135.,    0.,    0.
+     11,   150.,    0.,    0.
+*ELEMENT, TYPE=B31, ELSET=BEAMALL
+ 1,  1,  2
+ 2,  2,  3
+ 3,  3,  4
+ 4,  4,  5
+ 5,  5,  6
+ 6,  6,  7
+ 7,  7,  8
+ 8,  8,  9
+ 9,  9, 10
+10, 10, 11
+*MATERIAL, NAME=STEEL
+*ELASTIC
+ 210000., 0.3
+*BEAM SECTION, ELSET=BEAMALL, MATERIAL=STEEL, SECTION=RECT
+ 12., 12.
+ 0., 0., 1.
+*NSET, NSET=ROOT
+ 1,
+*NSET, NSET=TIP
+ 11,
+*STEP
+*STATIC
+*BOUNDARY
+ ROOT, ENCASTRE
+*CLOAD
+ 11, 3, 100.
+*NODE PRINT, NSET=TIP
+ U,
+*END STEP
+** PROBE 11

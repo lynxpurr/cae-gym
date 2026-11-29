@@ -1,0 +1,45 @@
+*HEADING
+Torsion shaft cantilever: L=100 mm along X, d=10 mm solid circular
+Clamped at x=0, concentrated torque +1000 N.mm (about +X) at free end x=L
+Units: mm, N, MPa
+*NODE
+1,    0., 0., 0.
+2,   10., 0., 0.
+3,   20., 0., 0.
+4,   30., 0., 0.
+5,   40., 0., 0.
+6,   50., 0., 0.
+7,   60., 0., 0.
+8,   70., 0., 0.
+9,   80., 0., 0.
+10,  90., 0., 0.
+11, 100., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=shaft
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+*NSET, NSET=tip
+11,
+*MATERIAL, NAME=steel
+*ELASTIC
+210000., 0.3
+*BEAM SECTION, ELSET=shaft, MATERIAL=steel, SECTION=CIRC
+0., 1., 0.
+5.
+*STEP
+*STATIC
+*BOUNDARY
+1, 1, 6
+*CLOAD
+11, 4, 1000.
+*NODE PRINT, NSET=tip
+U
+*END STEP
+** PROBE 11

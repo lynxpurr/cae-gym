@@ -1,0 +1,42 @@
+** ============================================================
+** Abaqus 2024 Input File
+** Plane-stress membrane, 10 x 10 x 2 mm, uniform tension 150 MPa
+** Units: mm - N - MPa (consistent)
+** Mesh: single CPS4R element (nodes 1-4)
+** Left edge (x=0) restrained in X; node 1 also fixed in Y
+** Right edge (x=10): total force = 150 * 10 * 2 = 3000 N
+**   -> consistent nodal forces: 1500 N in +X at nodes 2 and 3
+** Expected probe displacement (elastic): u = 150*10/70000
+**   = 2.1429E-02 mm
+** ============================================================
+*HEADING
+ Plane stress membrane under uniaxial tension
+*NODE
+ 1,  0.0,  0.0
+ 2, 10.0,  0.0
+ 3, 10.0, 10.0
+ 4,  0.0, 10.0
+*ELEMENT, TYPE=CPS4R, ELSET=MESH
+ 1, 1, 2, 3, 4
+*NSET, NSET=RIGHT
+ 2, 3
+*NSET, NSET=PROBE
+ 2
+*MATERIAL, NAME=ELAST
+*ELASTIC
+ 70000.0, 0.33
+*SOLID SECTION, ELSET=MESH, MATERIAL=ELAST
+ 2.0
+*STEP
+*STATIC
+*BOUNDARY
+ 1, 1, 1, 0.0
+ 4, 1, 1, 0.0
+ 1, 2, 2, 0.0
+*CLOAD
+ 2, 1, 1500.0
+ 3, 1, 1500.0
+*NODE PRINT, NSET=PROBE
+ U,
+*END STEP
+** PROBE 2

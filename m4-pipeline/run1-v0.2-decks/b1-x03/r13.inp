@@ -1,0 +1,42 @@
+*Heading
+Corrected plane-stress CPS4R model
+*Preprint, echo=NO, model=NO, history=NO, contact=NO
+
+*Node, nset=NALL
+1, 0.0, 0.0, 0.0
+2, 10.0, 0.0, 0.0
+3, 10.0, 10.0, 0.0
+4, 0.0, 10.0, 0.0
+
+*Element, type=CPS4R, elset=EALL
+1, 1, 2, 3, 4
+
+*Nset, nset=NLEFT
+1, 4
+
+*Nset, nset=NRIGHT
+2, 3
+
+*Material, name=ALUMINUM
+*Elastic
+70000.0, 0.33
+
+*Solid Section, elset=EALL, material=ALUMINUM
+1.0,
+
+*Step, name=STATIC_LOAD
+*Static
+*Cload
+2, 1, 1500.0
+3, 1, 1500.0
+*Boundary
+1, 1, 1
+4, 1, 2
+
+*Output, field
+*Node Output
+U, RF
+*Element Output
+S, E
+
+*End Step

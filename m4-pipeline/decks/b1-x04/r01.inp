@@ -1,0 +1,74 @@
+** ============================================================
+** Abaqus 2024 Input File
+** Plane-stress rectangular membrane, uniaxial tension
+** Units: mm, N, MPa (stress in MPa, E in MPa)
+** Geometry: 15 mm (X) x 5 mm (Y), thickness 1 mm
+** Material: linear elastic, E = 210000 MPa, nu = 0.3
+** BC: left edge (x=0) fixed in X; node 1 also fixed in Y
+** Load: uniform traction sigma = 80 MPa on right edge (x=15)
+**       Total force = 80 * 5 * 1 = 400 N, consistent nodal
+**       forces = 200 N in +X at each of the 2 right-edge nodes
+** Expected result: u_x(probe) = sigma*L/E = 80*15/210000
+**                          = 5.714e-3 mm
+** ============================================================
+*HEADING
+Plane-stress membrane 15 x 5 x 1 mm under 80 MPa edge tension
+**
+** ------------------------- NODES ----------------------------
+*NODE, NSET=NALL
+1,    0.0,    0.0
+2,    5.0,    0.0
+3,   10.0,    0.0
+4,   15.0,    0.0
+5,    0.0,    5.0
+6,    5.0,    5.0
+7,   10.0,    5.0
+8,   15.0,    5.0
+**
+** ------------------------ ELEMENTS --------------------------
+** CPS4R: 4-node plane-stress, reduced integration
+*ELEMENT, TYPE=CPS4R, ELSET=EALL
+1,  1, 2, 6, 5
+2,  2, 3, 7, 6
+3,  3, 4, 8, 7
+**
+** ------------------------ SETS ------------------------------
+*NSET, NSET=LEFTEDGE
+1, 5
+*NSET, NSET=RIGHTEDGE
+4, 8
+*NSET, NSET=PROBE
+4
+**
+** ------------------------ MATERIAL --------------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** ------------------------ SECTION ---------------------------
+*SOLID SECTION, ELSET=EALL, MATERIAL=STEEL
+1.0
+**
+** ========================== STEP ============================
+*STEP
+*STATIC
+1., 1.
+**
+** Boundary conditions: remove all rigid-body modes
+** (u_x = 0 on left edge removes X-translation and Z-rotation,
+**  u_y = 0 at node 1 removes Y-translation)
+*BOUNDARY
+LEFTEDGE, 1, 1, 0.
+1, 2, 2, 0.
+**
+** Consistent nodal forces for uniform traction on right edge:
+** F_node = sigma * (L_edge/2) * thickness = 80 * 2.5 * 1 = 200 N
+*CLOAD
+4, 1, 200.
+8, 1, 200.
+**
+** Requested output: displacement at measurement node
+*NODE PRINT, NSET=PROBE
+U
+*END STEP
+** PROBE 4

@@ -1,0 +1,63 @@
+** =====================================================
+** Abaqus 2024 Input File
+** Plane-stress membrane under uniaxial tension
+** Units: mm - N - MPa
+** Geometry: 200 (X) x 100 (Y) x 8 (thickness)
+** Expected u_x at right edge ~ (30/210000)*200 = 0.02857 mm
+** =====================================================
+*HEADING
+    Plane-stress membrane, uniform tension sigma = 30 MPa on right edge
+**
+** --- Nodes (counterclockwise) ---
+*NODE, NSET=NALL
+1,    0.0,    0.0
+2,  200.0,    0.0
+3,  200.0,  100.0
+4,    0.0,  100.0
+**
+** --- Node sets ---
+*NSET, NSET=NLEFT
+1, 4
+*NSET, NSET=NRIGHT
+2, 3
+*NSET, NSET=NPROBE
+2
+**
+** --- Element: single CPS4R (4-node, reduced integration, plane stress) ---
+*ELEMENT, TYPE=CPS4R, ELSET=EMEM
+1, 1, 2, 3, 4
+**
+** --- Material: linear elastic ---
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** --- Section: thickness 8 mm ---
+*SOLID SECTION, ELSET=EMEM, MATERIAL=STEEL
+8.
+**
+** =====================================================
+** Analysis step
+** =====================================================
+*STEP
+*STATIC
+1., 1.
+**
+** Left edge (x=0) restrained in X
+*BOUNDARY
+NLEFT, 1, 1
+** One left-edge node fixed in Y to prevent rigid-body motion
+1, 2, 2
+**
+** Consistent nodal forces on right edge (x=200):
+** total = sigma * height * thickness = 30 * 100 * 8 = 24000 N
+** split equally over the two right-edge corner nodes
+*CLOAD
+2, 1, 12000.
+3, 1, 12000.
+**
+** Print displacements at measurement node (right edge, loaded)
+*NODE PRINT, NSET=NPROBE, FREQUENCY=1
+U,
+*END STEP
+** PROBE 2

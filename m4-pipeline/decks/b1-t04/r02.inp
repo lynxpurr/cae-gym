@@ -1,0 +1,53 @@
+*HEADING
+Cantilever beam, 3 B31 elements
+** ==============================
+** NODES
+** ==============================
+*NODE
+1, 0.0, 0.0, 0.0
+2, 0.5, 0.0, 0.0
+3, 1.0, 0.0, 0.0
+4, 1.5, 0.0, 0.0
+** ==============================
+** ELEMENTS
+** ==============================
+*ELEMENT, TYPE=B31, ELSET=BEAM_EALL
+1, 1, 2
+2, 2, 3
+3, 3, 4
+** ==============================
+** MATERIAL
+** ==============================
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000.0, 0.3
+*DENSITY
+7.85E-9
+** ==============================
+** NODE SETS
+** ==============================
+*NSET, NSET=FIXED_END
+1
+*NSET, NSET=LOAD_END
+4
+** ==============================
+** SECTIONS
+** ==============================
+** Rectangular beam section 20 mm x 10 mm
+** SECTION=RECT is the legal Abaqus profile string
+*BEAM SECTION, ELSET=BEAM_EALL, MATERIAL=STEEL, SECTION=RECT
+20.0, 10.0
+0.0, 1.0, 0.0
+** ==============================
+** BOUNDARY CONDITIONS
+** ==============================
+*BOUNDARY
+FIXED_END, ENCASTRE
+** ==============================
+** STEP
+** ==============================
+*STEP
+*STATIC
+*CLOAD
+LOAD_END, 2, -100.0
+*END STEP

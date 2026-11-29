@@ -1,0 +1,102 @@
+<case_begin>
+<index>
+case name: Cantilever Beam Tip Load Bench
+case domain: staticstressdisplacementanalysis_bending
+case category: beam_under_flexural_loading
+case material: metal
+</index>
+<file_content>
+<problem_description>
+A slender cantilever beam of length 1000 mm is fully clamped at one end and loaded
+by a downward tip force of 100 N at the free end. The cross-section is rectangular,
+the material is linearly elastic steel. Determine the tip deflection.
+</problem_description>
+<input_file>
+*HEADING
+CANTILEVER BENCH
+*NODE
+ 1, 0.0, 0.0, 0.0
+ 2, 1000.0, 0.0, 0.0
+*ELEMENT, TYPE=B31
+ 1, 1, 2
+*MATERIAL, NAME=STEEL
+*ELASTIC
+ 210000.0, 0.3
+*BOUNDARY
+ 1, 1, 6
+*STEP
+*STATIC
+*CLOAD
+ 2, 2, -100.0
+*END STEP
+</input_file>
+</file_content>
+</case_end>
+<case_begin>
+<index>
+case name: Annular Disc With Malformed Description Tag
+case domain: staticstressdisplacementanalysis_bending
+case category: annular
+case material: metal
+</index>
+<file_content>
+<problem_description
+An annular plate simply supported on its perimeter carries a uniformly distributed
+pressure. Compute the axisymmetric bending response.
+</problem_description>
+<input_file>
+*HEADING
+ANNULAR DISC
+*NODE
+ 1, 0.0, 0.0, 0.0
+ 2, 10.0, 0.0, 0.0
+*ELEMENT, TYPE=CAX4
+ 1, 1, 2
+*MATERIAL, NAME=STEEL
+*ELASTIC
+ 210000.0, 0.3
+*BOUNDARY
+ 1, 2, 2
+*STEP
+*STATIC
+*CLOAD
+ 2, 2, -10.0
+*END STEP
+</input_file>
+</file_content>
+</case_end>
+<case_begin>
+<index>
+case name: Modal Frame Without External Load
+case domain: vibrationanalysis
+case category: flat_plate
+case material: metal
+</index>
+<file_content>
+<problem_description>
+Extract the first natural frequencies of a portal frame with welded joints;
+report the lowest three modes.
+</problem_description>
+<input_file>*HEADING
+MODAL FRAME
+*NODE
+ 1, 0.0, 0.0, 0.0
+ 2, 500.0, 0.0, 0.0
+*ELEMENT, TYPE=B31
+ 1, 1, 2
+*ELSET, ELSET=ALL
+ 1
+*MATERIAL, NAME=STEEL
+*ELASTIC
+ 210000.0, 0.3
+*DENSITY
+ 7.85E-9
+*BOUNDARY
+ 1, 1, 6
+*STEP
+*FREQUENCY
+ 3
+*END STEP
+</input_file>
+</file_content>
+</case_end>

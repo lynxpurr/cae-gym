@@ -1,0 +1,73 @@
+*HEADING
+Plane-stress membrane under uniaxial tension - CPS4R elements
+Units: mm, N, MPa
+**
+** Geometry: 10 x 10 mm rectangle, thickness 2 mm
+** Mesh: 1 x 1 x 10 (10 CPS4R elements)
+**
+*NODE
+1,    0.,   0., 0.
+2,   10.,   0., 0.
+3,   10.,  10., 0.
+4,    0.,  10., 0.
+5,    0.,   2., 0.
+6,   10.,   2., 0.
+7,   10.,   4., 0.
+8,    0.,   4., 0.
+9,    0.,   6., 0.
+10,  10.,   6., 0.
+11,  10.,   8., 0.
+12,   0.,   8., 0.
+13,   0.,  10., 0.
+14,  10.,  10., 0.
+**
+*ELEMENT, TYPE=CPS4R, ELSET=MEMBRANE
+1, 1, 2, 6, 5
+2, 2, 3, 7, 6
+3, 3, 4, 8, 7
+4, 5, 6, 10, 9
+5, 6, 7, 11, 10
+6, 7, 8, 12, 11
+7, 8, 9, 13, 12
+8, 9, 10, 14, 13
+**
+*SOLID SECTION, ELSET=MEMBRANE, MATERIAL=MAT
+2.,
+**
+*MATERIAL, NAME=MAT
+*ELASTIC
+70000., 0.33
+**
+*NSET, NSET=LEFT
+1, 5, 8, 12, 13
+*NSET, NSET=RIGHT
+2, 6, 7, 10, 11, 14
+*NSET, NSET=PROBE
+6,
+**
+*STEP
+*STATIC
+**
+** Left edge (x=0) restrained in X; node 1 also fixed in Y
+** -> removes all rigid-body modes (no out-of-plane rotation or
+**    translation of the entire plate)
+*BOUNDARY
+LEFT, 1, 1, 0.
+1, 2, 2, 0.
+**
+** Consistent nodal forces on right edge (x=10):
+** total = 150 MPa * 10 mm * 2 mm = 3000 N in +X
+** split equally between the two corner nodes (2, 14) and
+** the middle edge nodes (6, 7, 10, 11)
+*CLOAD
+2, 1, 1500.
+14, 1, 1500.
+6, 1, 500.
+7, 1, 500.
+10, 1, 500.
+11, 1, 500.
+**
+*NODE PRINT, NSET=PROBE, FREQUENCY=1
+U,
+*END STEP
+** PROBE 6

@@ -1,0 +1,71 @@
+** =====================================================================
+** Torsion shaft - static structural analysis
+** Units: mm, N, MPa (torque in N*mm, E in MPa)
+** Geometry: L = 90 mm along X, solid circular cross-section d = 18 mm
+** Material: linear elastic, E = 70000 MPa, nu = 0.33
+** BC: end at x = 0 fully clamped (all 6 DOF)
+** Load: concentrated torque +3000 N*mm about +X (CM4) at free end x = 90
+** Mesh: 9 B31 beam elements, 10 nodes
+** =====================================================================
+*HEADING
+TORSION SHAFT - B31 BEAM STATIC ANALYSIS
+**
+** ------------------- NODES -------------------
+*NODE
+1,   0.0, 0.0, 0.0
+2,  10.0, 0.0, 0.0
+3,  20.0, 0.0, 0.0
+4,  30.0, 0.0, 0.0
+5,  40.0, 0.0, 0.0
+6,  50.0, 0.0, 0.0
+7,  60.0, 0.0, 0.0
+8,  70.0, 0.0, 0.0
+9,  80.0, 0.0, 0.0
+10, 90.0, 0.0, 0.0
+**
+** ------------------- ELEMENTS (B31) -------------------
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+**
+** ------------------- NODE SETS -------------------
+*NSET, NSET=NFIX
+1,
+*NSET, NSET=NTIP
+10,
+**
+** ------------------- MATERIAL -------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+70000., 0.33
+**
+** ------------------- BEAM SECTION (CIRC, radius = 9 mm) -------------------
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=STEEL, SECTION=CIRC
+9.
+0., 0., 1.
+**
+** ------------------- STEP: STATIC -------------------
+*STEP
+*STATIC
+1., 1.
+**
+** Fully clamp root node (all 6 DOF) - removes all rigid-body modes
+*BOUNDARY
+NFIX, ENCASTRE
+**
+** Applied torque about +X at free end (rotation DOF 4)
+*CLOAD
+NTIP, 4, 3000.
+**
+** Print displacements/rotations (incl. UR1 twist) at loaded end node
+*NODE PRINT, NSET=NTIP
+U,
+*END STEP
+** PROBE 10

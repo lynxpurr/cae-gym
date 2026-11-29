@@ -1,0 +1,71 @@
+** ============================================================
+** Abaqus 2024 Input File
+** Torsion shaft: L = 200 mm along X (clamped at x = 0),
+** solid circular section d = 20 mm (radius = 10 mm)
+** Linear elastic steel: E = 210000 MPa, nu = 0.3
+** Units: mm, N, MPa
+** Load: concentrated torque 10000 N*mm about +X (CCW viewed
+**       from +X toward origin) applied at free-end node 9
+**       on rotational DOF 4 (UR1) with sign +10000
+** Mesh: 8 x B31 beam elements, 9 nodes
+** ============================================================
+*HEADING
+STATIC TORSION OF CANTILEVER SHAFT - B31 ELEMENTS
+**
+** --- Node definitions (x = 0 .. 200 mm, spacing 25 mm) ---
+*NODE, NSET=NALL
+1,    0., 0., 0.
+2,   25., 0., 0.
+3,   50., 0., 0.
+4,   75., 0., 0.
+5,  100., 0., 0.
+6,  125., 0., 0.
+7,  150., 0., 0.
+8,  175., 0., 0.
+9,  200., 0., 0.
+**
+** --- Element definitions: B31 beams along X ---
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+**
+** --- Node sets ---
+*NSET, NSET=FIXED
+1,
+*NSET, NSET=LOADED
+9,
+**
+** --- Material: linear elastic ---
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** --- Beam section: solid circular, radius r = 10 mm ---
+** n1 direction (0., 1., 0.) defines section orientation
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=STEEL, SECTION=CIRC
+10.,
+0., 1., 0.
+**
+** ================== ANALYSIS STEP ================
+*STEP
+*STATIC
+**
+** Fully clamp root node (all 6 DOF) -> no rigid-body modes
+*BOUNDARY
+1, 1, 6, 0.
+**
+** Torque about +X on rotational DOF 4 (UR1) at free end
+*CLOAD
+9, 4, 10000.
+**
+** Print translations and rotations (UR1 = twist) at loaded node
+*NODE PRINT, NSET=LOADED, FREQUENCY=1
+U,
+*END STEP
+** PROBE 9

@@ -1,0 +1,83 @@
+** =====================================================================
+** Abaqus 2024 - Static Structural Analysis
+** Cantilever beam, L = 70 mm (X axis), 8 mm x 8 mm square section
+** Units: mm, N, MPa (consistent)
+** Material: linear elastic, E = 210000 MPa, nu = 0.3
+** BC: root (x=0) fully clamped; Load: P = 60 N in +Z at tip (x=70)
+** Mesh: 10 x B31 beam elements (11 nodes), spacing 7 mm
+** =====================================================================
+*HEADING
+Cantilever beam - B31 elements - tip load +Z
+**
+** ---------------------------------------------------------------------
+** NODE DEFINITIONS
+** ---------------------------------------------------------------------
+*NODE
+1,    0.,   0.,   0.
+2,    7.,   0.,   0.
+3,   14.,   0.,   0.
+4,   21.,   0.,   0.
+5,   28.,   0.,   0.
+6,   35.,   0.,   0.
+7,   42.,   0.,   0.
+8,   49.,   0.,   0.
+9,   56.,   0.,   0.
+10,   63.,   0.,   0.
+11,   70.,   0.,   0.
+**
+** ---------------------------------------------------------------------
+** ELEMENT DEFINITIONS (B31 - 2-node Timoshenko beam in space)
+** ---------------------------------------------------------------------
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+**
+** ---------------------------------------------------------------------
+** NODE SETS
+** ---------------------------------------------------------------------
+*NSET, NSET=ROOT
+1,
+*NSET, NSET=TIP
+11,
+**
+** ---------------------------------------------------------------------
+** MATERIAL DEFINITION
+** ---------------------------------------------------------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** ---------------------------------------------------------------------
+** BEAM SECTION (rectangular 8 x 8 mm, n1 direction = global Z)
+** ---------------------------------------------------------------------
+*BEAM SECTION, ELSET=BEAM, MATERIAL=STEEL, SECTION=RECT
+8., 8.
+0., 0., 1.
+**
+** ---------------------------------------------------------------------
+** ANALYSIS STEP - STATIC
+** ---------------------------------------------------------------------
+*STEP
+*STATIC
+**
+** Fully clamped root: all 6 DOF fixed (no rigid-body modes)
+*BOUNDARY
+ROOT, ENCASTRE
+**
+** Concentrated tip load: +Z direction, 60 N
+*CLOAD
+TIP, 3, 60.
+**
+** Print displacement at the loaded tip node
+*NODE PRINT, NSET=TIP
+U,
+*END STEP
+** PROBE 11

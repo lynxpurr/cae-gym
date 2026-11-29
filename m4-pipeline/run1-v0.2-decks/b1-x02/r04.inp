@@ -1,0 +1,40 @@
+*HEADING
+2-D plane stress plate under axial point loads (CPS4R) — corrected deck
+** --------------------------------------------------------------
+** Units: mm, N, MPa
+** --------------------------------------------------------------
+*NODE
+1,    0.,  0.
+2,  100.,  0.
+3,    0., 25.
+4,  100., 25.
+5,    0., 50.
+6,  100., 50.
+*ELEMENT, TYPE=CPS4R, ELSET=PLATE
+1, 1, 2, 4, 3
+2, 3, 4, 6, 5
+*SOLID SECTION, ELSET=PLATE, MATERIAL=STEEL
+2.,
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+** --------------------------------------------------------------
+** Boundary conditions: pattern [[1], [1, 2]]  (DOF union {1, 2})
+** --------------------------------------------------------------
+*BOUNDARY
+5, 1, 1
+1, 1, 2
+** --------------------------------------------------------------
+** Loads: exactly two concentrated loads of 500.0 each
+** --------------------------------------------------------------
+*CLOAD
+2, 1, 500.
+6, 1, 500.
+*STEP
+*STATIC
+*OUTPUT, FIELD
+*NODE OUTPUT
+U,
+*ELEMENT OUTPUT
+S,
+*END STEP

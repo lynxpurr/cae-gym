@@ -1,0 +1,21 @@
+                                       N O D E   O U T P U T
+  
+  
+  
+  
+   THE FOLLOWING TABLE IS PRINTED FOR NODES BELONGING TO NODE SET RIGHT
+  
+       NODE FOOT-  U1             U2           
+            NOTE
+  
+         2      4.7619048E-03  0.0000000E+00 
+         3      4.7619048E-03 -1.4285714E-03 
+
+ MAXIMUM         4.7619E-03   0.000    
+ AT NODE                 3           2
+
+ MINIMUM         4.7619E-03 -1.4286E-03
+ AT NODE                 2           3
+
+
+          THE ANALYSIS HAS BEEN COMPLETED

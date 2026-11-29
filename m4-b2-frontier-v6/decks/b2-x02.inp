@@ -1,0 +1,36 @@
+** Plane-stress rectangular membrane under uniaxial tension
+** Units: mm, N, MPa
+** Geometry: 80 (X) x 40 (Y) mm, thickness 4 mm
+** Material: E = 210000 MPa, nu = 0.3
+** Load: sigma = 80 MPa on right edge (x = 80), total = 80*40*4 = 12800 N
+**       consistent nodal forces: 6400 N at each of nodes 2 and 3 (+X)
+*HEADING
+  CPS4R plane-stress membrane, uniform tension on right edge
+** ---------------------------------------------------------------
+*NODE
+1,  0.,  0., 0.
+2, 80.,  0., 0.
+3, 80., 40., 0.
+4,  0., 40., 0.
+*ELEMENT, TYPE=CPS4R, ELSET=PLATE
+1, 1, 2, 3, 4
+*NSET, NSET=NRIGHT
+2, 3
+*SOLID SECTION, ELSET=PLATE, MATERIAL=STEEL
+4.,
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+** ---------------------------------------------------------------
+*STEP
+*STATIC
+*BOUNDARY
+1, 1, 2
+4, 1
+*CLOAD
+2, 1, 6400.
+3, 1, 6400.
+*NODE PRINT, NSET=NRIGHT
+U
+*END STEP
+** PROBE 2

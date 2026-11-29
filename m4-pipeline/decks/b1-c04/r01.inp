@@ -1,0 +1,57 @@
+*HEADING
+Cantilever beam, B31 elements, static tip load
+Units: mm, N, MPa (E in MPa, forces in N)
+** ------------------------------------------
+** Geometry: L = 200 mm along X, 12x12 mm square section
+** Mesh: 10 B31 elements, 11 nodes (node 1 at root, node 11 at tip)
+*NODE
+      1,    0.,   0.,   0.
+      2,   20.,   0.,   0.
+      3,   40.,   0.,   0.
+      4,   60.,   0.,   0.
+      5,   80.,   0.,   0.
+      6,  100.,   0.,   0.
+      7,  120.,   0.,   0.
+      8,  140.,   0.,   0.
+      9,  160.,   0.,   0.
+     10,  180.,   0.,   0.
+     11,  200.,   0.,   0.
+*ELEMENT, TYPE=B31, ELSET=EBEAM
+ 1, 1, 2
+ 2, 2, 3
+ 3, 3, 4
+ 4, 4, 5
+ 5, 5, 6
+ 6, 6, 7
+ 7, 7, 8
+ 8, 8, 9
+ 9, 9, 10
+10, 10, 11
+*NSET, NSET=ROOT
+1,
+*NSET, NSET=TIP
+11,
+** ------------------------------------------
+** Material: linear elastic steel
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+** Beam section: rectangular 12 mm x 12 mm, n1 along global Z
+*BEAM SECTION, ELSET=EBEAM, MATERIAL=STEEL, SECTION=RECT
+12., 12.
+0., 0., 1.
+** ------------------------------------------
+** Step: static analysis
+*STEP
+*STATIC
+** Fully clamped root (all 6 DOF) - removes all rigid-body modes
+*BOUNDARY
+ROOT, 1, 6, 0.
+** Tip load: 200 N in -Y at free end (node 11)
+*CLOAD
+TIP, 2, -200.
+** Print displacements (incl. U2) at loaded tip node
+*NODE PRINT, NSET=TIP, FREQUENCY=1
+U
+*END STEP
+** PROBE 11

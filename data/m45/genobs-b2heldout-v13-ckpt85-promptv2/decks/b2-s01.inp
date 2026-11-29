@@ -1,0 +1,70 @@
+*HEADING
+Simply supported beam, L=80 mm, 8x8 mm square section, midspan point load P=60 N (-Y)
+Units: mm, N, MPa
+**
+** Nodes: 9 nodes, 8 elements, uniform spacing 10 mm
+*NODE
+1,    0., 0., 0.
+2,   10., 0., 0.
+3,   20., 0., 0.
+4,   30., 0., 0.
+5,   40., 0., 0.
+6,   50., 0., 0.
+7,   60., 0., 0.
+8,   70., 0., 0.
+9,   80., 0., 0.
+**
+** Elements: B31 (2-node Timoshenko beam)
+*ELEMENT, TYPE=B31, ELSET=EBEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+**
+** Node sets
+*NSET, NSET=NLOAD
+3,
+*NSET, NSET=NPIN
+1,
+*NSET, NSET=NROLLER
+9,
+**
+** Material: linear elastic steel
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** Beam section: rectangular 8 mm x 8 mm, n1-direction along global Z
+*BEAM SECTION, ELSET=EBEAM, MATERIAL=STEEL, SECTION=RECT
+8., 8.
+0., 0., 1.
+**
+** -----------------------------------------------
+** Static step
+** -----------------------------------------------
+*STEP
+*STATIC
+**
+** Pin at x=0: fix translations 1-3; fix DOF 4-5 to remove
+** out-of-plane rigid-body rotation about Y (DOF 5) and Z (DOF 6)
+** DOF 6 remains free at both ends as required
+*BOUNDARY
+NPIN, 1, 3
+NPIN, 4, 5
+**
+** Roller at x=L: fix vertical translation (DOF 2); DOF 6 free
+NROLLER, 2, 2
+**
+** Concentrated load P = 60 N downward (-Y) at x = 20 mm
+*CLOAD
+NLOAD, 2, -60.
+**
+** Print displacements at loaded node
+*NODE PRINT, NSET=NLOAD, FREQUENCY=1
+U,
+*END STEP
+** PROBE 3

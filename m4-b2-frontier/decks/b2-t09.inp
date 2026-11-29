@@ -1,0 +1,75 @@
+** =====================================================================
+** ABAQUS 2024 INPUT FILE
+** TORSION SHAFT - STATIC STRUCTURAL ANALYSIS
+** UNITS: mm, N, MPa (consistent: stress MPa, torque N*mm)
+** SOLID CIRCULAR SHAFT: L = 90 mm (X axis), d = 18 mm
+** FIXED END: x = 0 (all 6 DOF)
+** LOAD: T = 3000 N*mm about +X at free end (x = 90), DOF 4 (UR1)
+** =====================================================================
+*HEADING
+TORSION SHAFT - B31 BEAM ELEMENTS - STATIC ANALYSIS
+** ---------------------------------------------------------------------
+** NODES (10 elements, 11 nodes, spacing = 9 mm)
+** ---------------------------------------------------------------------
+*NODE
+1,   0.0, 0.0, 0.0
+2,   9.0, 0.0, 0.0
+3,  18.0, 0.0, 0.0
+4,  27.0, 0.0, 0.0
+5,  36.0, 0.0, 0.0
+6,  45.0, 0.0, 0.0
+7,  54.0, 0.0, 0.0
+8,  63.0, 0.0, 0.0
+9,  72.0, 0.0, 0.0
+10, 81.0, 0.0, 0.0
+11, 90.0, 0.0, 0.0
+** ---------------------------------------------------------------------
+** ELEMENTS: 2-NODE LINEAR BEAM (B31)
+** ---------------------------------------------------------------------
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+** ---------------------------------------------------------------------
+** NODE SETS
+** ---------------------------------------------------------------------
+*NSET, NSET=FIXEDEND
+1,
+*NSET, NSET=FREEEND
+11,
+** ---------------------------------------------------------------------
+** MATERIAL: LINEAR ELASTIC, E = 70000 MPa, NU = 0.33
+** ---------------------------------------------------------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+70000., 0.33
+** ---------------------------------------------------------------------
+** BEAM SECTION: SOLID CIRCULAR, d = 18 mm -> r = 9 mm
+** (n1 direction point given as Y to define cross-section orientation)
+** ---------------------------------------------------------------------
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=STEEL, SECTION=CIRCULAR
+9.
+0., 1., 0.
+** =====================================================================
+** STEP: STATIC ANALYSIS
+** =====================================================================
+*STEP
+*STATIC
+** FULLY CLAMPED END AT x = 0 (ALL 6 DOF - NO RIGID BODY MODES)
+*BOUNDARY
+FIXEDEND, ENCASTRE
+** CONCENTRATED TORQUE AT FREE END NODE 11, DOF 4 (UR1), +X SENSE
+*CLOAD
+11, 4, 3000.
+** NODE OUTPUT FOR MEASUREMENT NODE (UR1 = TWIST ABOUT X)
+*NODE PRINT, NSET=FREEEND
+U,
+*END STEP
+** PROBE 11

@@ -1,0 +1,46 @@
+** Torsion shaft - cantilever along X, B31 beam elements
+** Units: mm, N, MPa  (torque in N.mm)
+** L = 100 mm, d = 10 mm solid circular, T = +2000 N.mm about +X at free end
+*NODE
+1, 0., 0., 0.
+2, 12.5, 0., 0.
+3, 25., 0., 0.
+4, 37.5, 0., 0.
+5, 50., 0., 0.
+6, 62.5, 0., 0.
+7, 75., 0., 0.
+8, 87.5, 0., 0.
+9, 100., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=STEEL, SECTION=CIRC
+5.
+0., 1., 0.
+*NSET, NSET=NFIX
+1,
+*NSET, NSET=NTIP
+9,
+** --------------------------------------------------------------
+** Static step: clamp x=0 end, apply torque about +X at x=L
+** --------------------------------------------------------------
+*STEP
+*STATIC
+*BOUNDARY
+NFIX, 1, 6
+** Concentrated torque about global X (DOF 4) at free-end node
+*CLOAD
+9, 4, 2000.
+*NODE PRINT, NSET=NTIP
+U, UR
+*END STEP
+** PROBE 9

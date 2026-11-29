@@ -1,0 +1,58 @@
+** ===================================================================
+** Abaqus 2024 Input File
+** Plane-stress rectangular membrane under uniaxial tension
+** Units: mm, N, MPa (consistent)
+** Geometry: 50 mm (X) x 25 mm (Y), thickness 2 mm
+** Material: linear elastic, E = 210000 MPa, nu = 0.3
+** BC: left edge (x=0) fixed in X; node 1 also fixed in Y
+** Load: sigma = 50 MPa tension on right edge (x=50)
+**       Total force = 50 * 25 * 2 = 2500 N, consistent nodal forces
+**       (each corner node of the loaded edge carries half: 1250 N)
+** Expected result: U1 = sigma*L/E = 50*50/210000 = 1.1905e-02 mm
+** ===================================================================
+*HEADING
+Plane-stress membrane, uniform tension on right edge (mm-N-MPa)
+** -------------------------------------------------------------------
+** Nodes (single CPS4R element over the full 50 x 25 domain)
+*NODE, NSET=NALL
+1,  0.,  0., 0.
+2, 50.,  0., 0.
+3, 50., 25., 0.
+4,  0., 25., 0.
+** -------------------------------------------------------------------
+** Element
+*ELEMENT, TYPE=CPS4R, ELSET=MEMBRANE
+1, 1, 2, 3, 4
+** -------------------------------------------------------------------
+** Node sets
+*NSET, NSET=LEFT
+1, 4
+*NSET, NSET=RIGHT
+2, 3
+*NSET, NSET=PROBE
+2
+** -------------------------------------------------------------------
+** Material and section
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+*SOLID SECTION, ELSET=MEMBRANE, MATERIAL=STEEL
+2.0
+** -------------------------------------------------------------------
+*STEP, NAME=STATIC_TENSION
+*STATIC
+** Left edge restrained in X (DOF 1); node 1 also fixed in Y (DOF 2)
+** to remove all rigid-body modes (plane-stress nodes have DOF 1,2)
+*BOUNDARY
+LEFT, 1, 1, 0.
+1, 2, 2, 0.
+** Consistent nodal forces on loaded right edge, +X direction
+** (uniform traction on a linear element edge: half the total per node)
+*CLOAD
+2, 1, 1250.
+3, 1, 1250.
+** Displacement output at the measurement node
+*NODE PRINT, NSET=PROBE
+U,
+*END STEP
+** PROBE 2

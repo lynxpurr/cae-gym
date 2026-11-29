@@ -1,0 +1,36 @@
+*HEADING
+Corrected cantilever beam model - B31 elements, CLOAD node 4 = -1500.0
+**   Fixes applied (minimal changes vs. rejected deck):
+**   1) Element type: C3D8 -> B31 (element_type_mismatch)
+**   2) Concentrated load: node 2, -1000.0 -> node 4, -1500.0 (loads_total_mismatch)
+**   3) Boundary consolidated to a single constraint: node 1, DOF 1-6
+** ------------------------------------------------------------------
+*NODE, NSET=NALL
+1,    0.,    0.,    0.
+2,  100.,    0.,    0.
+3,  200.,    0.,    0.
+4,  300.,    0.,    0.
+*ELEMENT, TYPE=B31, ELSET=EBEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+*BEAM SECTION, ELSET=EBEAM, MATERIAL=STEEL, SECTION=RECT
+10., 10.
+0., 1., 0.
+** ------------------------------------------------------------------
+*STEP
+*STATIC
+*BOUNDARY
+1, 1, 6
+*CLOAD
+4, 2, -1500.
+*NODE PRINT, NSET=NALL
+U,
+*NODE FILE
+U,
+*EL FILE
+S, E
+*END STEP

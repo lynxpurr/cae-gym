@@ -1,0 +1,63 @@
+** CANTILEVER BEAM - STATIC BENDING TEST
+** UNITS: mm, N, MPa
+** L = 60 mm along X, cross-section 6 x 6 mm (RECT)
+** 10 B31 elements (11 nodes), spacing = 6 mm
+** Root at x=0 (node 1), loaded tip at x=60 (node 11)
+**
+*NODE, NSET=NALL
+1,  0., 0., 0.
+2,  6., 0., 0.
+3, 12., 0., 0.
+4, 18., 0., 0.
+5, 24., 0., 0.
+6, 30., 0., 0.
+7, 36., 0., 0.
+8, 42., 0., 0.
+9, 48., 0., 0.
+10, 54., 0., 0.
+11, 60., 0., 0.
+**
+*ELEMENT, TYPE=B31, ELSET=BEAMALL
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+**
+*NSET, NSET=TIP
+11,
+*NSET, NSET=ROOT
+1,
+**
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+*BEAM SECTION, ELSET=BEAMALL, MATERIAL=STEEL, SECTION=RECT
+6., 6.
+0., 1., 0.
+**
+** ---------------------------------------------------------------
+** STATIC STEP
+** ---------------------------------------------------------------
+*STEP
+*STATIC
+**
+** CLAMP ROOT: ALL 6 DOF FIXED (NO RIGID BODY MODES)
+*BOUNDARY
+1, 1, 6
+**
+** TIP LOAD: P = 50 N IN -Y DIRECTION
+*CLOAD
+11, 2, -50.
+**
+** OUTPUT: TRANSLATIONAL DISPLACEMENT AT LOADED TIP NODE
+*NODE PRINT, NSET=TIP
+U,
+*END STEP
+** PROBE 11

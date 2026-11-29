@@ -1,0 +1,67 @@
+*HEADING
+SIMPLY SUPPORTED BEAM - STATIC STRUCTURAL ANALYSIS
+** UNITS: MM, N, MPA (E IN MPA, FORCES IN N, LENGTHS IN MM)
+**
+** ------------------------------------------------------------------
+** GEOMETRY: L = 160 MM ALONG X, SQUARE SECTION 14 X 14 MM
+** MESH: 17 NODES / 16 B31 BEAM ELEMENTS (10 MM SPACING)
+** ------------------------------------------------------------------
+*NODE
+1,    0., 0., 0.
+2,   10., 0., 0.
+3,   20., 0., 0.
+4,   30., 0., 0.
+5,   40., 0., 0.
+6,   50., 0., 0.
+7,   60., 0., 0.
+8,   70., 0., 0.
+9,   80., 0., 0.
+10,  90., 0., 0.
+10,  90., 0., 0.
+**
+** ------------------------------------------------------------------
+** NODE SET FOR MEASUREMENT (LOADED NODE AT X = 40 MM)
+** ------------------------------------------------------------------
+*NSET, NSET=LOADED
+5
+**
+** ------------------------------------------------------------------
+** MATERIAL: LINEAR ELASTIC STEEL
+** ------------------------------------------------------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** ------------------------------------------------------------------
+** BEAM SECTION: RECTANGULAR 14 X 14, N1-DIRECTION = GLOBAL Y
+** ------------------------------------------------------------------
+*BEAM SECTION, ELSET=EBEAM, MATERIAL=STEEL, SECTION=RECT
+14., 14.
+0., 1., 0.
+**
+** ==================================================================
+** STEP 1: STATIC LOAD CASE
+** ==================================================================
+*STEP, NAME=STATIC_LOAD
+*STATIC
+**
+** SUPPORTS
+** PIN AT X=0 (NODE 1): ALL TRANSLATIONS FIXED.
+** DOF 4 (ROTATION ABOUT BEAM AXIS) ALSO FIXED TO REMOVE THE
+** TORSIONAL RIGID-BODY SPIN (B31 NODES LIE ON THE BEAM AXIS).
+** ROLLER AT X=160 (NODE 17): VERTICAL TRANSLATION FIXED.
+** TOGETHER THESE REMOVE ALL 6 RIGID-BODY MODES.
+*BOUNDARY
+1, 1, 3
+1, 4, 4
+17, 2, 2
+**
+** LOAD: P = 250 N DOWNWARD (-Y) AT X = 40 MM (NODE 5)
+*CLOAD
+5, 2, -250.
+**
+** PRINT DISPLACEMENTS (U) AT THE LOADED NODE TO THE .DAT FILE
+*NODE PRINT, NSET=LOADED, FREQUENCY=1
+U
+*END STEP
+** PROBE 5

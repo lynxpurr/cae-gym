@@ -1,0 +1,71 @@
+** ============================================================
+** PLANE-STRESS RECTANGULAR MEMBRANE - UNIFORM UNIAXIAL TENSION
+** UNITS: mm, N, MPa
+** GEOMETRY: 80 (X) x 40 (Y), THICKNESS 4
+** EXPECTED RESULT: ux = sigma*L/E = 80*80/210000 = 0.03048 mm
+** ============================================================
+*HEADING
+   PLANE STRESS MEMBRANE, CPS4R, TENSION ON RIGHT EDGE
+**
+** ---------------- NODE DEFINITIONS ----------------
+*NODE
+1,    0.,    0.,    0.
+2,   80.,    0.,    0.
+3,   80.,   40.,    0.
+4,    0.,   40.,    0.
+**
+** ---------------- ELEMENT DEFINITION ----------------
+*ELEMENT, TYPE=CPS4R, ELSET=PLATE
+1, 1, 2, 3, 4
+**
+** ---------------- NODE SETS ----------------
+*NSET, NSET=LEFTEDGE
+1, 4
+*NSET, NSET=RIGHTEDGE
+2, 3
+*NSET, NSET=PROBE
+2
+**
+** ---------------- MATERIAL ----------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** ---------------- SECTION (THICKNESS = 4 mm) ----------------
+*SOLID SECTION, ELSET=PLATE, MATERIAL=STEEL
+4.
+**
+** ============================================================
+** STATIC STEP
+** ============================================================
+*STEP
+*STATIC
+**
+** LEFT EDGE (x=0) FIXED IN X (NODES 1 AND 4);
+** NODE 1 ALSO FIXED IN Y TO REMOVE RIGID-BODY TRANSLATION.
+** X-FIX AT TWO NODES REMOVES X-TRANSLATION AND Z-ROTATION.
+*BOUNDARY
+1, 1, 1, 0.
+4, 1, 1, 0.
+1, 2, 2, 0.
+**
+** RIGHT-EDGE TRACTION sigma = 80 MPa OVER AREA 40 x 4 = 160 mm^2
+** TOTAL FORCE = 80 * 160 = 12800 N IN +X
+** CONSISTENT NODAL FORCES (EQUAL SPLIT OVER 2 EDGE NODES):
+** 12800 / 2 = 6400 N PER NODE IN +X
+*CLOAD
+2, 1, 6400.
+3, 1, 6400.
+**
+** ---------------- FIELD OUTPUT (DATABASE) ----------------
+*NODE FILE
+U
+*EL FILE
+S, E
+**
+** ---------------- PRINT DISPLACEMENT AT MEASUREMENT NODE ----------------
+*NODE PRINT, NSET=PROBE
+U,
+**
+*END STEP
+** PROBE 2

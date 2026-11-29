@@ -1,0 +1,56 @@
+{
+ "id": "b2-s03",
+ "units": "mm-N-MPa",
+ "analysis": "static",
+ "material": {
+  "name": "MAT",
+  "elastic_modulus": 210000.0,
+  "poisson_ratio": 0.3
+ },
+ "loads": [
+  {
+   "type": "cload",
+   "target": {
+    "node": 13
+   },
+   "dof": 2,
+   "magnitude": -90.0
+  }
+ ],
+ "boundaries": [
+  {
+   "target": {
+    "node": 1
+   },
+   "dofs": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "target": {
+    "node": 25
+   },
+   "dofs": [
+    2,
+    3
+   ]
+  }
+ ],
+ "mesh": {
+  "element_type": "B31",
+  "min_elements": 8,
+  "max_elements": 100000
+ },
+ "outputs": [
+  {
+   "field": "U2",
+   "node": 13,
+   "expect": -0.07198571428571428,
+   "tolerance_pct": 2.5
+  }
+ ]
+}

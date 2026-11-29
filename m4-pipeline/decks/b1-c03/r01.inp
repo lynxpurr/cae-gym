@@ -1,0 +1,69 @@
+** ===================================================================
+** CANTILEVER BEAM - STATIC STRUCTURAL ANALYSIS
+** UNITS: mm, N, MPa (consistent)
+** LENGTH L = 50 mm ALONG X (ROOT AT X=0), SECTION 8 mm x 8 mm
+** E = 210000 MPa, NU = 0.3, TIP LOAD P = 100 N IN -Y
+** ELEMENT TYPE: B31 (10 ELEMENTS ALONG LENGTH)
+** ===================================================================
+*HEADING
+CANTILEVER BEAM - TIP LOAD STATIC ANALYSIS
+**
+** ---------------------------- NODES ------------------------------
+*NODE, NSET=NALL
+1,    0.0, 0.0, 0.0
+2,    5.0, 0.0, 0.0
+3,   10.0, 0.0, 0.0
+4,   15.0, 0.0, 0.0
+5,   20.0, 0.0, 0.0
+6,   25.0, 0.0, 0.0
+7,   30.0, 0.0, 0.0
+8,   35.0, 0.0, 0.0
+9,   40.0, 0.0, 0.0
+10,  45.0, 0.0, 0.0
+11,  50.0, 0.0, 0.0
+**
+** -------------------------- ELEMENTS -----------------------------
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+**
+** ------------------------- NODE SETS -----------------------------
+*NSET, NSET=TIP
+11,
+**
+** ------------------------- MATERIAL ------------------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** ---------------------- BEAM SECTION -----------------------------
+** RECTANGULAR SECTION 8 mm (n1) x 8 mm (n2), n1 ALONG GLOBAL Z
+*BEAM SECTION, ELSET=BEAM, MATERIAL=STEEL, SECTION=RECT
+8., 8.
+0., 0., 1.
+**
+** --------------------------- STEP --------------------------------
+*STEP
+*STATIC
+**
+** CLAMP ROOT NODE (ALL 6 DOF FIXED - NO RIGID BODY MODES)
+*BOUNDARY
+1, ENCASTRE
+**
+** TIP LOAD: 100 N IN NEGATIVE Y DIRECTION (DOF 2)
+*CLOAD
+11, 2, -100.
+**
+** OUTPUT REQUEST: TRANSLATIONAL DISPLACEMENT AT TIP NODE
+*NODE PRINT, NSET=TIP
+U,
+*END STEP
+** PROBE 11

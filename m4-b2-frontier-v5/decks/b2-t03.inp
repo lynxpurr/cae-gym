@@ -1,0 +1,79 @@
+** =====================================================================
+** TORSION SHAFT - STATIC STRUCTURAL ANALYSIS
+** Units: mm, N, MPa (consistent: E in MPa, torque in N.mm)
+** Geometry: L = 80 mm along X, fixed at x=0, free end at x=80
+**           solid circular section, diameter d = 12 mm (radius 6 mm)
+** Material: linear elastic, E = 210000 MPa, nu = 0.3
+** Load: concentrated torque +1500 N.mm about X (CLOAD on DOF 4)
+** Mesh: 8 x B31 beam elements (9 nodes)
+** =====================================================================
+*HEADING
+TORSION SHAFT - B31 BEAM, STATIC, MM-N-MPA
+**
+** ---------------------------------------------------------------
+** NODE DEFINITIONS (spaced 10 mm along X)
+** ---------------------------------------------------------------
+*NODE
+1,    0.,   0.,   0.
+2,   10.,   0.,   0.
+3,   20.,   0.,   0.
+4,   30.,   0.,   0.
+5,   40.,   0.,   0.
+6,   50.,   0.,   0.
+7,   60.,   0.,   0.
+8,   70.,   0.,   0.
+9,   80.,   0.,   0.
+**
+** ---------------------------------------------------------------
+** NODE SET FOR MEASUREMENT (loaded end, x = L)
+** ---------------------------------------------------------------
+*NSET, NSET=TIP
+9,
+**
+** ---------------------------------------------------------------
+** ELEMENTS: 2-NODE TIMOSHENKO BEAMS (B31)
+** ---------------------------------------------------------------
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+**
+** ---------------------------------------------------------------
+** MATERIAL: LINEAR ELASTIC STEEL
+** ---------------------------------------------------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** ---------------------------------------------------------------
+** BEAM SECTION: SOLID CIRCULAR, RADIUS = 6.0 mm
+** n1 orientation vector along global Y (beam axis along X)
+** ---------------------------------------------------------------
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=STEEL, SECTION=CIRC
+6.
+0., 1., 0.
+**
+** ---------------------------------------------------------------
+** STATIC STEP: CLAMP + APPLY TORQUE + PRINT OUTPUT
+** ---------------------------------------------------------------
+*STEP
+*STATIC
+**
+** Fully clamp the end at x = 0 (all 6 DOF) -> no rigid-body modes
+*BOUNDARY
+1, 1, 6, 0.
+**
+** Concentrated torque about +X at free end node (DOF 4 = UR1)
+*CLOAD
+9, 4, 1500.
+**
+** Print displacement/rotation output for the measurement node
+*NODE PRINT, NSET=TIP, FREQUENCY=1
+U, UR
+*END STEP
+** PROBE 9

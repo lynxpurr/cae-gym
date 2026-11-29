@@ -1,0 +1,60 @@
+{
+ "host": "host-b",
+ "date": "2026-10-05",
+ "version": {
+  "abaqus": "2024",
+  "sequence": "2023_09_21-20.55.25 RELr426 190762",
+  "install_root": "<abaqus install dir> (win_b64)",
+  "commands": "<abaqus command dir>\\abaqus.bat (Windows PATH)",
+  "kernel_python": "3.10.5 (MSC v.1934 64 bit AMD64, Aug 12 2023)",
+  "license": "FlexNet 本机许可 (license_server_type=FLEXNET)"
+ },
+ "headless": {
+  "method": "WSL bash -> cmd.exe /c \"abaqus ...\" interop (工作目录经 /mnt/<盘> 映射)",
+  "path_resolution": "cmd.exe 继承 Windows PATH; where abaqus 解析到 Commands 目录下的 abaqus.bat (abaqus_agent shutil.which 的等效物)",
+  "encoding": "输出 ASCII 为主 + CRLF; WSL 侧 tr -d '\\r'; Python 侧 GBK errors=replace 兜底(本批未触发非 ASCII)",
+  "stdin": "</dev/null (=DEVNULL) 喂入, 6 次调用零挂起",
+  "timeout_kill": "未触发; 预案: 记录 interop 起的 Windows PID -> taskkill /F /T /PID 杀整树(含 .bat->launcher->solver 链)",
+  "lck_cleanup": "6 作业后 0 残留; 清理法=确认无 solver 进程存活后直接删 .lck",
+  "exit_codes_trusted": false,
+  "truth_chain": "verified: .sta 'THE ANALYSIS HAS COMPLETED SUCCESSFULLY' + .dat NODE 数据行(坑:'THE FOLLOWING TABLE...' 说明行会打断 naive 表格状态机,须按行首节点号宽松匹配)"
+ },
+ "cases": {
+  "s1_cantilever": {
+   "u2_tip": -0.19182073,
+   "analytic": -0.190476,
+   "shear_corrected": -0.19196,
+   "rel_err_pct": 0.71,
+   "tol_pct": 3,
+   "pass": true,
+   "dc_wall_s": 22.24,
+   "solve_wall_s": 21.67
+  },
+  "s2_tension": {
+   "u1": 0.0047619048,
+   "u2": -0.0014285714,
+   "analytic_u1": 0.0047619,
+   "rel_err_pct": 0.0001,
+   "tol_pct": 1,
+   "pass": true,
+   "dc_wall_s": 19.70,
+   "solve_wall_s": 19.76
+  },
+  "s3_ssbeam": {
+   "u2_mid": -0.012261905,
+   "analytic": -0.011905,
+   "shear_corrected": -0.012276,
+   "rel_err_pct": 3.0,
+   "tol_pct": 5,
+   "pass": true,
+   "dc_wall_s": 21.69,
+   "solve_wall_s": 19.68
+  }
+ },
+ "notes": [
+  "三题全过; 与 host-a 值 6-7 位有效数字一致(S2 0.0001-0.002%; S1/S3 相对解析 +0.71%/+3.00% vs host-a +0.69%/+3.0%)——跨机 BLAS 漂移在本问题集未出现",
+  "Sequence 与 host-a Linux 构建同号(RELr426 190762); 内核 Python 同 3.10.5",
+  "墙钟 ~20s/次调用(dc/solve 各一)vs host-a ~3s: Windows .bat->launcher 启动链+interop 固定开销主导; 单题全链 ~42s vs host-a ~6.5s, M5 排产 host-b 吞吐按 ~1/6.5 计(或以并发摊薄)",
+  "license 与 host-a 对称: FlexNet 本机"
+ ]
+}

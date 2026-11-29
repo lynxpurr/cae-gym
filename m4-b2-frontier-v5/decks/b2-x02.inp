@@ -1,0 +1,59 @@
+** ------------------------------------------------------------------
+** Plane-stress membrane under uniaxial tension (units: mm, N, MPa)
+** Geometry : 80 (X) x 40 (Y) mm, thickness 4 mm
+** Material : linear elastic, E = 210000 MPa, nu = 0.3
+** BC       : left edge (x=0) restrained in X; node 1 also fixed in Y
+** Load     : sigma = 80 MPa on right edge (x=80)
+**            total force = 80 * 40 * 4 = 12800 N split as consistent
+**            nodal forces over right-edge nodes 5, 10, 15
+** Mesh     : 8 CPS4R plane-stress elements (4 x 2 grid)
+** ------------------------------------------------------------------
+*HEADING
+Plane-stress membrane, uniform tension on right edge
+*NODE
+1,  0.,  0.
+2, 20.,  0.
+3, 40.,  0.
+4, 60.,  0.
+5, 80.,  0.
+6,  0., 20.
+7, 20., 20.
+8, 40., 20.
+9, 60., 20.
+10, 80., 20.
+11,  0., 40.
+12, 20., 40.
+13, 40., 40.
+14, 60., 40.
+15, 80., 40.
+*ELEMENT, TYPE=CPS4R, ELSET=PLATE
+1, 1, 2, 7, 6
+2, 2, 3, 8, 7
+3, 3, 4, 9, 8
+4, 4, 5, 10, 9
+5, 6, 7, 12, 11
+6, 7, 8, 13, 12
+7, 8, 9, 14, 13
+8, 9, 10, 15, 14
+*NSET, NSET=LEFTEDGE
+1, 6, 11
+*NSET, NSET=PROBE
+10
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+*SOLID SECTION, ELSET=PLATE, MATERIAL=STEEL
+4.
+*STEP
+*STATIC
+*BOUNDARY
+LEFTEDGE, 1, 1
+1, 2, 2
+*CLOAD
+5, 1, 3200.
+10, 1, 6400.
+15, 1, 3200.
+*NODE PRINT, NSET=PROBE
+U,
+*END STEP
+** PROBE 10

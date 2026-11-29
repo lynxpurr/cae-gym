@@ -1,0 +1,36 @@
+** ------------------------------------------------------------
+** CORRECTED DECK: *CLOAD moved from node 2 (x=375, interior)
+** to node 4 (x=1000, free tip) to match spec {4: -1500.0}.
+** Geometry, mesh density, material, node/element numbering
+** and boundary conditions are unchanged.
+** ------------------------------------------------------------
+*HEADING
+Cantilever beam L=1000, vertical tip load P = -1500 at node 4
+*NODE
+1,      0., 0., 0.
+2,    375., 0., 0.
+3,    750., 0., 0.
+4,   1000., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+*NSET, NSET=ROOT
+1,
+*NSET, NSET=TIP
+4,
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+*BEAM SECTION, ELSET=BEAM, MATERIAL=STEEL, SECTION=RECT
+10., 100.
+0., 0., 1.
+*BOUNDARY
+ROOT, ENCASTRE
+*STEP
+*STATIC
+*CLOAD
+4, 2, -1500.
+*NODE PRINT, NSET=TIP
+U,
+*END STEP

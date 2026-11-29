@@ -1,0 +1,69 @@
+** Simply supported beam - static bending (units: mm, N, MPa)
+** L = 100 mm along X, square section 12 x 12 mm
+** E = 70000 MPa, nu = 0.33, P = 100 N in -Y at x = 50 mm (node 11)
+** Pin at x=0 (u1=u2=u3=0, + u4 to remove torsional rigid-body mode)
+** Roller at x=100 (u2=0, + u3 to remove out-of-plane rigid-body mode)
+** 20 B31 elements (>= 12 required)
+*HEADING
+Simply supported B31 beam with midspan point load
+*NODE, NSET=NALL
+1,  0., 0., 0.
+2,  5., 0., 0.
+3, 10., 0., 0.
+4, 15., 0., 0.
+5, 20., 0., 0.
+6, 25., 0., 0.
+7, 30., 0., 0.
+8, 35., 0., 0.
+9, 40., 0., 0.
+10, 45., 0., 0.
+11, 50., 0., 0.
+12, 55., 0., 0.
+13, 60., 0., 0.
+14, 65., 0., 0.
+15, 70., 0., 0.
+16, 75., 0., 0.
+17, 80., 0., 0.
+18, 85., 0., 0.
+19, 90., 0., 0.
+20, 95., 0., 0.
+21, 100., 0., 0.
+*NSET, NSET=NLOAD
+11,
+*ELEMENT, TYPE=B31, ELSET=EBEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+11, 11, 12
+12, 12, 13
+13, 13, 14
+14, 14, 15
+15, 15, 16
+16, 16, 17
+17, 17, 18
+18, 18, 19
+19, 19, 20
+20, 20, 21
+*BEAM SECTION, ELSET=EBEAM, MATERIAL=AL, SECTION=RECT
+12., 12.
+*MATERIAL, NAME=AL
+*ELASTIC
+70000., 0.33
+*STEP
+*STATIC
+*BOUNDARY
+1, 1, 4
+21, 2, 3
+*CLOAD
+11, 2, -100.
+*NODE PRINT, NSET=NLOAD
+U,
+*END STEP
+** PROBE 11

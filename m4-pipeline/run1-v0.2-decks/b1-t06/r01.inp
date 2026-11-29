@@ -1,0 +1,61 @@
+*HEADING
+Torsion shaft - static structural analysis - B31 beam elements
+** Units: mm, N, MPa (consistent)
+** Geometry: L = 200 mm along X, solid circular section d = 20 mm
+** Root (x=0) fully clamped; tip (x=L) torque about +X via DOF 4
+**
+** ----------------------------------------------------------------
+** Nodes: 9 nodes, spacing 25 mm
+*NODE
+1,    0., 0., 0.
+2,   25., 0., 0.
+3,   50., 0., 0.
+4,   75., 0., 0.
+5,  100., 0., 0.
+6,  125., 0., 0.
+7,  150., 0., 0.
+8,  175., 0., 0.
+9,  200., 0., 0.
+**
+** Node sets: fixed root and loaded/measurement tip
+*NSET, NSET=FIXED
+1,
+*NSET, NSET=TIP
+9,
+**
+** Elements: 8 B31 beam elements along the shaft axis
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+**
+** Material: linear elastic steel
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** Beam section: solid circular, diameter 20 mm
+** Second data line = approximate n1 direction of cross-section
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=STEEL, SECTION=CIRC
+20.
+0., 1., 0.
+**
+** ----------------------------------------------------------------
+*STEP
+*STATIC
+** Fully clamp root node (DOF 1-6) -> no unconstrained rigid-body modes
+*BOUNDARY
+FIXED, 1, 6
+** Concentrated torque about global X applied to tip node (DOF 4 = UR1)
+*CLOAD
+TIP, 4, 10000.
+** Print displacement/rotation components (U, UR) at measurement node
+*NODE PRINT, NSET=TIP
+U,
+*END STEP
+** PROBE 9

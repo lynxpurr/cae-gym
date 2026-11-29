@@ -1,0 +1,65 @@
+** ------------------------------------------------------------------
+** TORSION SHAFT - STATIC STRUCTURAL ANALYSIS
+** Units: mm, N, MPa (torque in N.mm)
+** Geometry: L = 100 mm along X, solid circular section d = 10 mm
+** Material: linear elastic, E = 210000 MPa, nu = 0.3
+** BC: node at x=0 fully clamped (DOF 1-6)
+** Load: concentrated torque +1000 N.mm about X on free-end node (DOF 4)
+** ------------------------------------------------------------------
+*HEADING
+TORSION SHAFT - B31 BEAM ELEMENTS, CLAMPED-FREE, END TORQUE
+**
+** Nodes along the beam axis (11 nodes, 10 elements, spacing 10 mm)
+*NODE
+1,    0., 0., 0.
+2,   10., 0., 0.
+3,   20., 0., 0.
+4,   30., 0., 0.
+5,   40., 0., 0.
+6,   50., 0., 0.
+7,   60., 0., 0.
+8,   70., 0., 0.
+9,   80., 0., 0.
+10,  90., 0., 0.
+11, 100., 0., 0.
+**
+** 2-node Timoshenko beam elements (B31)
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+**
+** Material definition
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** Circular beam section, radius = 5 mm; n1 orientation along +Y
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=STEEL, SECTION=CIRC
+5.,
+0., 1., 0.
+**
+** Node set for measurement (loaded end)
+*NSET, NSET=TIP
+11,
+**
+*STEP
+*STATIC
+** Fully clamp the end at x = 0 (all 6 DOF -> no rigid-body modes)
+*BOUNDARY
+1, 1, 6, 0.
+** Concentrated torque about global X on free-end node (rotation DOF 4)
+*CLOAD
+11, 4, 1000.
+** Print displacements/rotations (incl. UR1) at the loaded node
+*NODE PRINT, NSET=TIP, FREQUENCY=1
+U,
+*END STEP
+** PROBE 11

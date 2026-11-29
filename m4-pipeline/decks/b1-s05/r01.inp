@@ -1,0 +1,72 @@
+*HEADING
+SIMPLY SUPPORTED BEAM - STATIC BENDING (UNITS: MM, N, MPA)
+** L = 200 MM, SECTION 12 X 12 MM, E = 210000 MPA, NU = 0.3
+** P = 200 N IN -Y AT X = 100 MM (NODE 11)
+*NODE
+      1,    0.,    0.,    0.
+      2,   10.,    0.,    0.
+      3,   20.,    0.,    0.
+      4,   30.,    0.,    0.
+      5,   40.,    0.,    0.
+      6,   50.,    0.,    0.
+      7,   60.,    0.,    0.
+      8,   70.,    0.,    0.
+      9,   80.,    0.,    0.
+     10,   90.,    0.,    0.
+     11,  100.,    0.,    0.
+     12,  110.,    0.,    0.
+     13,  120.,    0.,    0.
+     14,  130.,    0.,    0.
+     15,  140.,    0.,    0.
+     16,  150.,    0.,    0.
+     17,  160.,    0.,    0.
+     18,  170.,    0.,    0.
+     19,  180.,    0.,    0.
+     20,  190.,    0.,    0.
+     21,  200.,    0.,    0.
+*ELEMENT, TYPE=B31, ELSET=EBEAM
+ 1,  1,  2
+ 2,  2,  3
+ 3,  3,  4
+ 4,  4,  5
+ 5,  5,  6
+ 6,  6,  7
+ 7,  7,  8
+ 8,  8,  9
+ 9,  9, 10
+10, 10, 11
+11, 11, 12
+12, 12, 13
+13, 13, 14
+14, 14, 15
+15, 15, 16
+16, 16, 17
+17, 17, 18
+18, 18, 19
+19, 19, 20
+20, 20, 21
+*NSET, NSET=NLOAD
+11,
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+*BEAM SECTION, ELSET=EBEAM, MATERIAL=STEEL, SECTION=RECT
+12., 12.
+0., 0., 1.
+*STEP
+*STATIC
+** PIN AT X=0: TRANSLATIONS FIXED
+** DOF 4,5 AT NODE 1 REMOVE TORSIONAL AND OUT-OF-PLANE RIGID-BODY MODES
+** (DO NOT AFFECT IN-PLANE BENDING RESPONSE)
+*BOUNDARY
+1, 1, 3
+1, 4, 5
+** ROLLER AT X=L: VERTICAL TRANSLATION FIXED
+21, 2, 2
+** CONCENTRATED LOAD AT MIDSPAN, -Y
+*CLOAD
+11, 2, -200.
+*NODE PRINT, NSET=NLOAD
+U,
+*END STEP
+** PROBE 11

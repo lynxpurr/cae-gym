@@ -1,0 +1,70 @@
+*HEADING
+Cantilever beam - static tip load - B31 elements - units: mm, N, MPa
+**
+** Geometry: L = 150 mm along X, 6x6 mm square section
+** Material: E = 70000 MPa, nu = 0.33
+** BC: node 1 (x=0) fully clamped (DOF 1-6)
+** Load: P = 180 N in -Y at tip node 11 (x=L)
+**
+** ------------------------------------------------------------------
+** NODE DEFINITIONS (11 nodes, spacing 15 mm)
+*NODE
+1,    0.,   0.,   0.
+2,   15.,   0.,   0.
+3,   30.,   0.,   0.
+4,   45.,   0.,   0.
+5,   60.,   0.,   0.
+6,   75.,   0.,   0.
+7,   90.,   0.,   0.
+8,  105.,   0.,   0.
+9,  120.,   0.,   0.
+10, 135.,   0.,   0.
+11, 150.,   0.,   0.
+**
+** NODE SETS
+*NSET, NSET=ROOT
+1,
+*NSET, NSET=TIP
+11,
+**
+** ELEMENTS: 10 B31 beam elements
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+**
+** MATERIAL
+*MATERIAL, NAME=ALUM
+*ELASTIC
+70000., 0.33
+**
+** BEAM SECTION (RECT: dimensions in n1 and n2 directions)
+*BEAM SECTION, ELSET=BEAM, MATERIAL=ALUM, SECTION=RECT
+6., 6.
+0., 0., 1.
+**
+** ------------------------------------------------------------------
+** ANALYSIS STEP
+*STEP
+*STATIC
+**
+** Fully clamped root (all 6 DOF) - removes all rigid-body modes
+*BOUNDARY
+ROOT, 1, 6
+**
+** Concentrated tip load, -Y direction (DOF 2)
+*CLOAD
+11, 2, -180.
+**
+** Output request at the loaded tip node
+*NODE PRINT, NSET=TIP
+U,
+*END STEP
+** PROBE 11

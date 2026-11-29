@@ -1,0 +1,62 @@
+** ===================================================================
+** Plane-stress rectangular membrane under uniform uniaxial tension
+** Units: mm, N, MPa (stresses in MPa, forces in N)
+** Geometry: 100 mm (X) x 50 mm (Y), thickness 3 mm
+** Material: linear elastic, E = 70000 MPa, nu = 0.33
+** Element: CPS4R (4-node plane stress, reduced integration)
+** ===================================================================
+*HEADING
+Plane stress membrane 100 x 50 x 3 mm, tension 40 MPa on right edge
+**
+** ------------------------- NODES -------------------------
+*NODE, NSET=NALL
+1,    0.0,    0.0
+2,  100.0,    0.0
+3,  100.0,   50.0
+4,    0.0,   50.0
+**
+** ------------------------ ELEMENTS ------------------------
+*ELEMENT, TYPE=CPS4R, ELSET=MEMBRANE
+1, 1, 2, 3, 4
+**
+** ------------------------ NODE SETS -----------------------
+*NSET, NSET=LEFT
+1, 4
+*NSET, NSET=RIGHT
+2, 3
+*NSET, NSET=PROBE
+2
+**
+** ------------------------ MATERIAL ------------------------
+*MATERIAL, NAME=ALUM
+*ELASTIC
+70000.0, 0.33
+**
+** ------------------------ SECTION -------------------------
+*SOLID SECTION, ELSET=MEMBRANE, MATERIAL=ALUM
+3.0
+**
+** ===================================================================
+** STEP: static tension
+** ===================================================================
+*STEP
+*STATIC
+**
+** Left edge (x=0) restrained in X (nodes 1 and 4);
+** node 1 also fixed in Y -> no unconstrained rigid-body modes.
+*BOUNDARY
+LEFT, 1, 1, 0.0
+1, 2, 2, 0.0
+**
+** Consistent nodal forces for uniform traction on right edge:
+** total = 40 MPa * 50 mm * 3 mm = 6000 N, split equally
+** between the two corner nodes of the loaded edge (3000 N each).
+*CLOAD
+2, 1, 3000.0
+3, 1, 3000.0
+**
+** Displacement output at loaded right-edge measurement node
+*NODE PRINT, NSET=PROBE
+U,
+*END STEP
+** PROBE 2

@@ -1,0 +1,43 @@
+*HEADING
+Plane-stress rectangular membrane under uniaxial tension (units: mm, N, MPa)
+** Domain: 100 (X) x 50 (Y), thickness 3 mm
+** E = 70000 MPa, nu = 0.33
+** Applied tensile traction sigma = 40 MPa on right edge (x = 100)
+** Total force = 40 * 50 * 3 = 6000 N, split over right-edge nodes (3000 N each)
+**
+*NODE
+1,    0.0,    0.0
+2,  100.0,    0.0
+3,  100.0,   50.0
+4,    0.0,   50.0
+**
+*ELEMENT, TYPE=CPS4R, ELSET=MEMBRANE
+1, 1, 2, 3, 4
+**
+*SOLID SECTION, ELSET=MEMBRANE, MATERIAL=ALUMINUM
+3.0
+**
+*MATERIAL, NAME=ALUMINUM
+*ELASTIC
+70000.0, 0.33
+**
+*NSET, NSET=MEASNODE
+2,
+**
+*STEP
+*STATIC
+**
+** Left edge (x = 0) restrained in X; node 1 also fixed in Y (prevents rigid-body motion)
+*BOUNDARY
+1, 1, 2
+4, 1, 1
+**
+** Consistent nodal forces on right edge (x = 100), +X direction
+*CLOAD
+2, 1, 3000.0
+3, 1, 3000.0
+**
+*NODE PRINT, NSET=MEASNODE, FREQUENCY=1
+U,
+*END STEP
+** PROBE 2

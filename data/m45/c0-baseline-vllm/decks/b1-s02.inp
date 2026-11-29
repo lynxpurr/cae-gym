@@ -1,0 +1,38 @@
+*NODE
+1, 0.0, 0.0, 0.0
+2, 15.0, 0.0, 0.0
+3, 30.0, 0.0, 0.0
+4, 45.0, 0.0, 0.0
+5, 60.0, 0.0, 0.0
+6, 75.0, 0.0, 0.0
+7, 90.0, 0.0, 0.0
+8, 105.0, 0.0, 0.0
+9, 120.0, 0.0, 0.0
+10, 135.0, 0.0, 0.0
+11, 150.0, 0.0, 0.0
+
+*ELEMENT, TYPE=B31
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+
+*STEP, NAME=STATIC, NLOAD=1
+*STATIC
+*BOUNDARY
+1, 1, 1, 1, 1, 1, 1  ! Pin support: fix all translations at x=0
+11, 2, 1  ! Roller at x=L: fix vertical translation (DOF 2)
+
+*LOAD, TYPE=FORCE, NAME=LOAD1
+6, 0.0, -150.0, 0.0  ! Concentrated force of 150 N downward at x=75 mm (node 6)
+
+*NODAL OUTPUT, U
+6
+
+** PROBE 6

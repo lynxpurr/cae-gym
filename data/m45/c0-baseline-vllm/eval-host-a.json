@@ -1,0 +1,382 @@
+{
+ "run_id": "c0-baseline-vllm",
+ "model": "Qwen3-4B-Instruct-2507",
+ "machine": "host-a",
+ "total": 23,
+ "r0_passed": 0,
+ "dc_passed": 0,
+ "solve_passed": 0,
+ "by_split": {
+  "train": {
+   "pass": 0,
+   "total": 20
+  },
+  "heldout": {
+   "pass": 0,
+   "total": 3
+  }
+ },
+ "results": [
+  {
+   "id": "b1-c01",
+   "family": "cantilever_b31",
+   "split": "train",
+   "stage": "r0",
+   "r0_passed": false,
+   "r0_violations": [
+    "[deck_parse_anomaly] *STEP/*END STEP 不闭合: 1 vs 0",
+    "[loads_total_mismatch] spec={2: -100.0} deck={}",
+    "[material_value_mismatch] spec E=210000 nu=0.3; deck 材料=[]"
+   ],
+   "advisory": [
+    "约束模式与参考不同（deck=[[1], [1]] spec=[[1, 2, 3, 4, 5, 6]]）——等价性由 R2 精度仲裁"
+   ],
+   "ok": false
+  },
+  {
+   "id": "b1-c02",
+   "family": "cantilever_b31",
+   "split": "heldout",
+   "stage": "r0",
+   "r0_passed": false,
+   "r0_violations": [
+    "[deck_parse_anomaly] *STEP/*END STEP 不闭合: 1 vs 0",
+    "[loads_total_mismatch] spec={2: -200.0} deck={}",
+    "[material_value_mismatch] spec E=210000 nu=0.3; deck 材料=[]"
+   ],
+   "advisory": [
+    "约束模式与参考不同（deck=[[1], [1]] spec=[[1, 2, 3, 4, 5, 6]]）——等价性由 R2 精度仲裁"
+   ],
+   "ok": false
+  },
+  {
+   "id": "b1-c03",
+   "family": "cantilever_b31",
+   "split": "train",
+   "stage": "r0",
+   "r0_passed": false,
+   "r0_violations": [
+    "[deck_parse_anomaly] *STEP/*END STEP 不闭合: 1 vs 0",
+    "[loads_total_mismatch] spec={2: -100.0} deck={}"
+   ],
+   "advisory": [
+    "约束模式与参考不同（deck=[[1]] spec=[[1, 2, 3, 4, 5, 6]]）——等价性由 R2 精度仲裁"
+   ],
+   "ok": false
+  },
+  {
+   "id": "b1-c04",
+   "family": "cantilever_b31",
+   "split": "train",
+   "stage": "r0",
+   "r0_passed": false,
+   "r0_violations": [
+    "[deck_parse_anomaly] *STEP/*END STEP 不闭合: 1 vs 0",
+    "[loads_total_mismatch] spec={2: -200.0} deck={}",
+    "[material_value_mismatch] spec E=210000 nu=0.3; deck 材料=[]"
+   ],
+   "advisory": [
+    "约束模式与参考不同（deck=[[1]] spec=[[1, 2, 3, 4, 5, 6]]）——等价性由 R2 精度仲裁"
+   ],
+   "ok": false
+  },
+  {
+   "id": "b1-c05",
+   "family": "cantilever_b31",
+   "split": "train",
+   "stage": "r0",
+   "r0_passed": false,
+   "r0_violations": [
+    "[deck_parse_anomaly] *STEP/*END STEP 不闭合: 1 vs 0",
+    "[loads_total_mismatch] spec={2: -50.0} deck={}",
+    "[boundary_overconstraint] deck 约束了规格外自由度 [7, 8, 9, 10, 11]（spec 并集 [1, 2, 3, 4, 5, 6]）"
+   ],
+   "advisory": [
+    "约束模式与参考不同（deck=[[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]] spec=[[1, 2, 3, 4, 5, 6]]）——等价性由 R2 精度仲裁"
+   ],
+   "ok": false
+  },
+  {
+   "id": "b1-c06",
+   "family": "cantilever_b31",
+   "split": "train",
+   "stage": "r0",
+   "r0_passed": false,
+   "r0_violations": [
+    "[deck_parse_anomaly] *STEP/*END STEP 不闭合: 1 vs 0",
+    "[loads_total_mismatch] spec={2: -150.0} deck={}"
+   ],
+   "advisory": [],
+   "ok": false
+  },
+  {
+   "id": "b1-c07",
+   "family": "cantilever_b31",
+   "split": "train",
+   "stage": "r0",
+   "r0_passed": false,
+   "r0_violations": [
+    "[deck_parse_anomaly] *STEP/*END STEP 不闭合: 1 vs 0",
+    "[loads_total_mismatch] spec={3: 100.0} deck={}"
+   ],
+   "advisory": [
+    "约束模式与参考不同（deck=[[1]] spec=[[1, 2, 3, 4, 5, 6]]）——等价性由 R2 精度仲裁"
+   ],
+   "ok": false
+  },
+  {
+   "id": "b1-c08",
+   "family": "cantilever_b31",
+   "split": "train",
+   "stage": "r0",
+   "r0_passed": false,
+   "r0_violations": [
+    "[deck_parse_anomaly] *STEP/*END STEP 不闭合: 1 vs 0",
+    "[loads_total_mismatch] spec={2: -100.0} deck={}",
+    "[material_value_mismatch] spec E=210000 nu=0.3; deck 材料=[]"
+   ],
+   "advisory": [
+    "约束模式与参考不同（deck=[[1], [1]] spec=[[1, 2, 3, 4, 5, 6]]）——等价性由 R2 精度仲裁"
+   ],
+   "ok": false
+  },
+  {
+   "id": "b1-s01",
+   "family": "ssbeam_b31",
+   "split": "train",
+   "stage": "r0",
+   "r0_passed": false,
+   "r0_violations": [
+    "[deck_parse_anomaly] *STEP/*END STEP 不闭合: 1 vs 0",
+    "[loads_total_mismatch] spec={2: -100.0} deck={}",
+    "[material_value_mismatch] spec E=210000 nu=0.3; deck 材料=[]"
+   ],
+   "advisory": [
+    "约束模式与参考不同（deck=[[], [1, 2]] spec=[[1, 2, 3, 4, 5], [2, 3]]）——等价性由 R2 精度仲裁"
+   ],
+   "ok": false
+  },
+  {
+   "id": "b1-s02",
+   "family": "ssbeam_b31",
+   "split": "heldout",
+   "stage": "r0",
+   "r0_passed": false,
+   "r0_violations": [
+    "[deck_parse_anomaly] *STEP/*END STEP 不闭合: 1 vs 0",
+    "[loads_total_mismatch] spec={2: -150.0} deck={}",
+    "[material_value_mismatch] spec E=210000 nu=0.3; deck 材料=[]"
+   ],
+   "advisory": [
+    "约束模式与参考不同（deck=[[1], [2]] spec=[[1, 2, 3, 4, 5], [2, 3]]）——等价性由 R2 精度仲裁"
+   ],
+   "ok": false
+  },
+  {
+   "id": "b1-s03",
+   "family": "ssbeam_b31",
+   "split": "train",
+   "stage": "r0",
+   "r0_passed": false,
+   "r0_violations": [
+    "[deck_parse_anomaly] *STEP/*END STEP 不闭合: 1 vs 0",
+    "[loads_total_mismatch] spec={2: -100.0} deck={}",
+    "[material_value_mismatch] spec E=70000 nu=0.33; deck 材料=[]"
+   ],
+   "advisory": [
+    "约束模式与参考不同（deck=[[], [1, 2]] spec=[[1, 2, 3, 4, 5], [2, 3]]）——等价性由 R2 精度仲裁"
+   ],
+   "ok": false
+  },
+  {
+   "id": "b1-s04",
+   "family": "ssbeam_b31",
+   "split": "train",
+   "stage": "r0",
+   "r0_passed": false,
+   "r0_violations": [
+    "[deck_parse_anomaly] *STEP/*END STEP 不闭合: 1 vs 0",
+    "[loads_total_mismatch] spec={2: -100.0} deck={}"
+   ],
+   "advisory": [
+    "约束模式与参考不同（deck=[[1], [2]] spec=[[1, 2, 3, 4, 5], [2, 3]]）——等价性由 R2 精度仲裁"
+   ],
+   "ok": false
+  },
+  {
+   "id": "b1-s05",
+   "family": "ssbeam_b31",
+   "split": "train",
+   "stage": "r0",
+   "r0_passed": false,
+   "r0_violations": [
+    "[deck_parse_anomaly] *STEP/*END STEP 不闭合: 1 vs 0",
+    "[loads_total_mismatch] spec={2: -200.0} deck={}"
+   ],
+   "advisory": [
+    "约束模式与参考不同（deck=[[], [1]] spec=[[1, 2, 3, 4, 5], [2, 3]]）——等价性由 R2 精度仲裁"
+   ],
+   "ok": false
+  },
+  {
+   "id": "b1-s06",
+   "family": "ssbeam_b31",
+   "split": "train",
+   "stage": "r0",
+   "r0_passed": false,
+   "r0_violations": [
+    "[deck_parse_anomaly] *STEP/*END STEP 不闭合: 1 vs 0",
+    "[loads_total_mismatch] spec={2: -80.0} deck={}"
+   ],
+   "advisory": [
+    "约束模式与参考不同（deck=[[1], [2]] spec=[[1, 2, 3, 4, 5], [2, 3]]）——等价性由 R2 精度仲裁"
+   ],
+   "ok": false
+  },
+  {
+   "id": "b1-t01",
+   "family": "torsion_shaft_b31",
+   "split": "train",
+   "stage": "r0",
+   "r0_passed": false,
+   "r0_violations": [
+    "[deck_parse_anomaly] *STEP/*END STEP 不闭合: 1 vs 0",
+    "[boundary_overconstraint] deck 约束了规格外自由度 [7, 8, 9, 10, 11]（spec 并集 [1, 2, 3, 4, 5, 6]）",
+    "[material_value_mismatch] spec E=210000 nu=0.3; deck 材料=[]"
+   ],
+   "advisory": [
+    "约束模式与参考不同（deck=[[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]] spec=[[1, 2, 3, 4, 5, 6]]）——等价性由 R2 精度仲裁"
+   ],
+   "ok": false
+  },
+  {
+   "id": "b1-t02",
+   "family": "torsion_shaft_b31",
+   "split": "train",
+   "stage": "r0",
+   "r0_passed": false,
+   "r0_violations": [
+    "[deck_parse_anomaly] *STEP/*END STEP 不闭合: 1 vs 0",
+    "[boundary_overconstraint] deck 约束了规格外自由度 [7, 8, 9, 10, 11]（spec 并集 [1, 2, 3, 4, 5, 6]）",
+    "[material_value_mismatch] spec E=210000 nu=0.3; deck 材料=[]"
+   ],
+   "advisory": [
+    "约束模式与参考不同（deck=[[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]] spec=[[1, 2, 3, 4, 5, 6]]）——等价性由 R2 精度仲裁"
+   ],
+   "ok": false
+  },
+  {
+   "id": "b1-t03",
+   "family": "torsion_shaft_b31",
+   "split": "train",
+   "stage": "r0",
+   "r0_passed": false,
+   "r0_violations": [
+    "[deck_parse_anomaly] *STEP/*END STEP 不闭合: 1 vs 0",
+    "[boundary_overconstraint] deck 约束了规格外自由度 [7, 8, 9, 10, 11]（spec 并集 [1, 2, 3, 4, 5, 6]）",
+    "[material_value_mismatch] spec E=210000 nu=0.3; deck 材料=[]"
+   ],
+   "advisory": [
+    "约束模式与参考不同（deck=[[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]] spec=[[1, 2, 3, 4, 5, 6]]）——等价性由 R2 精度仲裁"
+   ],
+   "ok": false
+  },
+  {
+   "id": "b1-t04",
+   "family": "torsion_shaft_b31",
+   "split": "train",
+   "stage": "r0",
+   "r0_passed": false,
+   "r0_violations": [
+    "[deck_parse_anomaly] *STEP/*END STEP 不闭合: 1 vs 0",
+    "[loads_total_mismatch] spec={4: 500.0} deck={}",
+    "[boundary_overconstraint] deck 约束了规格外自由度 [7, 8, 9]（spec 并集 [1, 2, 3, 4, 5, 6]）",
+    "[material_value_mismatch] spec E=70000 nu=0.33; deck 材料=[]",
+    "[element_count_out_of_bounds] 7 不在 [8,100000]"
+   ],
+   "advisory": [
+    "约束模式与参考不同（deck=[[1, 2, 3, 4, 5, 6, 7, 8, 9]] spec=[[1, 2, 3, 4, 5, 6]]）——等价性由 R2 精度仲裁"
+   ],
+   "ok": false
+  },
+  {
+   "id": "b1-t05",
+   "family": "torsion_shaft_b31",
+   "split": "train",
+   "stage": "r0",
+   "r0_passed": false,
+   "r0_violations": [
+    "[deck_parse_anomaly] *STEP/*END STEP 不闭合: 1 vs 0",
+    "[boundary_overconstraint] deck 约束了规格外自由度 [7, 8, 9, 10, 11, 12, 13]（spec 并集 [1, 2, 3, 4, 5, 6]）",
+    "[material_value_mismatch] spec E=210000 nu=0.3; deck 材料=[]"
+   ],
+   "advisory": [
+    "约束模式与参考不同（deck=[[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]] spec=[[1, 2, 3, 4, 5, 6]]）——等价性由 R2 精度仲裁"
+   ],
+   "ok": false
+  },
+  {
+   "id": "b1-t06",
+   "family": "torsion_shaft_b31",
+   "split": "train",
+   "stage": "r0",
+   "r0_passed": false,
+   "r0_violations": [
+    "[deck_parse_anomaly] *STEP/*END STEP 不闭合: 1 vs 0",
+    "[boundary_overconstraint] deck 约束了规格外自由度 [7, 8, 9, 10, 11]（spec 并集 [1, 2, 3, 4, 5, 6]）",
+    "[material_value_mismatch] spec E=210000 nu=0.3; deck 材料=[]"
+   ],
+   "advisory": [
+    "约束模式与参考不同（deck=[[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]] spec=[[1, 2, 3, 4, 5, 6]]）——等价性由 R2 精度仲裁"
+   ],
+   "ok": false
+  },
+  {
+   "id": "b1-x01",
+   "family": "tension_cps4r",
+   "split": "train",
+   "stage": "r0",
+   "r0_passed": false,
+   "r0_violations": [
+    "[deck_parse_anomaly] *STEP/*END STEP 不闭合: 1 vs 0",
+    "[loads_total_mismatch] spec={1: 1000.0} deck={}",
+    "[material_value_mismatch] spec E=210000 nu=0.3; deck 材料=[]"
+   ],
+   "advisory": [
+    "约束模式与参考不同（deck=[[1, 2], [1, 2], [2], [2]] spec=[[1], [1, 2]]）——等价性由 R2 精度仲裁"
+   ],
+   "ok": false
+  },
+  {
+   "id": "b1-x03",
+   "family": "tension_cps4r",
+   "split": "train",
+   "stage": "r0",
+   "r0_passed": false,
+   "r0_violations": [
+    "[deck_parse_anomaly] *STEP/*END STEP 不闭合: 1 vs 0",
+    "[loads_total_mismatch] spec={1: 3000.0} deck={}",
+    "[material_value_mismatch] spec E=70000 nu=0.33; deck 材料=[]"
+   ],
+   "advisory": [
+    "约束模式与参考不同（deck=[[1, 2], [1, 2], [2], [2]] spec=[[1], [1, 2]]）——等价性由 R2 精度仲裁"
+   ],
+   "ok": false
+  },
+  {
+   "id": "b1-x04",
+   "family": "tension_cps4r",
+   "split": "heldout",
+   "stage": "r0",
+   "r0_passed": false,
+   "r0_violations": [
+    "[deck_parse_anomaly] *STEP/*END STEP 不闭合: 1 vs 0",
+    "[loads_total_mismatch] spec={1: 400.0} deck={}"
+   ],
+   "advisory": [
+    "约束模式与参考不同（deck=[[1], [1]] spec=[[1], [1, 2]]）——等价性由 R2 精度仲裁"
+   ],
+   "ok": false
+  }
+ ]
+}

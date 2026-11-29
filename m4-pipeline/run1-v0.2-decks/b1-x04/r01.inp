@@ -1,0 +1,71 @@
+** ============================================================
+** Plane-stress rectangular membrane under uniaxial tension
+** In-plane 15 mm (X) x 5 mm (Y), thickness 1 mm
+** Units: mm, N, MPa
+** Material: linear elastic, E = 210000 MPa, nu = 0.3
+** Expected U1 at x = 15: sigma/E * 15 = 80/210000*15 = 5.714e-3 mm
+** ============================================================
+*HEADING
+Plane-stress membrane 15 x 5 x 1 mm, uniform tension 80 MPa on right edge
+**
+** ------------------------- NODES ----------------------------
+*NODE
+1,  0., 0.
+2,  5., 0.
+3, 10., 0.
+4, 15., 0.
+5,  0., 2.5
+6,  5., 2.5
+7, 10., 2.5
+8, 15., 2.5
+9,  0., 5.
+10, 5., 5.
+11, 10., 5.
+12, 15., 5.
+**
+** ------------------------ ELEMENTS --------------------------
+*ELEMENT, TYPE=CPS4R, ELSET=MESH
+1, 1, 2, 6, 5
+2, 2, 3, 7, 6
+3, 3, 4, 8, 7
+4, 5, 6, 10, 9
+5, 6, 7, 11, 10
+6, 7, 8, 12, 11
+**
+** ------------------------ SETS ------------------------------
+*NSET, NSET=LEFT
+1, 5, 9
+*NSET, NSET=RIGHT
+4, 8, 12
+*NSET, NSET=PROBE
+4
+**
+** ----------------------- MATERIAL ---------------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** ----------------------- SECTION ----------------------------
+*SOLID SECTION, ELSET=MESH, MATERIAL=STEEL
+1.0
+**
+** ------------------- STEP: STATIC TENSION --------------------
+*STEP
+*STATIC
+*BOUNDARY
+1, 1, 1
+5, 1, 1
+9, 1, 1
+5, 2, 2
+** Consistent nodal forces for uniform traction sigma = 80 MPa
+** on right edge (x = 15): total = 80 * 5 * 1 = 400 N
+** two edge segments of length 2.5 mm -> 100 N per corner node,
+** 200 N at the shared interior node
+*CLOAD
+4,  1, 100.
+8,  1, 200.
+12, 1, 100.
+*NODE PRINT, NSET=PROBE, FREQUENCY=1
+U,
+*END STEP
+** PROBE 4

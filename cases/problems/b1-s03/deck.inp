@@ -1,0 +1,48 @@
+*HEADING
+b1-s03 simply supported B31 L=100 h=12 E=70000 P=-100 at a=50
+Analytic(Timoshenko): U2@load = Pa^2b^2/3EIL + Pab/LGAs, As=A/1.2
+*NODE
+1, 0, 0., 0.
+2, 8.33333, 0., 0.
+3, 16.6667, 0., 0.
+4, 25, 0., 0.
+5, 33.3333, 0., 0.
+6, 41.6667, 0., 0.
+7, 50, 0., 0.
+8, 58.3333, 0., 0.
+9, 66.6667, 0., 0.
+10, 75, 0., 0.
+11, 83.3333, 0., 0.
+12, 91.6667, 0., 0.
+13, 100, 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+11, 11, 12
+12, 12, 13
+*MATERIAL, NAME=MAT
+*ELASTIC
+70000, 0.33
+*BEAM SECTION, ELSET=BEAM, MATERIAL=MAT, SECTION=RECT
+12, 12
+0., 0., 1.
+*NSET, NSET=LOADN
+7,
+*BOUNDARY
+1, 1, 5
+13, 2, 3
+*STEP
+*STATIC
+*CLOAD
+7, 2, -100
+*NODE PRINT, NSET=LOADN
+U,
+*END STEP

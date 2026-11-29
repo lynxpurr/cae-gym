@@ -1,0 +1,53 @@
+*HEADING
+CANTILEVER BEAM - STATIC STRUCTURAL ANALYSIS
+L = 100 mm, 8 x 8 mm square section, E = 70000 MPa, nu = 0.33
+P = 150 N in -Y at free tip (node 9)
+B31 elements along X-axis, 9 nodes, 8 elements
+** UNITS: mm, N, MPa
+*UNITS
+MM,N,MPA
+** NODES
+*NODE
+1,    0., 0., 0.
+2,   10., 0., 0.
+3,   20., 0., 0.
+4,   30., 0., 0.
+5,   40., 0., 0.
+6,   50., 0., 0.
+7,   60., 0., 0.
+8,   70., 0., 0.
+9,  100., 0., 0.
+** ELEMENTS
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+** NODE SETS
+*NSET, NSET=TIP
+9,
+** MATERIAL
+*MATERIAL, NAME=STEEL
+*ELASTIC
+70000., 0.33
+** BEAM SECTION
+*BEAM SECTION, ELSET=BEAM, MATERIAL=STEEL, SECTION=RECT
+8., 8.
+0., 0., 1.
+** STEP
+*STEP
+*STATIC
+** FULLY CLAMPED ROOT END (ALL 6 DOF FIXED)
+*BOUNDARY
+1, 1, 6
+** CONCENTRATED LOAD AT TIP (NODE 9): -150 N IN -Y
+*CLOAD
+9, 2, -150.
+** PRINT NODE DISPLACEMENTS (U) FOR MEASUREMENT NODE (TIP)
+*NODE PRINT, NSET=TIP
+U,
+*END STEP

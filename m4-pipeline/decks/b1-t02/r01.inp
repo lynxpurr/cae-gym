@@ -1,0 +1,70 @@
+** ==================================================================
+** TORSION SHAFT - LINEAR STATIC ANALYSIS (Abaqus/Standard 2024)
+** UNITS: mm, N, MPa (torque in N.mm)
+** SHAFT: L = 100 mm ALONG X, SOLID CIRCULAR SECTION d = 10 mm
+** MATERIAL: E = 210000 MPa, NU = 0.3
+** NODE 1 (X=0) FULLY CLAMPED (ALL 6 DOF -> NO RIGID BODY MODES)
+** TORQUE +2000 N.mm ABOUT +X APPLIED AT NODE 11 (X=L) VIA CLOAD DOF 4
+** MEASUREMENT: TWIST ROTATION UR1 AT NODE 11 (PRINTED UNDER "U")
+** ==================================================================
+*HEADING
+STATIC TORSION OF CANTILEVER SHAFT - B31 BEAM ELEMENTS
+**
+** ------------------- NODES (11 NODES ALONG X) -------------------
+*NODE
+1,    0., 0., 0.
+2,   10., 0., 0.
+3,   20., 0., 0.
+4,   30., 0., 0.
+5,   40., 0., 0.
+6,   50., 0., 0.
+7,   60., 0., 0.
+8,   70., 0., 0.
+9,   80., 0., 0.
+10,  90., 0., 0.
+11, 100., 0., 0.
+**
+** ------------------- NODE SETS ----------------------------------
+*NSET, NSET=NFIX
+1
+*NSET, NSET=NMEAS
+11
+**
+** ------------------- ELEMENTS: B31 (10 ELEMENTS >= 8) -----------
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+**
+** ------------------- MATERIAL (LINEAR ELASTIC) ------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** ------------------- BEAM SECTION: CIRC, DIAMETER 10 (RADIUS 5) -
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=STEEL, SECTION=CIRC
+5.0
+0., 0., 1.
+**
+** ------------------- STEP: BC AND LOAD APPLIED HERE -------------
+*STEP
+*STATIC
+1., 1., 1.E-05, 1.
+** FULL CLAMP AT X=0 (ALL 6 DOF) - REMOVES ALL RIGID-BODY MODES
+*BOUNDARY
+NFIX, 1, 6, 0.
+** CONCENTRATED TORQUE ABOUT +X AT FREE END: DOF 4 (UR1) = +2000 N.mm
+*CLOAD
+NMEAS, 4, 2000.
+** PRINT DISPLACEMENTS (INCLUDES ROTATIONS UR1,UR2,UR3) AT NODE 11
+*NODE PRINT, NSET=NMEAS
+U
+*END STEP
+** PROBE 11

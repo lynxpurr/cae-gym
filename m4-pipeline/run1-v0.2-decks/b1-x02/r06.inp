@@ -1,0 +1,104 @@
+** ============================================================
+** Corrected deck: 2D plane-stress uniaxial tension strip
+** Fixes vs. rejected deck:
+**   1) element type C3D8 -> CPS4R (plane stress, reduced integ.)
+**   2) loads: two (dof 1, +500.0) CLOADs  [was (3, -500.0)]
+**   3) BCs:   only dof 1/2 constrained, nodes 1 -> [1], 23 -> [1,2]
+** Units: mm, N, MPa.  Geometry: 100 x 10, thickness 1.0
+** ============================================================
+*HEADING
+Plane stress tension strip - CPS4R - total axial load 1000 N (2 x 500 N in +X)
+**
+*NODE
+1,  0.,  0.
+2,  10., 0.
+3,  20., 0.
+4,  30., 0.
+5,  40., 0.
+6,  50., 0.
+7,  60., 0.
+8,  70., 0.
+9,  80., 0.
+10, 90., 0.
+11, 100., 0.
+12, 0.,  5.
+13, 10., 5.
+14, 20., 5.
+15, 30., 5.
+16, 40., 5.
+17, 50., 5.
+18, 60., 5.
+19, 70., 5.
+20, 80., 5.
+21, 90., 5.
+22, 100., 5.
+23, 0.,  10.
+24, 10., 10.
+25, 20., 10.
+26, 30., 10.
+27, 40., 10.
+28, 50., 10.
+29, 60., 10.
+30, 70., 10.
+31, 80., 10.
+32, 90., 10.
+33, 100., 10.
+**
+*ELEMENT, TYPE=CPS4R, ELSET=PLATE
+1,  1,  2,  13, 12
+2,  2,  3,  14, 13
+3,  3,  4,  15, 14
+4,  4,  5,  16, 15
+5,  5,  6,  17, 16
+6,  6,  7,  18, 17
+7,  7,  8,  19, 18
+8,  8,  9,  20, 19
+9,  9,  10, 21, 20
+10, 10, 11, 22, 21
+11, 12, 13, 24, 23
+12, 13, 14, 25, 24
+13, 14, 15, 26, 25
+14, 15, 16, 27, 26
+15, 16, 17, 28, 27
+16, 17, 18, 29, 28
+17, 18, 19, 30, 29
+18, 19, 20, 31, 30
+19, 20, 21, 32, 31
+20, 21, 22, 33, 32
+**
+*NSET, NSET=NLEFT
+1, 12, 23
+*NSET, NSET=NRIGHT
+11, 22, 33
+*NSET, NSET=NLOADED
+11, 33
+**
+*SOLID SECTION, ELSET=PLATE, MATERIAL=STEEL
+1.0,
+**
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000.0, 0.3
+**
+*STEP
+*STATIC
+**
+** Boundary conditions: DOF union {1,2} only, pattern [[1],[1,2]]
+*BOUNDARY
+1,  1, 1
+23, 1, 2
+**
+** Loads: multiset [(1, 500.0), (1, 500.0)]
+*CLOAD
+11, 1, 500.0
+33, 1, 500.0
+**
+*NODE PRINT, NSET=NRIGHT
+U,
+*NODE PRINT, NSET=NLEFT
+RF,
+*NODE FILE
+U,
+*EL FILE
+S, E
+*END STEP

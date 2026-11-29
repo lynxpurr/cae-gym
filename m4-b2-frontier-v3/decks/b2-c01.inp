@@ -1,0 +1,54 @@
+*HEADING
+CANTILEVER BEAM - STATIC TIP LOAD - B31 ELEMENTS (UNITS: mm-N-MPa)
+** ----------------------------------------------------------------
+** GEOMETRY: L = 60 mm ALONG X, SQUARE SECTION 6 x 6 mm
+** MESH: 9 NODES / 8 B31 ELEMENTS, SPACING 7.5 mm
+** NODE 1 = CLAMPED ROOT (x=0), NODE 9 = LOADED TIP (x=60)
+** ----------------------------------------------------------------
+*NODE
+1,  0.0, 0.0, 0.0
+2,  7.5, 0.0, 0.0
+3, 15.0, 0.0, 0.0
+4, 22.5, 0.0, 0.0
+5, 30.0, 0.0, 0.0
+6, 37.5, 0.0, 0.0
+7, 45.0, 0.0, 0.0
+8, 52.5, 0.0, 0.0
+9, 60.0, 0.0, 0.0
+**
+*ELEMENT, TYPE=B31, ELSET=BEAMS
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+**
+*NSET, NSET=TIP
+9,
+*NSET, NSET=ROOT
+1,
+**
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+*BEAM SECTION, ELSET=BEAMS, MATERIAL=STEEL, SECTION=RECT
+6., 6.
+0., 0., 1.
+**
+** ----------------------------------------------------------------
+** STEP: STATIC, CLAMP ROOT (ALL 6 DOF), APPLY -Y TIP LOAD
+** ----------------------------------------------------------------
+*STEP
+*STATIC
+*BOUNDARY
+ROOT, 1, 6, 0.
+*CLOAD
+9, 2, -50.
+*NODE PRINT, NSET=TIP
+U,
+*END STEP
+** PROBE 9

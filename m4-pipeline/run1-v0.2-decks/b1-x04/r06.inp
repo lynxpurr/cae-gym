@@ -1,0 +1,40 @@
+** ===================================================================
+** CPS4R plane-stress, uniaxial tension patch test
+** Units: mm, N, MPa
+** ===================================================================
+*HEADING
+CPS4R plane stress element - uniaxial tension
+** -------------------------------------------------------------------
+** NODES
+*NODE
+1, 0.0, 0.0
+2, 10.0, 0.0
+3, 10.0, 10.0
+4, 0.0, 10.0
+** PROBE node=2 dof=1
+** -------------------------------------------------------------------
+** ELEMENT (CPS4R - 4-node plane stress, reduced integration)
+*ELEMENT, TYPE=CPS4R, ELSET=PLATE
+1, 1, 2, 3, 4
+*SOLID SECTION, ELSET=PLATE, MATERIAL=MAT1
+1.0,
+** -------------------------------------------------------------------
+** MATERIAL (isotropic linear elastic)
+*MATERIAL, NAME=MAT1
+*ELASTIC
+210000.0, 0.3
+** -------------------------------------------------------------------
+** BOUNDARY CONDITIONS (DOF union = {1,2}, exactly two nodes)
+** node 1 : [1, 2] ; node 4 : [1]
+*BOUNDARY
+1, 1, 2
+4, 1, 1
+** -------------------------------------------------------------------
+*STEP
+*STATIC
+** LOADS: two 200.0 N forces in DOF 1 (right edge)
+*CLOAD
+2, 1, 200.0
+3, 1, 200.0
+*END STEP
+** ===================================================================

@@ -1,0 +1,53 @@
+cae-gym
+
+This project is licensed under the Apache License, Version 2.0. See LICENSE.
+
+Attribution of ideas
+--------------------
+
+Two design ideas in this repository were inspired by the open-source project
+abaqus_agent (https://github.com/Tomsabay/abaqus_agent), which is licensed under
+AGPL-3.0-or-later with a separate commercial licence:
+
+  * tests/conftest.py: hiding the Abaqus executable from PATH and from the process
+    environment while the test suite runs, and gating real-solver tests behind an
+    explicit opt-in, so that running the tests never consumes a solver licence by
+    accident.
+  * cae_reward/capsule.py: the "capsule" idea of keying a cached result by a content
+    hash plus provenance. Its docstring cites a recorded incident in abaqus_agent as
+    the motivation.
+
+No source code from abaqus_agent is included in this repository. Both files were
+compared line by line with their upstream counterparts. They share the approach,
+not the implementation:
+
+  * PATH filtering matches path entries against a pattern instead of probing each
+    entry for an executable.
+  * Environment variables are cleared by prefix (ABA*, ABQ*) instead of from a fixed
+    list of key names.
+  * The conftest additionally injects the repository root into sys.path, registers
+    the real_solver marker and gates marked tests with an autouse fixture.
+  * The capsule is a content-addressed cache key with a fail-closed cache, not a
+    manifest-style store that copies inputs and artefacts.
+
+As far as the authors can determine, this repository is not a derivative work of
+abaqus_agent and is not covered by the AGPL. This statement is an engineering
+judgement, not legal advice.
+
+Third-party content
+-------------------
+
+This repository contains no third-party source code and distributes no third-party
+data. The tutorial corpus that the extraction scripts in this repository operate on
+is not included; see the README for how to rebuild it from a source you obtain
+yourself.
+
+Trademarks
+----------
+
+"Abaqus" and "SIMULIA" are trademarks or registered trademarks of Dassault Systèmes
+or its subsidiaries. cae-gym is an independent project. It is not affiliated with,
+endorsed or sponsored by Dassault Systèmes, and it contains no Dassault Systèmes
+software. Running a real analysis requires the user's own Abaqus installation and
+licence. Files produced by the replica backends (cae_gym.law, cae_gym.fem,
+cae_gym.shell) carry a "NOT ABAQUS" banner and are not Abaqus results.

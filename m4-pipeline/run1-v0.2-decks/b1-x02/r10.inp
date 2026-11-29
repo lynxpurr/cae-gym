@@ -1,0 +1,42 @@
+*HEADING
+Plane-stress tension strip — CPS4R, two 500 N axial loads, minimal constraints
+*NODE, NSET=NALL
+          1,          0.,          0.
+          2,         25.,          0.
+          3,         50.,          0.
+          4,         75.,          0.
+          5,        100.,          0.
+          6,          0.,         10.
+          7,         25.,         10.
+          8,         50.,         10.
+          9,         75.,         10.
+         10,        100.,         10.
+*ELEMENT, TYPE=CPS4R, ELSET=EALL
+          1,          1,          2,          7,          6
+          2,          2,          3,          8,          7
+          3,          3,          4,          9,          8
+          4,          4,          5,         10,          9
+*NSET, NSET=LOADEDGE
+          5,         10
+*SOLID SECTION, ELSET=EALL, MATERIAL=STEEL
+         1.0,
+*MATERIAL, NAME=STEEL
+*ELASTIC
+     210000.,        0.3
+*BOUNDARY
+          1,         1,         1
+          6,         1,         2
+*CLOAD
+          5,         1,       500.
+         10,         1,       500.
+*STEP
+*STATIC
+*NODE PRINT, NSET=NALL
+U,
+*EL PRINT, ELSET=EALL
+S,
+*NODE FILE, FREQUENCY=1
+U,
+*EL FILE, FREQUENCY=1
+S,
+*END STEP

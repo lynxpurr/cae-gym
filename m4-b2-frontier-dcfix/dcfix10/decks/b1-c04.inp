@@ -1,0 +1,53 @@
+** =====================================================================
+** Cantilever beam, static tip load
+** Length L = 200 mm along X (root at x=0), square section 12 x 12 mm
+** Units: mm, N, MPa (E in MPa, forces in N, lengths in mm)
+** Material: linear elastic, E = 210000 MPa, nu = 0.3
+** Root (node 1) fully clamped; tip (node 9) loaded with P = -200 N in Y
+** Mesh: 8 x B31 beam elements, 9 nodes
+** =====================================================================
+*HEADING
+CANTILEVER BEAM - B31 ELEMENTS - STATIC TIP LOAD
+**
+*NODE, NSET=NALL
+1,    0.,   0.,   0.
+2,   25.,   0.,   0.
+3,   50.,   0.,   0.
+4,   75.,   0.,   0.
+5,  100.,   0.,   0.
+6,  125.,   0.,   0.
+7,  150.,   0.,   0.
+8,  175.,   0.,   0.
+9,  200.,   0.,   0.
+**
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+**
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+*BEAM SECTION, ELSET=BEAM, MATERIAL=STEEL, SECTION=RECT
+12., 12.
+0., 0., 1.
+**
+*NSET, NSET=NPTIP
+9,
+**
+*STEP
+*STATIC
+*BOUNDARY
+1, 1, 6
+*CLOAD
+9, 2, -200.
+*NODE PRINT, NSET=NPTIP
+U,
+*END STEP
+** PROBE 9

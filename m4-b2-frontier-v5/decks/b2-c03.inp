@@ -1,0 +1,53 @@
+*HEADING
+Cantilever beam, static tip load -Y. Units: mm, N, MPa
+** L = 120 mm, cross-section 14 x 14 mm, E = 210000 MPa, nu = 0.3
+** 13 nodes / 12 B31 elements, spacing = 10 mm
+** Expected tip deflection (Euler-Bernoulli): PL^3/(3EI) ~ 0.214 mm
+*NODE
+1,    0., 0., 0.
+2,   10., 0., 0.
+3,   20., 0., 0.
+4,   30., 0., 0.
+5,   40., 0., 0.
+6,   50., 0., 0.
+7,   60., 0., 0.
+8,   70., 0., 0.
+9,   80., 0., 0.
+10,  90., 0., 0.
+11, 100., 0., 0.
+12, 110., 0., 0.
+13, 120., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAMALL
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+11, 11, 12
+12, 12, 13
+*NSET, NSET=ROOT
+1,
+*NSET, NSET=TIP
+13,
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+*BEAM SECTION, ELSET=BEAMALL, MATERIAL=STEEL, SECTION=RECT
+14., 14.
+0., 1., 0.
+** n1 = global Y => n2 = t x n1 = global Z (square section: orientation immaterial)
+*STEP
+*STATIC
+*BOUNDARY
+ROOT, 1, 6, 0.
+*CLOAD
+TIP, 2, -250.
+*NODE PRINT, NSET=TIP, FREQUENCY=1
+U,
+*END STEP
+** PROBE 13

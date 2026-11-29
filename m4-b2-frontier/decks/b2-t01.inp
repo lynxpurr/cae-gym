@@ -1,0 +1,77 @@
+** =====================================================================
+** TORSION SHAFT - STATIC STRUCTURAL ANALYSIS
+** UNITS: mm, N, MPa (torque in N*mm, rotations in rad)
+** L = 40 mm along X, solid circular section d = 6 mm (r = 3 mm)
+** Fixed at x=0, torque 200 N*mm about +X applied at x=40 (DOF 4)
+** Mesh: 8 x B31 beam elements, 9 nodes
+** =====================================================================
+*HEADING
+ TORSION SHAFT - B31 BEAM ELEMENTS - END TORQUE 200 N-MM ABOUT X
+**
+** ---------------------------------------------------------------
+** NODE DEFINITIONS (x from 0 to 40 mm, spacing 5 mm)
+** ---------------------------------------------------------------
+*NODE
+1,   0., 0., 0.
+2,   5., 0., 0.
+3,  10., 0., 0.
+4,  15., 0., 0.
+5,  20., 0., 0.
+6,  25., 0., 0.
+7,  30., 0., 0.
+8,  35., 0., 0.
+9,  40., 0., 0.
+**
+** ---------------------------------------------------------------
+** ELEMENT DEFINITIONS - B31 TIMOSHENKO BEAM ELEMENTS
+** ---------------------------------------------------------------
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+**
+** ---------------------------------------------------------------
+** MATERIAL - LINEAR ELASTIC
+** ---------------------------------------------------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+ 210000., 0.3
+**
+** ---------------------------------------------------------------
+** BEAM SECTION - SOLID CIRCLE, RADIUS 3 mm, n1 = global Y
+** ---------------------------------------------------------------
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=STEEL, SECTION=CIRCLE
+ 3.0, 0.0, 1.0, 0.0
+**
+** ---------------------------------------------------------------
+** NODE SETS
+** ---------------------------------------------------------------
+*NSET, NSET=FIXED
+1,
+*NSET, NSET=LOADED
+9,
+**
+** ---------------------------------------------------------------
+** STEP - STATIC LOAD APPLICATION
+** ---------------------------------------------------------------
+*STEP
+*STATIC
+**
+** FULLY CLAMP END AT x=0 (ALL 6 DOF -> NO RIGID BODY MODES)
+*BOUNDARY
+FIXED, ENCASTRE
+**
+** CONCENTRATED TORQUE ABOUT +X AT FREE END (ROTATION DOF 4)
+*CLOAD
+LOADED, 4, 200.
+**
+** PRINT DISPLACEMENTS AND ROTATIONS (U, UR) AT LOADED END
+*NODE PRINT, NSET=LOADED
+U,
+*END STEP
+** PROBE 9

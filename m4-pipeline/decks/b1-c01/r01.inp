@@ -1,0 +1,70 @@
+** ============================================================
+** CANTILEVER BEAM - STATIC STRUCTURAL ANALYSIS
+** UNITS: mm, N, MPa (E in MPa = N/mm^2)
+** B31 BEAM ELEMENTS ALONG X, ROOT AT x=0, TIP AT x=100
+** ============================================================
+*HEADING
+CANTILEVER BEAM - TIP LOAD - B31 ELEMENTS - STATIC
+** ------------------------------------------------------------
+** NODES (11 NODES, 10 ELEMENTS ALONG 100 MM LENGTH)
+** ------------------------------------------------------------
+*NODE
+1,    0., 0., 0.
+2,   10., 0., 0.
+3,   20., 0., 0.
+4,   30., 0., 0.
+5,   40., 0., 0.
+6,   50., 0., 0.
+7,   60., 0., 0.
+8,   70., 0., 0.
+9,   80., 0., 0.
+10,  90., 0., 0.
+11, 100., 0., 0.
+** ------------------------------------------------------------
+** ELEMENTS: B31 (2-NODE TIMOSHENKO BEAM)
+** ------------------------------------------------------------
+*ELEMENT, TYPE=B31, ELSET=BEAMS
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+** ------------------------------------------------------------
+** NODE SETS
+** ------------------------------------------------------------
+*NSET, NSET=TIP
+11,
+** ------------------------------------------------------------
+** MATERIAL: LINEAR ELASTIC
+** ------------------------------------------------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+** ------------------------------------------------------------
+** BEAM SECTION: SQUARE 10 MM x 10 MM
+** N1 DIRECTION SET TO Y (HEIGHT IN Y, WIDTH IN Z)
+** ------------------------------------------------------------
+*BEAM SECTION, ELSET=BEAMS, MATERIAL=STEEL, SECTION=RECT
+10., 10.
+0., 1., 0.
+** ------------------------------------------------------------
+** STEP: STATIC ANALYSIS WITH CLAMPED ROOT AND TIP LOAD
+** ------------------------------------------------------------
+*STEP
+*STATIC
+** CLAMP ROOT NODE (ALL 6 DOF) - REMOVES ALL RIGID BODY MODES
+*BOUNDARY
+1, 1, 6
+** CONCENTRATED TIP LOAD: 100 N IN NEGATIVE Y (DOF 2)
+*CLOAD
+11, 2, -100.
+** PRINT DISPLACEMENTS AT TIP NODE TO .DAT FILE
+*NODE PRINT, NSET=TIP
+U,
+*END STEP
+** PROBE 11

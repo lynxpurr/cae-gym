@@ -1,0 +1,42 @@
+*HEADING
+Cantilever beam, L=250 mm, 16x16 mm square section
+Units: mm, N, MPa (E=70000 MPa, nu=0.33), tip load P=80 N in -Y
+*NODE, NSET=NALL
+1,    0.00, 0., 0.
+2,   31.25, 0., 0.
+3,   62.50, 0., 0.
+4,   93.75, 0., 0.
+5,  125.00, 0., 0.
+6,  156.25, 0., 0.
+7,  187.50, 0., 0.
+8,  218.75, 0., 0.
+9,  250.00, 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAM
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+*NSET, NSET=ROOT
+1,
+*NSET, NSET=TIP
+9,
+*MATERIAL, NAME=ALUM
+*ELASTIC
+70000., 0.33
+*BEAM SECTION, ELSET=BEAM, MATERIAL=ALUM, SECTION=RECT
+16., 16.
+0., 0., 1.
+*STEP
+*STATIC
+*BOUNDARY
+ROOT, 1, 6
+*CLOAD
+TIP, 2, -80.
+*NODE PRINT, NSET=TIP, FREQUENCY=1
+U,
+*END STEP
+** PROBE 9

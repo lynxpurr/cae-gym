@@ -1,0 +1,35 @@
+*HEADING
+Plane-stress membrane under uniaxial tension (units: mm, N, MPa)
+** 150 x 75 x 6 mm plate, single CPS4R element
+*NODE
+1,    0.0,   0.0
+2,  150.0,   0.0
+3,  150.0,  75.0
+4,    0.0,  75.0
+*ELEMENT, TYPE=CPS4R, ELSET=PLATE
+1, 1, 2, 3, 4
+*SOLID SECTION, ELSET=PLATE, MATERIAL=AL6061
+6.0
+*MATERIAL, NAME=AL6061
+*ELASTIC
+70000.0, 0.33
+*NSET, NSET=LEFTEDGE
+1, 4
+*NSET, NSET=RIGHTEDGE
+2, 3
+*NSET, NSET=PROBENODE
+3
+*STEP
+*STATIC
+** Left edge restrained in X; node 1 also fixed in Y (no rigid-body modes)
+*BOUNDARY
+LEFTEDGE, 1, 1
+1, 2, 2
+** Consistent nodal forces: sigma * A / 2 = 60 * (75*6) / 2 = 13500 N per node
+*CLOAD
+2, 1, 13500.0
+3, 1, 13500.0
+*NODE PRINT, NSET=PROBENODE, FREQUENCY=1
+U,
+*END STEP
+** PROBE 3

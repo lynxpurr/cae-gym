@@ -1,0 +1,41 @@
+*Heading
+Cantilever beam - point load at node 4 (x=375), corrected load node
+*Node
+1,    0., 0., 0.
+2,  125., 0., 0.
+3,  250., 0., 0.
+4,  375., 0., 0.
+5,  500., 0., 0.
+6,  625., 0., 0.
+7,  750., 0., 0.
+8,  875., 0., 0.
+9, 1000., 0., 0.
+*Element, type=B31, elset=ebeam
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+*Nset, nset=nfix
+1,
+*Nset, nset=nload
+4,
+*Material, name=steel
+*Elastic
+210000., 0.3
+*Beam Section, elset=ebeam, material=steel, section=RECT
+10., 10.
+0., 0., 1.
+*Boundary
+1, 1, 6
+*Cload
+4, 2, -1500.
+*Step
+*Static
+*Output, field
+*Node Output
+U, RF
+*End Step

@@ -1,0 +1,77 @@
+** ============================================================
+** Abaqus 2024 - Static Structural, Plane-Stress Membrane
+** Units: mm, N, MPa
+** Geometry: 200 (X) x 100 (Y) mm, thickness 8 mm
+** Load: uniform tension sigma = 30 MPa on right edge (x = 200)
+**       Total force = 30 * 100 * 8 = 24000 N in +X
+** Mesh: 4 x 2 CPS4R elements
+** ============================================================
+*HEADING
+Plane-stress membrane under uniaxial tension (CPS4R)
+**
+** --- Nodes (x, y) ---
+*NODE
+1,    0.0,    0.0
+2,   50.0,    0.0
+3,  100.0,    0.0
+4,  150.0,    0.0
+5,  200.0,    0.0
+6,    0.0,   50.0
+7,   50.0,   50.0
+8,  100.0,   50.0
+9,  150.0,   50.0
+10,  200.0,   50.0
+11,    0.0,  100.0
+12,   50.0,  100.0
+13,  100.0,  100.0
+14,  150.0,  100.0
+15,  200.0,  100.0
+**
+** --- Elements: CPS4R plane stress, reduced integration ---
+*ELEMENT, TYPE=CPS4R, ELSET=MESH
+1, 1, 2, 7, 6
+2, 2, 3, 8, 7
+3, 3, 4, 9, 8
+4, 4, 5, 10, 9
+5, 6, 7, 12, 11
+6, 7, 8, 13, 12
+7, 8, 9, 14, 13
+8, 9, 10, 15, 14
+**
+** --- Material: linear elastic ---
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000.0, 0.3
+**
+** --- Solid section (thickness 8 mm) ---
+*SOLID SECTION, ELSET=MESH, MATERIAL=STEEL
+8.0,
+**
+** --- Node sets ---
+*NSET, NSET=RIGHTEDGE
+5, 10, 15
+*NSET, NSET=MEASNODE
+10,
+**
+** --- Static step ---
+*STEP
+*STATIC
+1.0, 1.0
+** Left edge (x=0) restrained in X (DOF 1)
+*BOUNDARY
+1, 1, 1
+6, 1, 1
+11, 1, 1
+** One left-edge node fixed in Y (DOF 2) to prevent rigid-body motion
+1, 2, 2
+** Consistent nodal forces, +X, on right edge (x=200)
+** Tributary lengths: 25 mm (ends), 50 mm (middle); F = 30 * 8 * L
+*CLOAD
+5, 1, 6000.0
+10, 1, 12000.0
+15, 1, 6000.0
+** Displacement output at measurement node (mid right-edge node)
+*NODE PRINT, NSET=MEASNODE
+U,
+*END STEP
+** PROBE 10

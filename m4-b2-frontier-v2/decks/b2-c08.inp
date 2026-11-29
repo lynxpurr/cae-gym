@@ -1,0 +1,64 @@
+*HEADING
+Cantilever beam, L=100 mm, 16x16 mm square section, B31 elements
+Units: mm, N, MPa
+**
+** NODE DEFINITIONS (11 nodes, 10 elements along X, root at x=0)
+*NODE, NSET=NALL
+1,    0., 0., 0.
+2,   10., 0., 0.
+3,   20., 0., 0.
+4,   30., 0., 0.
+5,   40., 0., 0.
+6,   50., 0., 0.
+7,   60., 0., 0.
+8,   70., 0., 0.
+9,   80., 0., 0.
+10,  90., 0., 0.
+11, 100., 0., 0.
+**
+** ELEMENTS - B31 Timoshenko beam elements
+*ELEMENT, TYPE=B31, ELSET=BEAMS
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+**
+** NODE SETS
+*NSET, NSET=ROOT
+1,
+*NSET, NSET=TIP
+11,
+**
+** MATERIAL - linear elastic
+*MATERIAL, NAME=AL6061
+*ELASTIC
+70000., 0.33
+**
+** BEAM SECTION - rectangular 16 x 16 mm, n1 = global Z
+*BEAM SECTION, ELSET=BEAMS, MATERIAL=AL6061, SECTION=RECT
+16., 16.
+0., 0., 1.
+**
+** ANALYSIS STEP
+*STEP
+*STATIC
+**
+** Fully clamp root node (all 6 DOF) - removes all rigid-body modes
+*BOUNDARY
+1, 1, 6, 0.
+**
+** Concentrated tip load: P = 220 N in -Y at node 11
+*CLOAD
+11, 2, -220.
+**
+** Print translational displacement at tip node to .dat file
+*NODE PRINT, NSET=TIP, FREQUENCY=1
+U,
+*END STEP
+** PROBE 11

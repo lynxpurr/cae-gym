@@ -1,0 +1,75 @@
+** ============================================================
+** Simply supported beam - midspan point load
+** L = 110 mm along X, square cross-section 16 x 16 mm
+** Units: mm, N, MPa
+** Expected U2 at midspan ~ PL^3/(48EI) + shear (B31)
+** ============================================================
+*HEADING
+Simply supported B31 beam, P = 200 N down at x = 55 mm
+** ------------------------------------------------------------
+** Nodes: 13 nodes, 12 B31 elements, element length = 9.1666667 mm
+** Node 7 is at x = 55 mm (loaded/measurement node)
+*NODE
+1, 0., 0., 0.
+2, 9.1666667, 0., 0.
+3, 18.3333333, 0., 0.
+4, 27.5, 0., 0.
+5, 36.6666667, 0., 0.
+6, 45.8333333, 0., 0.
+7, 55., 0., 0.
+8, 64.1666667, 0., 0.
+9, 73.3333333, 0., 0.
+10, 82.5, 0., 0.
+11, 91.6666667, 0., 0.
+12, 100.8333333, 0., 0.
+13, 110., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAMALL
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+11, 11, 12
+12, 12, 13
+** ------------------------------------------------------------
+** Node sets
+*NSET, NSET=MEAS
+7,
+*NSET, NSET=NPIN
+1,
+*NSET, NSET=NROLLER
+13,
+** ------------------------------------------------------------
+** Material: linear elastic
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+** ------------------------------------------------------------
+** Beam section: RECT 16 x 16 mm, n1 direction along Z
+*BEAM SECTION, ELSET=BEAMALL, MATERIAL=STEEL, SECTION=RECT
+16., 16.
+0., 0., 1.
+** ============================================================
+*STEP
+*STATIC
+** Pin at x = 0: all translations fixed (DOF 1-3)
+** DOF 4 fixed at node 1 to suppress rigid-body twist about X
+** Roller at x = L: vertical translation fixed (DOF 2)
+** DOF 3 fixed at node 13 to suppress rigid-body rotation about Y
+** (auxiliary constraints do not affect the plane-bending solution)
+*BOUNDARY
+1, 1, 4
+13, 2, 3
+** Concentrated load P = 200 N in -Y at x = 55 mm (node 7)
+*CLOAD
+7, 2, -200.
+** Request displacement output at measurement node
+*NODE PRINT, NSET=MEAS
+U,
+*END STEP
+** PROBE 7

@@ -1,0 +1,50 @@
+*HEADING
+CANTILEVER BEAM - STATIC TIP LOAD
+L = 150 mm, 12 x 12 mm square section, 10 B31 elements
+E = 210000 MPa, nu = 0.3, P = 100 N in +Z at free tip
+** NODES
+1,   0., 0., 0.
+2,   15., 0., 0.
+3,   30., 0., 0.
+4,   45., 0., 0.
+5,   60., 0., 0.
+6,   75., 0., 0.
+7,   90., 0., 0.
+8,   105., 0., 0.
+9,   120., 0., 0.
+10,  135., 0., 0.
+11,  150., 0., 0.
+** ELEMENTS
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+** MATERIAL
+*ELASTIC
+210000., 0.3
+** BEAM SECTION
+*B31 SECTION, ELASTIC, SECTION=RECT
+12., 12.
+0., 0., 1.
+** NODE SETS
+*NSET, NSET=TIP
+11,
+** NODE PRINT
+*NODE PRINT, NSET=TIP
+U,
+** STEP
+*STEP
+*STATIC
+** FULLY CLAMPED ROOT END (ALL 6 DOF FIXED)
+*BOUNDARY
+1, 6, 6
+** CONCENTRATED LOAD AT FREE TIP IN +Z
+*CLOAD
+11, 3, 100.
+*END STEP

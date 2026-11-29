@@ -1,0 +1,70 @@
+** =====================================================================
+** ABAQUS 2024 INPUT FILE
+** PLANE-STRESS RECTANGULAR MEMBRANE UNDER UNIAXIAL TENSION
+** UNITS: mm, N, MPa  (E = 210000 MPa, nu = 0.3, t = 5 mm)
+** GEOMETRY: 120 mm (X) x 60 mm (Y)
+** LOAD: UNIFORM TRACTION sigma = 100 MPa ON RIGHT EDGE (x = 120)
+**       TOTAL FORCE = 100 * 60 * 5 = 30000 N
+**       CONSISTENT NODAL FORCES: 15000 N AT EACH OF THE 2 RIGHT NODES
+** =====================================================================
+*HEADING
+Plane stress membrane 120 x 60 x 5 mm, tension 100 MPa on right edge
+**
+** ---------------------------------------------------------------------
+** NODE DEFINITIONS (SINGLE CPS4R ELEMENT)
+** ---------------------------------------------------------------------
+*NODE, NSET=NALL
+1,    0.0,    0.0
+2,  120.0,    0.0
+3,  120.0,   60.0
+4,    0.0,   60.0
+**
+** ---------------------------------------------------------------------
+** NODE SETS
+** ---------------------------------------------------------------------
+*NSET, NSET=NLEFT
+1, 4
+*NSET, NSET=NRIGHT
+2, 3
+*NSET, NSET=NPROBE
+2
+**
+** ---------------------------------------------------------------------
+** ELEMENT DEFINITION (4-NODE REDUCED-INTEGRATION PLANE STRESS)
+** ---------------------------------------------------------------------
+*ELEMENT, TYPE=CPS4R, ELSET=ALLE
+1, 1, 2, 3, 4
+**
+** ---------------------------------------------------------------------
+** MATERIAL AND SECTION (THICKNESS 5 mm)
+** ---------------------------------------------------------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000.0, 0.3
+**
+*SOLID SECTION, ELSET=ALLE, MATERIAL=STEEL
+5.0,
+**
+** =====================================================================
+** ANALYSIS STEP: STATIC STRUCTURAL
+** BC: LEFT EDGE (x=0) FIXED IN X (DOF 1);
+**     NODE 1 ALSO FIXED IN Y (DOF 2) TO REMOVE RIGID-BODY MOTION
+** LOAD: CONSISTENT NODAL FORCES IN +X ON RIGHT-EDGE NODES
+**       (2 NODES x 15000 N = 30000 N = 100 MPa * 60 mm * 5 mm)
+** =====================================================================
+*STEP
+*STATIC
+*BOUNDARY
+NLEFT, 1, 1, 0.0
+1, 2, 2, 0.0
+*CLOAD
+NRIGHT, 1, 15000.0
+**
+** ---------------------------------------------------------------------
+** OUTPUT REQUESTS (PRINTED TO .DAT FILE)
+** ---------------------------------------------------------------------
+*NODE PRINT, NSET=NPROBE
+U,
+**
+*END STEP
+** PROBE 2

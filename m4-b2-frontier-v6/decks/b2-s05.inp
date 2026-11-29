@@ -1,0 +1,98 @@
+** ===================================================================
+** Simply supported beam - static concentrated load
+** Units: mm - N - MPa   (E = 210000 MPa, nu = 0.3)
+** L = 160 mm along X, square cross-section 14 x 14 mm
+** Mesh: 16 x B31 beam elements (10 mm long), 17 nodes
+** Load: P = 250 N in -Y at x = 40 mm (node 5)
+** Measurement: vertical displacement U2 (DOF 2) at loaded node
+** ===================================================================
+*HEADING
+Simply supported beam, point load at x = 40 mm (mm-N-MPa)
+**
+** ---------------------------------------------------------------
+** Nodes
+** ---------------------------------------------------------------
+*NODE, NSET=NALL
+1,  0., 0., 0.
+2, 10., 0., 0.
+3, 20., 0., 0.
+4, 30., 0., 0.
+5, 40., 0., 0.
+6, 50., 0., 0.
+7, 60., 0., 0.
+8, 70., 0., 0.
+9, 80., 0., 0.
+10, 90., 0., 0.
+11, 100., 0., 0.
+12, 110., 0., 0.
+13, 120., 0., 0.
+14, 130., 0., 0.
+15, 140., 0., 0.
+16, 150., 0., 0.
+17, 160., 0., 0.
+**
+** ---------------------------------------------------------------
+** Elements (B31)
+** ---------------------------------------------------------------
+*ELEMENT, TYPE=B31, ELSET=BEAMALL
+1, 1, 2
+2, 2, 3
+3, 3, 4
+4, 4, 5
+5, 5, 6
+6, 6, 7
+7, 7, 8
+8, 8, 9
+9, 9, 10
+10, 10, 11
+11, 11, 12
+12, 12, 13
+13, 13, 14
+14, 14, 15
+15, 15, 16
+16, 16, 17
+**
+** ---------------------------------------------------------------
+** Node sets
+** ---------------------------------------------------------------
+*NSET, NSET=NPIN
+1,
+*NSET, NSET=NROLLER
+17,
+*NSET, NSET=NLOAD
+5,
+**
+** ---------------------------------------------------------------
+** Material and beam section
+** ---------------------------------------------------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+*BEAM SECTION, ELSET=BEAMALL, MATERIAL=STEEL, SECTION=RECT
+14., 14.
+0., 0., 1.
+**
+** ---------------------------------------------------------------
+** Step: linear static
+** ---------------------------------------------------------------
+*STEP
+*STATIC
+**
+** Pin at x = 0: all translations fixed (DOF 1-3); torsion (DOF 4)
+** fixed to eliminate rigid-body rotation about the beam axis
+*BOUNDARY
+NPIN, 1, 4
+**
+** Roller at x = 160: vertical translation (DOF 2) fixed; lateral
+** translation (DOF 3) fixed to eliminate out-of-plane rigid rotation
+NROLLER, 2, 3
+**
+** Concentrated load: 250 N downward (-Y) at x = 40 mm
+*CLOAD
+NLOAD, 2, -250.
+**
+** Displacement output at the loaded node
+*NODE PRINT, NSET=NLOAD
+U,
+*END STEP
+** PROBE 5

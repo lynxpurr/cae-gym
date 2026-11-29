@@ -1,0 +1,61 @@
+*HEADING
+Torsion shaft: cantilever circular shaft along X, end torque 4000 N.mm (+X)
+** Units: mm, N, MPa (torque in N.mm)
+**
+** Nodes along X axis, 12 B31 elements over L=120 mm
+*NODE, NSET=NALL
+1,    0., 0., 0.
+2,   10., 0., 0.
+3,   20., 0., 0.
+4,   30., 0., 0.
+5,   40., 0., 0.
+6,   50., 0., 0.
+7,   60., 0., 0.
+8,   70., 0., 0.
+9,   80., 0., 0.
+10,  90., 0., 0.
+11, 100., 0., 0.
+12, 110., 0., 0.
+13, 120., 0., 0.
+**
+*NSET, NSET=FIXEND
+1,
+*NSET, NSET=FREEEND
+13,
+**
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+11, 11, 12
+12, 12, 13
+**
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** Solid circular cross-section, diameter d = 16 mm -> radius r = 8 mm
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=STEEL, SECTION=CIRC
+8.
+0., 1., 0.
+**
+** ---------------------------------------------------------------
+** Static step: clamp x=0 end, apply torque about X at free end
+*STEP
+*STATIC
+*BOUNDARY
+FIXEND, 1, 6, 0.
+*CLOAD
+13, 4, 4000.
+*NODE PRINT, NSET=FREEEND
+U, UR
+*END STEP
+** Expected free-end twist: UR1 = T*L/(G*J) ~ 9.236e-4 rad (G=80769.2, J=6433.98)
+** PROBE 13

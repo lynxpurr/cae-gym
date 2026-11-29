@@ -1,0 +1,83 @@
+*HEADING
+2-D PLANE STRESS BAR UNDER UNIAXIAL TENSION (CORRECTED DECK)
+UNITS: mm, N, MPa
+FIXES vs REJECTED DECK:
+ (1) LOADS: two *CLOAD entries, DOF 1, magnitude 1500.0
+     -> loads multiset [(1,1500.),(1,1500.)]
+ (2) BOUNDARIES: only DOFs 1 and 2 constrained (previous deck wrongly
+     constrained DOFs 3,4,5,6 -> overconstraint / solver failure)
+     node 1  : pinned  (DOF 1-2)
+     node 12 : roller  (DOF 1)
+     -> boundary multiset [[1,2],[1]] = spec [[1],[1,2]]
+**
+*NODE
+1,   0.,  0.
+2,  10.,  0.
+3,  20.,  0.
+4,  30.,  0.
+5,  40.,  0.
+6,  50.,  0.
+7,  60.,  0.
+8,  70.,  0.
+9,  80.,  0.
+10, 90.,  0.
+11,100.,  0.
+12,  0., 10.
+13, 10., 10.
+14, 20., 10.
+15, 30., 10.
+16, 40., 10.
+17, 50., 10.
+18, 60., 10.
+19, 70., 10.
+20, 80., 10.
+21, 90., 10.
+22,100., 10.
+**
+*ELEMENT, TYPE=CPS4, ELSET=ALLELEM
+1,  1,  2, 13, 12
+2,  2,  3, 14, 13
+3,  3,  4, 15, 14
+4,  4,  5, 16, 15
+5,  5,  6, 17, 16
+6,  6,  7, 18, 17
+7,  7,  8, 19, 18
+8,  8,  9, 20, 19
+9,  9, 10, 21, 20
+10,10, 11, 22, 21
+**
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+*SOLID SECTION, ELSET=ALLELEM, MATERIAL=STEEL
+1.0
+**
+*NSET, NSET=LOADED
+11, 22
+*NSET, NSET=SUPPORTED
+1, 12
+**
+*BOUNDARY
+1, 1, 2
+12, 1, 1
+**
+*STEP
+*STATIC
+*CLOAD
+11, 1, 1500.
+22, 1, 1500.
+**
+*OUTPUT, FIELD
+*NODE OUTPUT
+U,
+*ELEMENT OUTPUT
+S,
+*OUTPUT, HISTORY
+*NODE OUTPUT, NSET=LOADED
+U, RF
+*NODE PRINT, NSET=LOADED
+U, RF
+*EL PRINT, ELSET=ALLELEM
+S
+*END STEP

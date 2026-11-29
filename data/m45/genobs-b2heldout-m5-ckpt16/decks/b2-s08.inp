@@ -1,0 +1,70 @@
+*HEADING
+Simply supported beam, L=180 mm, 8x8 mm square section, midspan point load P=70 N (-Y)
+Units: mm, N, MPa
+**
+** ------------------- NODES -------------------
+*NODE
+1,    0., 0., 0.
+2,   15., 0., 0.
+3,   30., 0., 0.
+4,   45., 0., 0.
+5,   60., 0., 0.
+6,   75., 0., 0.
+7,   90., 0., 0.
+8,  105., 0., 0.
+9,  120., 0., 0.
+10, 135., 0., 0.
+11, 150., 0., 0.
+12, 165., 0., 0.
+13, 180., 0., 0.
+**
+** ------------------- ELEMENTS -------------------
+*ELEMENT, TYPE=B31, ELSET=EBEAM
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+11, 11, 12
+12, 12, 13
+**
+** ------------------- SETS -------------------
+*NSET, NSET=NLOAD
+4,
+**
+** ------------------- MATERIAL -------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** ------------------- BEAM SECTION -------------------
+*BEAM SECTION, ELSET=EBEAM, MATERIAL=STEEL, SECTION=RECT
+8., 8.
+0., 0., -1.
+**
+** ------------------- STEP: STATIC -------------------
+*STEP
+*STATIC
+**
+** Pin at x=0: all translations fixed (DOF 1-3)
+** DOF 4 (rotation about beam axis) also fixed to remove torsional RBM
+*BOUNDARY
+1, 1, 4
+** Roller at x=L: vertical translation fixed (DOF 2)
+** DOF 3 (out-of-plane rotation) also fixed to remove lateral RBM
+13, 2, 3
+**
+** Concentrated load P = 70 N in -Y at x = 45 mm (node 4)
+*CLOAD
+4, 2, -70.
+**
+** Print displacements (including U2) at loaded node
+*NODE PRINT, NSET=NLOAD
+U,
+*END STEP
+** PROBE 4

@@ -1,0 +1,61 @@
+*HEADING
+Corrected Abaqus input -- includes explicit U output at probe node N2
+Units: mm, N, MPa
+
+** ------------------------------
+** NODES
+** ------------------------------
+*NODE
+1, 0.0, 0.0, 0.0
+2, 100.0, 0.0, 0.0
+
+** Explicit probe node set required by verification
+*NSET, NSET=N2
+2,
+
+** ------------------------------
+** ELEMENT
+** ------------------------------
+*ELEMENT, TYPE=T3D2, ELSET=BAR
+1, 1, 2
+
+*SOLID SECTION, ELSET=BAR, MATERIAL=STEEL
+100.0
+
+** ------------------------------
+** MATERIAL
+** ------------------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000.0, 0.3
+
+** ------------------------------
+** BOUNDARY CONDITIONS
+** ------------------------------
+*BOUNDARY
+1, 1, 6
+2, 2, 6
+
+** ------------------------------
+** LOAD
+** ------------------------------
+*STEP
+*STATIC
+
+*CLOAD
+2, 1, 1000.0
+
+** Required explicit dat output for U1 at N2
+*NODE PRINT, NSET=N2
+U,
+
+** Also write field/history output for postprocessing
+*OUTPUT, FIELD
+*NODE OUTPUT
+U,
+
+*OUTPUT, HISTORY
+*NODE OUTPUT, NSET=N2
+U1,
+
+*END STEP

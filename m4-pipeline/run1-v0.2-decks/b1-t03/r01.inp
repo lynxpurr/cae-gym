@@ -1,0 +1,57 @@
+*HEADING
+TORSION SHAFT - CANTILEVER, B31 BEAM ELEMENTS, STATIC ANALYSIS
+** UNITS: mm, N, MPa (torque in N.mm)
+** L = 150 mm along X, fixed at x=0, free end at x=150 mm
+** d = 16 mm (radius 8 mm), E = 210000 MPa, nu = 0.3
+** Expected tip twist UR1 = T*L/(G*J) = 5000*150/(80769.23*6433.98) = 1.443e-3 rad
+**
+*NODE
+1,    0., 0., 0.
+2,   15., 0., 0.
+3,   30., 0., 0.
+4,   45., 0., 0.
+5,   60., 0., 0.
+6,   75., 0., 0.
+7,   90., 0., 0.
+8,  105., 0., 0.
+9,  120., 0., 0.
+10, 135., 0., 0.
+11, 150., 0., 0.
+**
+*ELEMENT, TYPE=B31, ELSET=SHAFT
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+**
+*NSET, NSET=FIXED_END
+1,
+*NSET, NSET=FREE_END
+11,
+**
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+*BEAM SECTION, ELSET=SHAFT, MATERIAL=STEEL, SECTION=CIRCULAR
+8., 0., 1., 0.
+** radius = 8. mm, n1-direction = global Y (irrelevant for circular section)
+**
+*STEP
+*STATIC
+*BOUNDARY
+FIXED_END, 1, 6, 0.
+*CLOAD
+11, 4, 5000.
+** torque vector +X (counterclockwise viewed from +X toward origin)
+*NODE PRINT, NSET=FREE_END
+U, UR
+*END STEP
+**
+** PROBE 11

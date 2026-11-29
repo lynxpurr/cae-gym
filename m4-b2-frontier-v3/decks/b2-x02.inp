@@ -1,0 +1,56 @@
+** =====================================================
+** Plane-stress rectangular membrane 80 x 40 mm, t = 4 mm
+** Single CPS4R element (reduced integration)
+** Units: mm, N, MPa (E in MPa, forces in N)
+** Total right-edge force = 80 MPa * 40 mm * 4 mm = 12800 N
+** Consistent nodal forces: 12800 / 2 = 6400 N per right-edge node
+** =====================================================
+*HEADING
+Plane stress membrane under uniaxial tension - CPS4R
+**
+** ------------------- NODES ---------------------------
+*NODE, NSET=NALL
+1,    0.,    0.
+2,   80.,    0.
+3,   80.,   40.
+4,    0.,   40.
+**
+** ------------------- ELEMENTS ------------------------
+*ELEMENT, TYPE=CPS4R, ELSET=PLATE
+1, 1, 2, 3, 4
+**
+** ------------------- MATERIAL ------------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+**
+** ------------------- SECTION -------------------------
+*SOLID SECTION, ELSET=PLATE, MATERIAL=STEEL
+4.,
+**
+** ------------------- NODE SETS -----------------------
+*NSET, NSET=LEFT
+1, 4
+*NSET, NSET=RIGHT
+2, 3
+*NSET, NSET=PROBE
+2
+**
+** =====================================================
+** STEP: static tension
+** BCs suppress all rigid-body modes:
+**   X fixed on left edge (nodes 1, 4) -> blocks X-translation and Z-rotation
+**   Y fixed at node 1                  -> blocks Y-translation
+** =====================================================
+*STEP
+*STATIC
+*BOUNDARY
+LEFT, 1, 1
+1, 2, 2
+*CLOAD
+2, 1, 6400.
+3, 1, 6400.
+*NODE PRINT, NSET=PROBE, FREQUENCY=1
+U,
+*END STEP
+** PROBE 2

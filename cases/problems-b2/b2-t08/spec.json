@@ -1,0 +1,41 @@
+{
+ "id": "b2-t08",
+ "units": "mm-N-MPa",
+ "analysis": "static",
+ "material": {
+  "name": "MAT",
+  "elastic_modulus": 210000.0,
+  "poisson_ratio": 0.3
+ },
+ "loads": [
+  {
+   "type": "cload",
+   "target": {
+    "node": 21
+   },
+   "dof": 4,
+   "magnitude": -6000.0
+  }
+ ],
+ "boundaries": [
+  {
+   "target": {
+    "set": "BASE"
+   },
+   "preset": "ENCASTRE"
+  }
+ ],
+ "mesh": {
+  "element_type": "B31",
+  "min_elements": 8,
+  "max_elements": 100000
+ },
+ "outputs": [
+  {
+   "field": "UR1",
+   "node": 21,
+   "expect": -0.007298110265236824,
+   "tolerance_pct": 3.0
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+** =====================================================
+** Plane-stress membrane 10 x 10 mm, thickness 1 mm
+** Units: mm, N, MPa  (E in MPa, loads in N)
+** Single CPS4R element, uniform tension on right edge
+** =====================================================
+*HEADING
+Plane stress membrane under uniaxial tension - CPS4R
+** -----------------------------------------------------
+** Nodes
+** -----------------------------------------------------
+*NODE
+1, 0.0, 0.0, 0.0
+2, 10.0, 0.0, 0.0
+3, 10.0, 10.0, 0.0
+4, 0.0, 10.0, 0.0
+** -----------------------------------------------------
+** Element (counterclockwise connectivity)
+** -----------------------------------------------------
+*ELEMENT, TYPE=CPS4R, ELSET=MEMBRANE
+1, 1, 2, 3, 4
+** -----------------------------------------------------
+** Node sets
+** -----------------------------------------------------
+*NSET, NSET=LEFT
+1, 4
+*NSET, NSET=RIGHT
+2, 3
+*NSET, NSET=PROBE
+2
+** -----------------------------------------------------
+** Material: linear elastic steel-like
+** -----------------------------------------------------
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+** -----------------------------------------------------
+** Section: plane stress, thickness 1 mm
+** -----------------------------------------------------
+*SOLID SECTION, ELSET=MEMBRANE, MATERIAL=STEEL
+1.0
+** -----------------------------------------------------
+** Step: static analysis
+** -----------------------------------------------------
+*STEP
+*STATIC
+** Left edge (x=0) restrained in X; node 1 also fixed in Y
+** (prevents X and Y translation and Z rotation rigid modes)
+*BOUNDARY
+LEFT, 1, 1
+1, 2, 2
+** Right edge traction: sigma=100 MPa over 10 mm x 1 mm
+** Total = 1000 N, split consistently over 2 corner nodes
+*CLOAD
+2, 1, 500.0
+3, 1, 500.0
+** Request displacement print for measurement node
+*NODE PRINT, NSET=PROBE, FREQUENCY=1
+U
+*END STEP
+** PROBE 2

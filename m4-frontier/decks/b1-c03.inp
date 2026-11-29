@@ -1,0 +1,55 @@
+*HEADING
+Cantilever beam, L=50 mm, 8x8 mm square section, tip load P=100 N in -Y
+** Units: mm, N, MPa
+** ---------------------------------------------------------------
+** Nodes: 11 nodes, 10 B31 elements along X (root at x=0, tip at x=50)
+*NODE
+1,    0., 0., 0.
+2,    5., 0., 0.
+3,   10., 0., 0.
+4,   15., 0., 0.
+5,   20., 0., 0.
+6,   25., 0., 0.
+7,   30., 0., 0.
+8,   35., 0., 0.
+9,   40., 0., 0.
+10,  45., 0., 0.
+11,  50., 0., 0.
+*ELEMENT, TYPE=B31, ELSET=BEAMALL
+1,  1,  2
+2,  2,  3
+3,  3,  4
+4,  4,  5
+5,  5,  6
+6,  6,  7
+7,  7,  8
+8,  8,  9
+9,  9, 10
+10, 10, 11
+*NSET, NSET=ROOT
+1,
+*NSET, NSET=TIP
+11,
+** ---------------------------------------------------------------
+** Material: linear elastic steel
+*MATERIAL, NAME=STEEL
+*ELASTIC
+210000., 0.3
+** Beam section: rectangular 8 mm x 8 mm, n1-direction along Z
+*BEAM SECTION, ELSET=BEAMALL, MATERIAL=STEEL, SECTION=RECT
+8., 8.
+0., 0., 1.
+** ---------------------------------------------------------------
+*STEP
+*STATIC
+** Fully clamp root node (all 6 DOF) - no rigid body modes
+*BOUNDARY
+ROOT, 1, 6, 0.0
+** Concentrated tip load: 100 N in negative Y at node 11 (DOF 2)
+*CLOAD
+TIP, 2, -100.
+** Print displacements at loaded tip node
+*NODE PRINT, NSET=TIP
+U,
+*END STEP
+** PROBE 11

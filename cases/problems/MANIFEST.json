@@ -1,0 +1,138 @@
+{
+ "batch": "batch1",
+ "generated_utc": "2026-10-06T03:45:49+00:00",
+ "split_rule": "int(sha256(id).hexdigest()[:2],16) % 100 < 20 -> heldout",
+ "counts": {
+  "total": 24,
+  "train": 20,
+  "heldout": 4,
+  "by_family": {
+   "cantilever_b31": 8,
+   "ssbeam_b31": 6,
+   "tension_cps4r": 4,
+   "torsion_shaft_b31": 6
+  }
+ },
+ "problems": [
+  {
+   "id": "b1-c01",
+   "family": "cantilever_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-c02",
+   "family": "cantilever_b31",
+   "split": "heldout"
+  },
+  {
+   "id": "b1-c03",
+   "family": "cantilever_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-c04",
+   "family": "cantilever_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-c05",
+   "family": "cantilever_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-c06",
+   "family": "cantilever_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-c07",
+   "family": "cantilever_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-c08",
+   "family": "cantilever_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-s01",
+   "family": "ssbeam_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-s02",
+   "family": "ssbeam_b31",
+   "split": "heldout"
+  },
+  {
+   "id": "b1-s03",
+   "family": "ssbeam_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-s04",
+   "family": "ssbeam_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-s05",
+   "family": "ssbeam_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-s06",
+   "family": "ssbeam_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-t01",
+   "family": "torsion_shaft_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-t02",
+   "family": "torsion_shaft_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-t03",
+   "family": "torsion_shaft_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-t04",
+   "family": "torsion_shaft_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-t05",
+   "family": "torsion_shaft_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-t06",
+   "family": "torsion_shaft_b31",
+   "split": "train"
+  },
+  {
+   "id": "b1-x01",
+   "family": "tension_cps4r",
+   "split": "train"
+  },
+  {
+   "id": "b1-x02",
+   "family": "tension_cps4r",
+   "split": "heldout"
+  },
+  {
+   "id": "b1-x03",
+   "family": "tension_cps4r",
+   "split": "train"
+  },
+  {
+   "id": "b1-x04",
+   "family": "tension_cps4r",
+   "split": "heldout"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+** ============================================================
+** Plane-stress rectangular membrane under uniaxial tension
+** Units: mm, N, MPa (stress in MPa, force in N)
+** Geometry: 100 (X) x 50 (Y), thickness 3 mm
+** Element: CPS4R (4-node reduced-integration plane stress)
+** ============================================================
+*HEADING
+Plane stress membrane 100 x 50 x 3 mm, CPS4R, tension 40 MPa
+**
+** --- Nodes ---
+*NODE, NSET=NALL
+1,    0.,    0., 0.
+2,  100.,    0., 0.
+3,  100.,   50., 0.
+4,    0.,   50., 0.
+**
+** --- Element ---
+*ELEMENT, TYPE=CPS4R, ELSET=EALL
+1, 1, 2, 3, 4
+**
+** --- Node sets ---
+*NSET, NSET=LEFT
+1, 4
+*NSET, NSET=RIGHT
+2, 3
+*NSET, NSET=PROBE
+2
+**
+** --- Material (linear elastic) ---
+*MATERIAL, NAME=AL
+*ELASTIC
+70000., 0.33
+**
+** --- Section (thickness 3 mm on the data line) ---
+*SOLID SECTION, ELSET=EALL, MATERIAL=AL
+3.
+**
+** --- Static step with BCs and load ---
+*STEP
+*STATIC
+** Left edge restrained in X (nodes 1 and 4); node 1 also fixed in Y
+** -> no rigid-body translation or rotation remains
+*BOUNDARY
+1, 1, 1
+4, 1, 1
+1, 2, 2
+** Consistent nodal forces on right edge (x=100), +X
+** Total = 40 MPa * 50 mm * 3 mm = 6000 N -> 3000 N per edge node
+*CLOAD
+2, 1, 3000.
+3, 1, 3000.
+** Print displacement at measurement node (right-edge loaded node)
+*NODE PRINT, NSET=PROBE
+U,
+*END STEP
+** PROBE 2
